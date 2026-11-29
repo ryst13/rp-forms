@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.20 trim by room size, whole doors, radiators + built-ins, minimum not PFAD, repairs nudge, lead_src | source sha c0cea9ff358e | 2026-11-28 */
+   Build: v3.20 + 3% premium fallback | source sha 75a88aff9dc4 | 2026-11-29 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.20 trim by room size, whole doors, radiators + built-ins, minimum not PFAD, repairs nudge, lead_src c0cea9ff358e";
+  window.__rpGateBuild = "v3.20 + 3% premium fallback 75a88aff9dc4";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -80,7 +80,7 @@
     gross_margin: 0.40,
     eos_enabled: true,         // economy-of-scale: folded setup/mobilization (2026-07-31)
     mobilization_hours: 2,     // real crew setup is 1-3 hrs (Ryan, 2026-07-31)
-    quote_premium: 0.04,       // instant-quote premium over Catalog pricing (keep equal to PRICING settings/quote_premium)
+    quote_premium: 0.03,       // instant-quote premium over Catalog pricing (keep equal to PRICING settings/quote_premium)
     setup_hours_per_area: 0.5,
     shelves_uplift: 0.35,      // closet shelving adds 35% of that closet's price (Ryan, 2026-08-23)
     paint_coats: 2,            // coats of walls/trim/ceiling paint, same as the Generator since 2026-11-14 (primer stays 1)
@@ -1091,7 +1091,7 @@
     mergeKnown(DEFAULT_SETTINGS, cfg.settings);
     if (qpIn !== undefined && qpIn !== null && qpIn !== '') {
       var qp = Number(qpIn);
-      DEFAULT_SETTINGS.quote_premium = (isFinite(qp) && qp >= 0 && qp <= 0.5) ? qp : 0.04;
+      DEFAULT_SETTINGS.quote_premium = (isFinite(qp) && qp >= 0 && qp <= 0.5) ? qp : 0.03;
     }
     if (!(DEFAULT_SETTINGS.paint_coats >= 1 && DEFAULT_SETTINGS.paint_coats <= 3)) DEFAULT_SETTINGS.paint_coats = 2;
     mergeKnown(THRESHOLDS, cfg.thresholds);
