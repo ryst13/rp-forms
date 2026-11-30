@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.23 staging: optional room video upload | source sha b25af2a65291 | 2026-11-30 */
+   Build: v3.23b staging: room video upload, uploaded label | source sha d74a8341488f | 2026-11-30 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.23 staging: optional room video upload b25af2a65291";
+  window.__rpGateBuild = "v3.23b staging: room video upload, uploaded label d74a8341488f";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -3505,7 +3505,7 @@
     var v = roomVideo(r);
     return '<label class="rpg-lbl" style="margin-top:12px">Video of this room <span style="font-weight:400">(optional, up to ' + videoMins() +
         ' minutes &mdash; a slow walk around the room helps us see repairs)</span></label>' +
-      (v ? '<div class="rpg-photo-ok">&#10003; Video added (' + videoDesc(v) + ') &middot; <a href="#" data-clearvid="' + i + '">remove</a></div>'
+      (v ? '<div class="rpg-photo-ok">&#10003; Video ' + (v.uploaded ? "uploaded" : "added") + ' (' + videoDesc(v) + ') &middot; <a href="#" data-clearvid="' + i + '">' + (v.uploaded ? "send a different one" : "remove") + '</a></div>'
          : '<input class="rpg-field rpg-room-video" type="file" accept="video/*" data-i="' + i + '">') +
       '<div class="rpg-err" data-vid-err="' + i + '" role="alert"></div>';
   }
