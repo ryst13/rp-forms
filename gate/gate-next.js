@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.23c staging: photos OR video per room, 0.5x lens tips | source sha b1fcfde0c847 | 2026-11-30 */
+   Build: v3.23d staging: photos OR video, 0.5x tips, stricter email check | source sha ec6b18cb921e | 2026-11-30 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.23c staging: photos OR video per room, 0.5x lens tips b1fcfde0c847";
+  window.__rpGateBuild = "v3.23d staging: photos OR video, 0.5x tips, stricter email check ec6b18cb921e";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -1591,7 +1591,7 @@
   function helperContact() {
     var v = function (id) { var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
     if (!v("rpg-name")) return { el: document.getElementById("rpg-name"), text: "Type your name." };
-    if (!/.+@.+\..+/.test(v("rpg-email"))) return { el: document.getElementById("rpg-email"), text: "Type your email. We send your price there." };
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v("rpg-email"))) return { el: document.getElementById("rpg-email"), text: "Type your email. We send your price there." };
     if (v("rpg-phone").length < 7) return { el: document.getElementById("rpg-phone"), text: "Type your phone number." };
     var addrOk = (state.address && state.address.street && state.address.zip) || parseTypedAddress(v("rpg-addr"));
     if (!addrOk) return { el: document.getElementById("rpg-addr"), text: "Type the address of the house. Then pick it from the list." };
@@ -2790,7 +2790,8 @@
       /* a11y: say exactly which fields need attention, mark them, and move focus to the first */
       var bad = [];
       if (!n) bad.push(["rpg-name", "your full name"]);
-      if (!/.+@.+\..+/.test(em)) bad.push(["rpg-email", "a valid email"]);
+      /* v3.23 (2026-11-30): the address must end in a letters-only ending; "x@gmail.com8677776565" (phone run into the email) used to pass and HubSpot then refused the whole quote */
+      if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)) bad.push(["rpg-email", "a valid email"]);
       if (p.length < 7) bad.push(["rpg-phone", "a phone number"]);
       if (!state.address.street || !state.address.zip) bad.push(["rpg-addr", "the project address (pick it from the suggestions, or type it in full with the ZIP code)"]);
       ["rpg-name", "rpg-email", "rpg-phone", "rpg-addr"].forEach(function (id) { document.getElementById(id).removeAttribute("aria-invalid"); });
