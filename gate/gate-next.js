@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.22 staging | source sha 35112b574358 | 2026-11-30 */
+   Build: v3.22b staging | source sha 1023fb0aaed2 | 2026-11-30 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.22 staging 35112b574358";
+  window.__rpGateBuild = "v3.22b staging 1023fb0aaed2";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -1557,6 +1557,12 @@
       var scopeRow = wallsBox ? wallsBox.closest(".rpg-inline") : null;
       if (!roomHasScope(r)) return { el: scopeRow, text: "Tick at least one thing to paint here." };
       if (!tScope) return { el: scopeRow, text: "Check what we paint. Untick anything you don’t want." };
+      /* v3.22 (Ryan 2026-11-30): explain the wall condition choice before photos */
+      if (!started && !helperTouched(r, "condition")) {
+        var condBtn = card.querySelector('button[data-f="condition"]');
+        return { el: condBtn ? condBtn.parentNode : null,
+          text: "A few nail holes or thin hairline cracks? That’s Good shape. Holes bigger than a quarter, wider cracks, or plaster coming off the wall? Pick Some cracks / repairs needed." };
+      }
       if (!started) {
         var ph = card.querySelector(".rpg-room-photos");
         return { el: ph, text: "Add photos of this room. Turn the lights on. Stand in one corner and take one wide photo, then go to the opposite corner and take another." };
@@ -2126,7 +2132,7 @@
         '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="ceiling_included"' + (r.ceiling_included ? " checked" : "") + "> Paint the ceiling</label>" +
         '<select class="rpg-field rpg-sel" style="width:auto" aria-label="Closet" data-i="' + i + '" data-f="closet">' + closetOpts + "</select>" +
         (r.closet !== "not_included"
-          ? '<label class="rpg-lbl">How many <input class="rpg-num" type="number" min="1" max="6" value="' + closetCount(r) + '" data-i="' + i + '" data-f="closet_count" aria-label="How many closets"></label>' +
+          ? '<label class="rpg-lbl">How many closets <input class="rpg-num" type="number" min="1" max="6" value="' + closetCount(r) + '" data-i="' + i + '" data-f="closet_count"></label>' +
             '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="closet_shelves"' + (r.closet_shelves ? " checked" : "") + "> Paint the shelving</label>"
           : "") +
         "</div>" +
