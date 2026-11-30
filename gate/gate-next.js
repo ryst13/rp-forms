@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.23b staging: room video upload, uploaded label | source sha d74a8341488f | 2026-11-30 */
+   Build: v3.23c staging: photos OR video per room, 0.5x lens tips | source sha b1fcfde0c847 | 2026-11-30 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.23b staging: room video upload, uploaded label d74a8341488f";
+  window.__rpGateBuild = "v3.23c staging: photos OR video per room, 0.5x lens tips b1fcfde0c847";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -1547,7 +1547,7 @@
     for (var k = 0; k < order.length; k++) {
       var j = order[k], r = state.rooms[j], card = cards[j];
       if (!r || !card) continue;
-      var started = (r.images || []).length > 0;
+      var started = (r.images || []).length > 0 || !!roomVideo(r);   /* v3.23: a video counts */
       /* a later step counts for the earlier ones: keeping the default type and picking a size is fine */
       var tScope = started || helperTouched(r, "scope"), tSize = tScope || helperTouched(r, "room_size"), tType = tSize || helperTouched(r, "type_label");
       var typeSel = card.querySelector('select[data-f="type_label"]');
@@ -1568,7 +1568,7 @@
       }
       if (!started) {
         var ph = card.querySelector(".rpg-room-photos");
-        return { el: ph, text: "Add photos of this room. Turn the lights on. Stand in one corner and take one wide photo, then go to the opposite corner and take another." };
+        return { el: ph, text: "Add photos or a short video of this room. Turn the lights on and use your phone’s 0.5x lens if it has one. Stand in one corner and take one wide photo, then go to the opposite corner and take another." };
       }
     }
     if (helper.more && cards.length) {
@@ -2163,7 +2163,7 @@
         '<label class="rpg-lbl">Photos of this room <span style="font-weight:400">' +
         (operator.on
           ? (r.photos_on_file ? "(already on file from the original submission)" : "(optional)")
-          : "(required, up to " + ROOM_PHOTO_MAX + " &mdash; a few quick phone shots keep your price accurate)") + "</span></label>" +
+          : "(up to " + ROOM_PHOTO_MAX + ", needed unless you add a video below &mdash; use your phone&rsquo;s 0.5x lens if it has one, to fit more of the room in)") + "</span></label>" +
         '<input class="rpg-field rpg-room-photos" type="file" accept="image/*" multiple data-i="' + i + '">' +
         ((r.images || []).length
           ? '<div class="rpg-photo-ok">&#10003; ' + r.images.length + ' photo' + (r.images.length > 1 ? 's' : '') + ' added to this room &middot; <a href="#" data-clearimg="' + i + '">clear</a></div>' +
@@ -2298,10 +2298,10 @@
       }
       if (operator.on) return operatorReview();
       var missing = [];
-      state.rooms.forEach(function (r, i) { if (!(r.images || []).length) missing.push("Room " + (i + 1)); });
+      state.rooms.forEach(function (r, i) { if (!(r.images || []).length && !roomVideo(r)) missing.push("Room " + (i + 1)); });   /* v3.23: photos OR a video */
       if (missing.length) {
         var errEl = document.getElementById("rpg-rooms-err");
-        errEl.textContent = "Please add at least one photo for " + missing.join(" and ") + " — it's how we keep instant prices accurate.";
+        errEl.textContent = "Please add at least one photo or a video for " + missing.join(" and ") + " — it's how we keep instant prices accurate.";
         errEl.style.display = "block";
         return;
       }
@@ -3504,7 +3504,7 @@
     if (operator.on || !C.VIDEO_SESSION_URL) return "";
     var v = roomVideo(r);
     return '<label class="rpg-lbl" style="margin-top:12px">Video of this room <span style="font-weight:400">(optional, up to ' + videoMins() +
-        ' minutes &mdash; a slow walk around the room helps us see repairs)</span></label>' +
+        ' minutes, instead of or as well as photos &mdash; walk slowly around the room, with the 0.5x lens if your phone has one)</span></label>' +
       (v ? '<div class="rpg-photo-ok">&#10003; Video ' + (v.uploaded ? "uploaded" : "added") + ' (' + videoDesc(v) + ') &middot; <a href="#" data-clearvid="' + i + '">' + (v.uploaded ? "send a different one" : "remove") + '</a></div>'
          : '<input class="rpg-field rpg-room-video" type="file" accept="video/*" data-i="' + i + '">') +
       '<div class="rpg-err" data-vid-err="' + i + '" role="alert"></div>';
