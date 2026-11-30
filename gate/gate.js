@@ -1,10 +1,10 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.19 interior starts at How big | source sha 8cfbc10fa1d6 | 2026-11-23 */
+   Build: v3.21 LIVE: trim by room size, whole doors, radiators + built-ins, under-minimum screen, helper, walkthrough link, Ruby-style room box, 3% premium, lead_src | source sha 1161263b068f | 2026-11-29 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.19 interior starts at How big 8cfbc10fa1d6";
-  var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
+  window.__rpGateBuild = "v3.21 LIVE: trim by room size, whole doors, radiators + built-ins, under-minimum screen, helper, walkthrough link, Ruby-style room box, 3% premium, lead_src 1161263b068f";
+  var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
     Object.keys(a).forEach(function (k) { if (k === "crossOrigin") { l.crossOrigin = a[k]; } else { l.setAttribute(k, a[k]); } });
@@ -12,7 +12,7 @@
   });
   var st = d.createElement("style");
   st.setAttribute("data-rp-gate", "1");
-  st.textContent = "\n  /* Designed for a DARK page section: base text is white; white cards re-assert dark text. */\n  #rp-gate { max-width: 640px; margin: 0 auto; font-family: 'Open Sans', -apple-system, sans-serif;\n    color: #fff; border: 2px solid #000; border-radius: 14px; padding: 24px; }\n  @media (max-width: 560px) { #rp-gate { padding: 16px; } }\n  #rp-gate p, #rp-gate label, #rp-gate summary, #rp-gate h1, #rp-gate h2, #rp-gate h3 { color: inherit; }\n  /* a11y: on a light page section (set by script, e.g. /proposal) the text outside the white cards turns dark */\n  #rp-gate.rpg-light { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-q, #rp-gate.rpg-light > .rpg-lbl, #rp-gate.rpg-light > .rpg-note,\n  #rp-gate.rpg-light > .rpg-inline, #rp-gate.rpg-light > .rpg-chk { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-back { color: #1d5f2f; }\n  .rpg-q { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 0.8em; color: #fff;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-room .rpg-q, .rpg-panel .rpg-q { color: #1c1e1c; }\n  .rpg-room, .rpg-panel { color: #1c1e1c; }\n  .rpg-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }\n  @media (max-width: 560px) { .rpg-opts { grid-template-columns: 1fr; } }\n  .rpg-opt { padding: 16px 14px; border: 2px solid #d8d8d8; border-radius: 10px;\n    background: #fff; color: #1c1e1c; cursor: pointer; font-size: 1rem; text-align: center;\n    transition: border-color .15s, background .15s; font-family: inherit; }\n  .rpg-opt:hover { border-color: #70d44b; background: #70d44b; color: #000; }\n  .rpg-sel2 { border-color: #24a149; background: #f2faf4; }\n  /* a11y: one focus ring for every control; dark ring with a thin white gap shows on the green section and on white cards */\n  #rp-gate :focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }\n  #rp-gate .rpg-q:focus { outline: none; box-shadow: none; }\n  .rpg-back { background: none; border: none; color: #fff; cursor: pointer;\n    font-size: .9rem; margin-top: 14px; text-decoration: underline; padding: 0; font-family: inherit; }\n  .rpg-room .rpg-back, .rpg-panel .rpg-back { color: #1d5f2f; }\n  .rpg-cta { display: inline-block; margin-top: 16px; padding: 14px 26px; border: none;\n    border-radius: 8px; background: #000; color: #fff; font-size: 1.05rem;\n    font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-cta:hover { background: #70d44b; color: #000; }\n  .rpg-panel { border: 1px solid #e2e2e2; border-radius: 12px; padding: 22px; margin-top: 18px; background: #fff; }\n  .rpg-panel ul { padding-left: 20px; }\n  .rpg-price { font-size: 2rem; font-weight: 700; color: #1d5f2f; margin: .3em 0;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-note { font-size: .85rem; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-note, .rpg-panel .rpg-note { color: #666; }\n  .rpg-field { width: 100%; padding: 12px; margin: 6px 0; border: 1.5px solid #ccc;\n    border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-err { color: #b3261e; font-size: .9rem; font-weight: 600; display: none; background: #fff; border: 1.5px solid #b3261e; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }\n  #rpg-accept, #rpg-accept-final { background: #fff; color: #1d5f2f; border: 2px solid #24a149; }\n  #rpg-accept:hover, #rpg-accept-final:hover { background: #70d44b; border-color: #70d44b; color: #000; }\n  .rpg-check { width: 44px; height: 44px; border-radius: 50%; background: #e7f6ec; color: #1d5f2f;\n    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }\n  .rpg-room { border: 1px solid #e2e2e2; border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }\n  .rpg-room.rpg-timing { background: #eaf6e4; border: 2px solid #70d44b; }\n  .rpg-room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n  .rpg-x { background: none; border: none; color: #b3261e; font-size: .8rem; cursor: pointer; text-decoration: underline; font-family: inherit; }\n  .rpg-lbl { display: block; font-size: .82rem; font-weight: 600; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-lbl, .rpg-panel .rpg-lbl { color: #4a4f4a; }\n  .rpg-sel { margin-top: 4px; }\n  .rpg-segrow { display: flex; gap: 8px; margin-top: 6px; }\n  .rpg-seg { flex: 1; padding: 10px 6px; border: 2px solid #d8d8d8; border-radius: 8px; background: #fff;\n    color: #1c1e1c; cursor: pointer; font-size: .9rem; font-family: inherit; }\n  .rpg-seg-on { border-color: #24a149; background: #f2faf4; font-weight: 600; }\n  .rpg-inline { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; align-items: center; }\n  .rpg-chk { font-size: .92rem; display: flex; align-items: center; gap: 6px; color: inherit; }\n  .rpg-num { width: 64px; padding: 8px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;\n    margin-left: 6px; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-add { display: block; width: 100%; padding: 12px; margin-top: 4px; border: 2px dashed #b9ddb9;\n    border-radius: 10px; background: #fbfefb; color: #1d5f2f; font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-add:hover { border-color: #24a149; }\n  .rpg-bd { margin: 16px 0 4px; border-top: 1px solid #eee; padding-top: 10px; }\n  .rpg-bd summary { cursor: pointer; font-weight: 600; color: #1d5f2f; }\n  .rpg-bd-sec { margin-top: 10px; }\n  .rpg-bd-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; }\n  .rpg-bd-item { display: flex; justify-content: space-between; font-size: .85rem; color: #666; padding-left: 14px; margin-top: 2px; }\n  .rpg-bd-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e2e2e2;\n    margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }\n  .rpg-photo-ok { display: inline-block; background: #e7f6ec; color: #1d5f2f; font-weight: 600;\n    border: 1.5px solid #24a149; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: .88rem; }\n  .rpg-photo-ok a { color: #b3261e; }\n  .rpg-thumbs { margin-top: 6px; }\n  .rpg-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; border: 2px solid #24a149; }\n  .rpg-ceil-note { background: #70d44b; color: #1c1e1c; font-size: .9rem; font-weight: 600; text-align: center;\n    padding: 10px 14px; border-radius: 8px; margin-top: 12px; }\n  .rpg-ceil-note a { color: #0a2ea8; }\n  #rp-bird { display: none; pointer-events: none; transition: transform 1.6s cubic-bezier(.33,.72,.28,.99); will-change: transform; animation: rpBirdSway 5s ease-in-out infinite; }\n  .rpg-prep { background: #fff; border: 2px solid #70d44b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; text-align: left; color: #1c1e1c; }\n  .rpg-prep b { display: block; font-size: 1rem; margin-bottom: 4px; }\n  .rpg-prep .rpg-bar { height: 8px; background: #e6efe2; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }\n  .rpg-prep .rpg-bar i { display: block; height: 100%; width: 5%; background: #24a149; transition: width 1s linear; }\n  .rpg-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b9dcae; border-top-color: #24a149; border-radius: 50%; animation: rpSpin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }\n  @keyframes rpSpin { to { transform: rotate(360deg); } }\n  .rpg-approve-wait { opacity: .55; }\n  .rpg-approve-wait .rpg-cta { background: #9aa39a; cursor: not-allowed; }\n  @keyframes rpBirdSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }\n  @media (prefers-reduced-motion: reduce) { #rp-bird { transition: none; animation: none; } }\n  @media (max-width: 767px) { #rp-bird { display: none !important; } }\n";
+  st.textContent = "\n  /* Designed for a DARK page section: base text is white; white cards re-assert dark text. */\n  #rp-gate { max-width: 640px; margin: 0 auto; font-family: 'Open Sans', -apple-system, sans-serif;\n    color: #fff; border: 2px solid #000; border-radius: 14px; padding: 24px; }\n  @media (max-width: 560px) { #rp-gate { padding: 16px; } }\n  #rp-gate p, #rp-gate label, #rp-gate summary, #rp-gate h1, #rp-gate h2, #rp-gate h3 { color: inherit; }\n  /* a11y: on a light page section (set by script, e.g. /proposal) the text outside the white cards turns dark */\n  #rp-gate.rpg-light { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-q, #rp-gate.rpg-light > .rpg-lbl, #rp-gate.rpg-light > .rpg-note,\n  #rp-gate.rpg-light > .rpg-inline, #rp-gate.rpg-light > .rpg-chk { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-back { color: #1d5f2f; }\n  .rpg-q { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 0.8em; color: #fff;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-room .rpg-q, .rpg-panel .rpg-q { color: #1c1e1c; }\n  .rpg-room, .rpg-panel { color: #1c1e1c; }\n  .rpg-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }\n  @media (max-width: 560px) { .rpg-opts { grid-template-columns: 1fr; } }\n  .rpg-opt { padding: 16px 14px; border: 2px solid #d8d8d8; border-radius: 10px;\n    background: #fff; color: #1c1e1c; cursor: pointer; font-size: 1rem; text-align: center;\n    transition: border-color .15s, background .15s; font-family: inherit; }\n  .rpg-opt:hover { border-color: #70d44b; background: #70d44b; color: #000; }\n  .rpg-sel2 { border-color: #24a149; background: #f2faf4; }\n  /* a11y: one focus ring for every control; dark ring with a thin white gap shows on the green section and on white cards */\n  #rp-gate :focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }\n  #rp-gate .rpg-q:focus { outline: none; box-shadow: none; }\n  .rpg-back { background: none; border: none; color: #fff; cursor: pointer;\n    font-size: .9rem; margin-top: 14px; text-decoration: underline; padding: 0; font-family: inherit; }\n  .rpg-room .rpg-back, .rpg-panel .rpg-back { color: #1d5f2f; }\n  .rpg-cta { display: inline-block; margin-top: 16px; padding: 14px 26px; border: none;\n    border-radius: 8px; background: #000; color: #fff; font-size: 1.05rem;\n    font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-cta:hover { background: #70d44b; color: #000; }\n  .rpg-panel { border: 1px solid #e2e2e2; border-radius: 12px; padding: 22px; margin-top: 18px; background: #fff; }\n  .rpg-panel ul { padding-left: 20px; }\n  .rpg-price { font-size: 2rem; font-weight: 700; color: #1d5f2f; margin: .3em 0;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-note { font-size: .85rem; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-note, .rpg-panel .rpg-note { color: #666; }\n  .rpg-room .rpg-repairs { margin-top: 8px; }\n  .rpg-room .rpg-repairs-on { background: #fff6dd; border-left: 4px solid #d99a00; padding: 8px 10px; color: #3b2f00; font-weight: 600; }\n  .rpg-repairs a { color: #1d5f2f; font-weight: 700; text-decoration: underline; }\n  .rpg-field { width: 100%; padding: 12px; margin: 6px 0; border: 1.5px solid #ccc;\n    border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-err { color: #b3261e; font-size: .9rem; font-weight: 600; display: none; background: #fff; border: 1.5px solid #b3261e; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }\n  #rpg-accept, #rpg-accept-final { background: #fff; color: #1d5f2f; border: 2px solid #24a149; }\n  #rpg-accept:hover, #rpg-accept-final:hover { background: #70d44b; border-color: #70d44b; color: #000; }\n  .rpg-check { width: 44px; height: 44px; border-radius: 50%; background: #e7f6ec; color: #1d5f2f;\n    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }\n  .rpg-room { border: 1px solid #e2e2e2; border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }\n  .rpg-room.rpg-timing { background: #eaf6e4; border: 2px solid #70d44b; }\n  /* v3.21c (Ryan 2026-11-29): room card in Ruby's postcard style. White card; a step track down the\n     left (solid black squares 1-5 joined by a thin black line that ends in an arrowhead); bold italic\n     teal step headings; a lime swoosh under the room title. No tints, no small slants. */\n  .rpg-room-title { position: relative; display: inline-block; padding-bottom: 6px; font-size: 1.25rem; font-weight: 700; color: #000; font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-swoosh { position: absolute; left: -2px; bottom: -2px; width: calc(100% + 6px); height: 10px; overflow: visible; }\n  .rpg-rs { position: relative; padding: 2px 0 18px 38px; }\n  .rpg-rs::before { content: \"\"; position: absolute; left: 10px; top: 22px; bottom: 0; width: 2px; background: #000; }\n  .rpg-rs-5 { padding-bottom: 22px; }\n  .rpg-rs-5::after { content: \"\"; position: absolute; left: 5px; bottom: 0; border: 6px solid transparent; border-top: 9px solid #000; border-bottom: 0; }\n  .rpg-rs-n { position: absolute; left: 0; top: 0; width: 22px; height: 22px; background: #000; color: #fff; font: 700 .8rem/22px 'Open Sans', -apple-system, sans-serif; text-align: center; }\n  .rpg-rs-h { font-weight: 700; font-style: italic; color: #1b7a82; font-size: 1.02rem; line-height: 22px; margin: 0 0 4px; }\n  .rpg-rs + .rpg-rs { padding-top: 14px; }\n  .rpg-rs:not(.rpg-rs-5)::before { bottom: -12px; }   /* runs on into the next step's square */\n  .rpg-rs + .rpg-rs > .rpg-rs-n { top: 12px; }\n  .rpg-rs + .rpg-rs::before { top: 34px; }\n  .rpg-rs > .rpg-lbl:nth-child(3), .rpg-rs > .rpg-rs-h + .rpg-inline { margin-top: 4px; }\n  @media (max-width: 420px) { .rpg-rs { padding-left: 32px; } }\n  .rpg-prefer-wt a { color: inherit; font-weight: 700; text-decoration: underline; }\n  #rp-gate > .rpg-prefer-wt, #rp-gate.rpg-light > .rpg-prefer-wt { font-size: .95rem; }\n  .rpg-room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n  .rpg-x { background: none; border: none; color: #b3261e; font-size: .8rem; cursor: pointer; text-decoration: underline; font-family: inherit; }\n  .rpg-lbl { display: block; font-size: .82rem; font-weight: 600; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-lbl, .rpg-panel .rpg-lbl { color: #4a4f4a; }\n  /* v3.21d (Ryan 2026-11-29): room card headers in the brand font */\n  .rpg-room .rpg-lbl { font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; font-size: .95rem; font-weight: 700; color: #111; letter-spacing: .1px; }\n  .rpg-room .rpg-rs-h { font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; font-size: 1.12rem; }\n  .rpg-sel { margin-top: 4px; }\n  .rpg-segrow { display: flex; gap: 8px; margin-top: 6px; }\n  .rpg-seg { flex: 1; padding: 10px 6px; border: 2px solid #d8d8d8; border-radius: 8px; background: #fff;\n    color: #1c1e1c; cursor: pointer; font-size: .9rem; font-family: inherit; }\n  .rpg-seg-on { border-color: #24a149; background: #f2faf4; font-weight: 600; }\n  .rpg-inline { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; align-items: center; }\n  .rpg-chk { font-size: .92rem; display: flex; align-items: center; gap: 6px; color: inherit; }\n  .rpg-num { width: 64px; padding: 8px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;\n    margin-left: 6px; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-add { display: block; width: 100%; padding: 12px; margin-top: 4px; border: 2px dashed #b9ddb9;\n    border-radius: 10px; background: #fbfefb; color: #1d5f2f; font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-add:hover { border-color: #24a149; }\n  .rpg-bd { margin: 16px 0 4px; border-top: 1px solid #eee; padding-top: 10px; }\n  .rpg-bd summary { cursor: pointer; font-weight: 600; color: #1d5f2f; }\n  .rpg-bd-sec { margin-top: 10px; }\n  .rpg-bd-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; }\n  .rpg-bd-item { display: flex; justify-content: space-between; font-size: .85rem; color: #666; padding-left: 14px; margin-top: 2px; }\n  .rpg-bd-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e2e2e2;\n    margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }\n  .rpg-photo-ok { display: inline-block; background: #e7f6ec; color: #1d5f2f; font-weight: 600;\n    border: 1.5px solid #24a149; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: .88rem; }\n  .rpg-photo-ok a { color: #b3261e; }\n  .rpg-thumbs { margin-top: 6px; }\n  .rpg-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; border: 2px solid #24a149; }\n  .rpg-ceil-note { background: #70d44b; color: #1c1e1c; font-size: .9rem; font-weight: 600; text-align: center;\n    padding: 10px 14px; border-radius: 8px; margin-top: 12px; }\n  .rpg-ceil-note a { color: #0a2ea8; }\n  #rp-bird { display: none; pointer-events: none; transition: transform 1.6s cubic-bezier(.33,.72,.28,.99); will-change: transform; animation: rpBirdSway 5s ease-in-out infinite; }\n  .rpg-prep { background: #fff; border: 2px solid #70d44b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; text-align: left; color: #1c1e1c; }\n  .rpg-prep b { display: block; font-size: 1rem; margin-bottom: 4px; }\n  .rpg-prep .rpg-bar { height: 8px; background: #e6efe2; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }\n  .rpg-prep .rpg-bar i { display: block; height: 100%; width: 5%; background: #24a149; transition: width 1s linear; }\n  .rpg-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b9dcae; border-top-color: #24a149; border-radius: 50%; animation: rpSpin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }\n  @keyframes rpSpin { to { transform: rotate(360deg); } }\n  .rpg-approve-wait { opacity: .55; }\n  .rpg-approve-wait .rpg-cta { background: #9aa39a; cursor: not-allowed; }\n  @keyframes rpBirdSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }\n  @media (prefers-reduced-motion: reduce) { #rp-bird { transition: none; animation: none; } }\n  @media (max-width: 767px) { #rp-bird { display: none !important; } }\n  /* v3.21 under-minimum screen */\n  .rpg-belowmin .rpg-min-line { text-align: center; font-size: 1.05rem; margin: 6px 0 2px; }\n  .rpg-belowmin .rpg-min-to { font-weight: 600; margin: 16px 0 4px; text-align: center; }\n  .rpg-min-choices { max-width: 420px; margin: 0 auto; text-align: center; }\n  .rpg-min-choices .rpg-cta { display: block; width: 100%; margin-top: 8px; }\n  .rpg-min-choices .rpg-add { margin-top: 10px; }\n  .rpg-min-hint { font-size: .9rem; color: #4a4f4a; margin: 6px 0 4px; }\n  /* v3.21 helper: glow + one-line bubble; never takes clicks */\n  #rp-gate .rpg-help-glow:not(:focus-visible) { box-shadow: 0 0 0 3px #84d444, 0 0 0 8px rgba(132,212,68,.28); border-radius: 10px; }\n  @media (prefers-reduced-motion: no-preference) { #rp-gate .rpg-help-glow:not(:focus-visible) { animation: rpgHelpPulse 2.4s ease-in-out infinite; } }\n  @keyframes rpgHelpPulse { 0%,100% { box-shadow: 0 0 0 3px #84d444, 0 0 0 6px rgba(132,212,68,.30); } 50% { box-shadow: 0 0 0 3px #84d444, 0 0 0 11px rgba(132,212,68,.10); } }\n  .rpg-help-bubble { position: absolute; z-index: 999; display: none; box-sizing: border-box; pointer-events: none;\n    background: #1d5f2f; color: #fff; border: 2px solid #84d444; border-radius: 12px; padding: 9px 13px; text-align: left;\n    font: 600 .95rem/1.35 'Open Sans', -apple-system, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.25); }\n  .rpg-help-bubble::after { content: \"\"; position: absolute; width: 12px; height: 12px; background: #1d5f2f; border: 2px solid #84d444; transform: rotate(45deg); }\n  .rpg-help-up::after { bottom: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-top: none; border-left: none; }\n  .rpg-help-down::after { top: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-bottom: none; border-right: none; }\n  .rpg-help-side { background: #fff; color: #000; border-color: #1d5f2f; }\n  .rpg-help-side::after { background: #fff; border-color: #1d5f2f; }\n  .rpg-help-right::after { right: -8px; top: calc(var(--rpg-ay, 20px) - 8px); border-bottom: none; border-left: none; }\n  .rpg-help-left::after { left: -8px; top: calc(var(--rpg-ay, 20px) - 8px); border-top: none; border-right: none; }\n  .rpg-help-bar { max-width: 640px; margin: 0 auto 8px; text-align: right; }\n  .rpg-help-toggle { background: #fff; color: #1d5f2f; border: 2px solid #84d444; border-radius: 999px; padding: 6px 14px; min-height: 32px;\n    font: 600 .85rem 'Open Sans', -apple-system, sans-serif; cursor: pointer; }\n  .rpg-help-toggle:focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; }\n";
   d.head.appendChild(st);
 })();
 
@@ -34,7 +34,8 @@
     PAINTER_DAY_PRICE: 850,
     GOOGLE_MAPS_API_KEY: "AIzaSyBAMUj3eiWOzUw-7sw9YNMX7cmiRndK01g", // enable Places API on the key; used for address autocomplete
     TERMS_URL: "/terms",
-    MIN_PROJECT: 1000,
+    MIN_PROJECT: 1250,   /* v3.20: Ryan 2026-11-28 (PRICING gate|MIN_PROJECT overrides) */
+    HELPER_ON: true,     /* v3.21: the 'what to do next' helper (PRICING gate|HELPER_ON = 0 turns it off) */
     RUSH_MULTIPLIER: 1.3, // rush = complete within the coming week
     MAX_SQ_ROOMS: 6, // interior self-quote room cap (baked fallback, keep equal to the sheet); live value = PRICING sheet gate/MAX_SQ_ROOMS, so a change (6 from 2026-11-21; maybe lower in March, tbc) is a sheet edit, no publish
     DEPOSIT_PERCENT: 0.30,
@@ -80,7 +81,7 @@
     gross_margin: 0.40,
     eos_enabled: true,         // economy-of-scale: folded setup/mobilization (2026-07-31)
     mobilization_hours: 2,     // real crew setup is 1-3 hrs (Ryan, 2026-07-31)
-    quote_premium: 0.04,       // instant-quote premium over Catalog pricing (keep equal to PRICING settings/quote_premium)
+    quote_premium: 0.03,       // instant-quote premium over Catalog pricing (keep equal to PRICING settings/quote_premium)
     setup_hours_per_area: 0.5,
     shelves_uplift: 0.35,      // closet shelving adds 35% of that closet's price (Ryan, 2026-08-23)
     paint_coats: 2,            // coats of walls/trim/ceiling paint, same as the Generator since 2026-11-14 (primer stays 1)
@@ -93,9 +94,9 @@
   // Trade-partner cost per room (walls) and per item, Generator Catalog K/N/Q37:55 and J7:20.
   // Baked copy of the Generator values on 2026-11-23 (fallback); the PRICING feed overwrites them on load.
   var WALL_SUB = {'Kitchen':{'Small':340.79,'Medium':541.48,'Large':605.85},'Living Room':{'Small':567.99,'Medium':681.59,'Large':757.32},'Bedroom':{'Small':378.66,'Medium':408.95,'Large':521.84},'Master Bedroom':{'Small':541.48,'Medium':643.72,'Large':757.32},'Dining Room':{'Small':499.83,'Medium':583.13,'Large':666.44},'Bathroom':{'Small':263.8,'Medium':383.71,'Large':455.65},'Full Bathroom':{'Small':359.73,'Medium':407.69,'Large':479.63},'Foyer/Hallway':{'Small':287.78,'Medium':471.22,'Large':928.98},'Closet':{'Small':75.73,'Medium':87.09,'Large':111.07},'Den':{'Small':454.39,'Medium':499.83,'Large':567.99},'Office':{'Small':528.23,'Medium':590.71,'Large':666.44},'Media Room':{'Small':413.68,'Medium':618.48,'Large':708.09},'Eating Area':{'Small':429.15,'Medium':469.54,'Large':565.46},'Pantry':{'Small':100.98,'Medium':163.45,'Large':225.3},'Laundry Room':{'Small':210.16,'Medium':326.91,'Large':498.88},'Utility/Mud Room':{'Small':277.68,'Medium':326.91,'Large':498.88},'Recreation Room':{'Small':643.72,'Medium':782.56,'Large':848.19},'Family Room':{'Small':600.8,'Medium':665.18,'Large':782.56},'Staircase Hallway':{'Small':476.74,'Medium':848.19,'Large':1272.29}};
-  var ITEM_SUB = {'Window - Standard Frame':36.22,'Door - Frame Standard':18.11,'Trim - Baseboard/Crown':21.73,'Door - w/ Panels':27.17,'Repair - Drywall Repair':18.11,'Door - Flat':18.11,'Door - w/ Glass':36.22,'Door - Frame Double':27.17,'Window - Small Frame':27.17,'Trim - Wainscotting':43.46,'Trim - Spindles/Balusters':110.98,'Trim - Radiator':28.98,'Trim - Handrail':35.86};
-  // Ceiling paint sqft per room, Generator Catalog G37:I55 (baked 2026-11-23; feed section ceiling_sqft overwrites).
-  var CEIL_SQFT = {'Kitchen':{'Small':50,'Medium':160,'Large':240},'Living Room':{'Small':216,'Medium':320,'Large':616},'Bedroom':{'Small':100,'Medium':144,'Large':224},'Master Bedroom':{'Small':163,'Medium':270,'Large':396},'Dining Room':{'Small':120,'Medium':192,'Large':252},'Bathroom':{'Small':30,'Medium':60,'Large':84},'Full Bathroom':{'Small':45,'Medium':70,'Large':96},'Foyer/Hallway':{'Small':36,'Medium':80,'Large':120},'Closet':{'Small':15,'Medium':15,'Large':20},'Den':{'Small':100,'Medium':144,'Large':224},'Office':{'Small':80,'Medium':168,'Large':252},'Media Room':{'Small':140,'Medium':192,'Large':255},'Eating Area':{'Small':100,'Medium':144,'Large':206},'Pantry':{'Small':20,'Medium':25,'Large':50},'Laundry Room':{'Small':18,'Medium':48,'Large':80},'Utility/Mud Room':{'Small':60,'Medium':48,'Large':40},'Recreation Room':{'Small':216,'Medium':384,'Large':540},'Family Room':{'Small':192,'Medium':560,'Large':384},'Staircase Hallway':{'Small':70,'Medium':110,'Large':170}};
+  var ITEM_SUB = {'Trim - Crown Molding':16.94,'Trim - Chair Rail':12.1,'Trim - Built-in Cabinet (Small)':85.8,'Trim - Built-in Cabinet (Medium)':145.2,'Trim - Built-in Cabinet (Large)':217.8,'Trim - Bookcase (Small)':85.8,'Trim - Bookcase (Medium)':145.2,'Trim - Bookcase (Large)':217.8,'Window - Standard Frame':36.22,'Door - Frame Standard':18.11,'Trim - Baseboard/Crown':21.73,'Door - w/ Panels':27.17,'Repair - Drywall Repair':18.11,'Door - Flat':18.11,'Door - w/ Glass':36.22,'Door - Frame Double':27.17,'Window - Small Frame':27.17,'Trim - Wainscotting':43.46,'Trim - Spindles/Balusters':110.98,'Trim - Radiator':28.98,'Trim - Handrail':35.86};
+  // Ceiling paint sqft per room, Generator Catalog G37:I55 (baked 2026-11-23, Utility/Mud + Family Room M fixed 2026-11-29; feed section ceiling_sqft overwrites).
+  var CEIL_SQFT = {'Kitchen':{'Small':50,'Medium':160,'Large':240},'Living Room':{'Small':216,'Medium':320,'Large':616},'Bedroom':{'Small':100,'Medium':144,'Large':224},'Master Bedroom':{'Small':163,'Medium':270,'Large':396},'Dining Room':{'Small':120,'Medium':192,'Large':252},'Bathroom':{'Small':30,'Medium':60,'Large':84},'Full Bathroom':{'Small':45,'Medium':70,'Large':96},'Foyer/Hallway':{'Small':36,'Medium':80,'Large':120},'Closet':{'Small':15,'Medium':15,'Large':20},'Den':{'Small':100,'Medium':144,'Large':224},'Office':{'Small':80,'Medium':168,'Large':252},'Media Room':{'Small':140,'Medium':192,'Large':255},'Eating Area':{'Small':100,'Medium':144,'Large':206},'Pantry':{'Small':20,'Medium':25,'Large':50},'Laundry Room':{'Small':18,'Medium':48,'Large':80},'Utility/Mud Room':{'Small':30,'Medium':48,'Large':80},'Recreation Room':{'Small':216,'Medium':384,'Large':540},'Family Room':{'Small':192,'Medium':280,'Large':384},'Staircase Hallway':{'Small':70,'Medium':110,'Large':170}};
   function ceilSqftFor(type, size, wallSqft, ratio) {
     var t = CEIL_SQFT[type];
     if (t && size === 'XL' && t.Large && t.Medium) return t.Large + (t.Large - t.Medium);
@@ -169,7 +170,16 @@
       'Trim - Spindles/Balusters': 2.50,
       'Trim - Radiator': 0.60,
       'Trim - Handrail': 0.40,
-      'Repair - Drywall Repair': 0.75
+      'Repair - Drywall Repair': 0.75,
+      /* v3.20: hours = Catalog trade-partner cost / $40 (Generator tp_hourly) */
+      'Trim - Crown Molding': 0.42,
+      'Trim - Chair Rail': 0.30,
+      'Trim - Built-in Cabinet (Small)': 2.15,
+      'Trim - Built-in Cabinet (Medium)': 3.63,
+      'Trim - Built-in Cabinet (Large)': 5.45,
+      'Trim - Bookcase (Small)': 2.15,
+      'Trim - Bookcase (Medium)': 3.63,
+      'Trim - Bookcase (Large)': 5.45
     },
 
     exterior_siding: {
@@ -318,20 +328,20 @@
   var WALL_SQFT = {
     'Kitchen':            { Small: 240, Medium: 416, Large: 512 },
     'Living Room':        { Small: 480, Medium: 576, Large: 800 },
-    'Bedroom':            { Small: 320, Medium: 384, Large: 420 },
+    'Bedroom':            { Small: 320, Medium: 384, Large: 480 },
     'Master Bedroom':     { Small: 416, Medium: 544, Large: 640 },
     'Dining Room':        { Small: 352, Medium: 448, Large: 512 },
     'Bathroom':           { Small: 176, Medium: 256, Large: 304 },
     'Full Bathroom':      { Small: 240, Medium: 272, Large: 320 },
-    'Foyer/Hallway':      { Small: 192, Medium: 256, Large: 368 },
+    'Foyer/Hallway':      { Small: 192, Medium: 288, Large: 368 },
     'Closet':             { Small: 80,  Medium: 96,  Large: 128 },
     'Den':                { Small: 320, Medium: 384, Large: 480 },
-    'Office':             { Small: 372, Medium: 416, Large: 512 },
-    'Media Room':         { Small: 276, Medium: 448, Large: 544 },
+    'Office':             { Small: 288, Medium: 416, Large: 512 },
+    'Media Room':         { Small: 384, Medium: 448, Large: 544 },
     'Eating Area':        { Small: 320, Medium: 384, Large: 512 },
-    'Pantry':             { Small: 64,  Medium: 112, Large: 168 },
-    'Laundry Room':       { Small: 144, Medium: 224, Large: 372 },
-    'Utility/Mud Room':   { Small: 176, Medium: 224, Large: 372 },
+    'Pantry':             { Small: 64,  Medium: 112, Large: 160 },
+    'Laundry Room':       { Small: 144, Medium: 224, Large: 288 },
+    'Utility/Mud Room':   { Small: 176, Medium: 224, Large: 288 },
     'Recreation Room':    { Small: 480, Medium: 640, Large: 768 },
     'Family Room':        { Small: 448, Medium: 544, Large: 640 },
     /* Staircase Hallway is sized by LEVELS SPANNED, not by floor area:
@@ -380,17 +390,26 @@
   var CATALOG_ITEM_SALES = {
     'Window - Standard Frame': 82.5,
     'Door - Frame Standard': 41.25,
-    'Trim - Baseboard/Crown': 61.875,
+    'Trim - Baseboard/Crown': 49.5,          /* v3.20: 5 trim fallbacks refreshed to the live Catalog (were 1.25x) */
     'Door - w/ Panels': 83.875,
     'Repair - Drywall Repair': 83.875,
     'Door - Flat': 61.875,
     'Door - w/ Glass': 82.5,
     'Door - Frame Double': 61.875,
     'Window - Small Frame': 61.875,
-    'Trim - Wainscotting': 165,
-    'Trim - Spindles/Balusters': 315.557,
-    'Trim - Radiator': 82.5,
-    'Trim - Handrail': 123.75
+    'Trim - Wainscotting': 132,
+    'Trim - Spindles/Balusters': 252.446,
+    'Trim - Radiator': 66,
+    'Trim - Handrail': 99,
+    /* v3.20: own Catalog rows (Generator Catalog K245/K246/K248:O248/K262:O262; PRICING feed rows 301-316) */
+    'Trim - Crown Molding': 38.5,
+    'Trim - Chair Rail': 27.5,
+    'Trim - Built-in Cabinet (Small)': 195,
+    'Trim - Built-in Cabinet (Medium)': 330,
+    'Trim - Built-in Cabinet (Large)': 495,
+    'Trim - Bookcase (Small)': 195,
+    'Trim - Bookcase (Medium)': 330,
+    'Trim - Bookcase (Large)': 495
   };
   /* The 4-level staircase has no Catalog row of its own. Derive it from the 3-level
      values rather than carrying a literal, which silently goes stale the moment the
@@ -417,7 +436,8 @@
     'Door - Flat': 21, 'Door - w/ Panels': 21, 'Door - w/ Glass': 21,
     'Trim - Baseboard/Crown': 20, 'Trim - Wainscotting': 60,
     'Trim - Spindles/Balusters': 43, 'Trim - Radiator': 22,   /* spindles 43 sqft per 10ft like the Generator (its 430 was a typo, fixed there 2026-11-12) */
-    'Trim - Handrail': 10, 'Repair - Drywall Repair': 50
+    'Trim - Handrail': 10, 'Repair - Drywall Repair': 50,
+    'Trim - Crown Molding': 15, 'Trim - Chair Rail': 8      /* claim packet 2026-08: crown 15 / chair rail 8 sqft per 10 ft */
   };
 
   var EXTERIOR_ITEM_SQFT = {
@@ -1072,7 +1092,7 @@
     mergeKnown(DEFAULT_SETTINGS, cfg.settings);
     if (qpIn !== undefined && qpIn !== null && qpIn !== '') {
       var qp = Number(qpIn);
-      DEFAULT_SETTINGS.quote_premium = (isFinite(qp) && qp >= 0 && qp <= 0.5) ? qp : 0.04;
+      DEFAULT_SETTINGS.quote_premium = (isFinite(qp) && qp >= 0 && qp <= 0.5) ? qp : 0.03;
     }
     if (!(DEFAULT_SETTINGS.paint_coats >= 1 && DEFAULT_SETTINGS.paint_coats <= 3)) DEFAULT_SETTINGS.paint_coats = 2;
     mergeKnown(THRESHOLDS, cfg.thresholds);
@@ -1144,7 +1164,7 @@
 (function () {
   var C = window.RP_GATE_CONFIG;
   var WALKTHROUGH_CAP = (RPPricing.THRESHOLDS && RPPricing.THRESHOLDS.requires_walkthrough_min) || 15000;
-  var MIN_PROJECT = C.MIN_PROJECT || 1000;
+  var MIN_PROJECT = C.MIN_PROJECT || 1250;
   var DEPOSIT_PCT = C.DEPOSIT_PERCENT || 0.30;
   var PRICING_OPTS = C.PRICING_OPTIONS || {};
 
@@ -1243,9 +1263,9 @@
   }
 
   var TRIM_OPTS = [
-    ["baseframes", "Baseboard and Door Frames"],
+    ["baseframes", "Baseboards"],
     ["crown", "Crown Molding"],
-    ["wainscot", "Wainscotting"],
+    ["wainscot", "Wainscoting"],
     ["chairrail", "Chair Rail"]
   ];
 
@@ -1486,6 +1506,229 @@
     }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   }
 
+  /* ============ HELPER (v3.21, Ryan 2026-11-29) ============
+     A soft "what to do next" guide for anyone who wants a hand. It reads what is on screen and
+     what has been filled in, glows the next unfinished thing and shows one short sentence by it.
+     It never blocks a click (pointer-events: none), never moves focus and never scrolls. The
+     order is not forced: it looks at the room the visitor last touched first. On by default;
+     "Hide helper" is remembered on this device. Off everywhere with C.HELPER_ON = false or
+     PRICING gate|HELPER_ON = 0. Not shown in operator mode or on the booking calendar screens.
+     Wide screens: the sentence sits beside the form, covering nothing. Narrow screens: just above
+     the thing it points at, over that thing's own label (some screens glow only). */
+  var HELPER_KEY = "rp_gate_helper";
+  var NOTES_TIP = "Anything we should know about this room? Like cracks, stains, wallpaper, high ceilings or a dark color. Write it here, or skip it.";
+  var helper = { bubble: null, txt: null, bar: null, btn: null, target: null, text: "", lastRoom: -1, queued: false, more: false, pdfOpened: false,
+    touched: window.WeakMap ? new WeakMap() : null };
+  var HELPER_SCOPE_F = { walls_included: 1, ceiling_included: 1, closet: 1, closet_shelves: 1, baseframes: 1, crown: 1, chairrail: 1, wainscot: 1,
+    doors: 1, windows: 1, radiators: 1, builtin: 1, bookcase: 1, steps: 1, stair_risers: 1, stair_handrail: 1, stair_spindles: 1 };
+  function helperPref() { try { return localStorage.getItem(HELPER_KEY) !== "off"; } catch (e) { return true; } }
+  function helperSetPref(on) { try { localStorage.setItem(HELPER_KEY, on ? "on" : "off"); } catch (e) {} }
+  function helperAllowed() { return !!root && C.HELPER_ON !== false && !operator.on; }
+  function helperTouched(r, f) { var m = helper.touched && r ? helper.touched.get(r) : null; return !!(m && m[f]); }
+  function helperTouch(r, f) {
+    if (!helper.touched || !r) return;
+    var m = helper.touched.get(r) || {};
+    m[f] = 1; if (HELPER_SCOPE_F[f]) m.scope = 1;
+    helper.touched.set(r, m);
+  }
+  function helperShown(el) { return !!(el && el.offsetParent !== null && el.getClientRects().length); }
+  function helperMore() { helper.more = true; }
+  /* what to point at: { el, text, quietPhone } or null */
+  function helperRooms() {
+    var cards = Array.prototype.filter.call(root.querySelectorAll(".rpg-room"), function (c) { return c.querySelector(".rpg-room-photos"); });
+    var order = [];
+    if (helper.lastRoom >= 0 && helper.lastRoom < state.rooms.length) order.push(helper.lastRoom);
+    for (var i = 0; i < state.rooms.length; i++) if (order.indexOf(i) < 0) order.push(i);
+    for (var k = 0; k < order.length; k++) {
+      var j = order[k], r = state.rooms[j], card = cards[j];
+      if (!r || !card) continue;
+      var started = (r.images || []).length > 0;
+      /* a later step counts for the earlier ones: keeping the default type and picking a size is fine */
+      var tScope = started || helperTouched(r, "scope"), tSize = tScope || helperTouched(r, "room_size"), tType = tSize || helperTouched(r, "type_label");
+      var typeSel = card.querySelector('select[data-f="type_label"]');
+      if (!tType) return { el: typeSel, text: "Pick which room this is." };
+      var sizeRow = card.querySelector('button[data-f="room_size"]');
+      sizeRow = sizeRow ? sizeRow.parentNode : null;
+      if (!tSize) return { el: sizeRow,
+        text: r.type_label === STAIR_TYPE ? "How many floors does the stairwell go through?" : "Is it small, medium or big? Medium is about a normal bedroom." };
+      var wallsBox = card.querySelector('input[data-f="walls_included"]');
+      var scopeRow = wallsBox ? wallsBox.closest(".rpg-inline") : null;
+      if (!roomHasScope(r)) return { el: scopeRow, text: "Tick at least one thing to paint here." };
+      if (!tScope) return { el: scopeRow, text: "Check what we paint. Untick anything you don’t want." };
+      if (!started) {
+        var ph = card.querySelector(".rpg-room-photos");
+        return { el: ph, text: "Add 1 to 3 photos of this room." };
+      }
+    }
+    if (helper.more && cards.length) {
+      var last = cards[Math.max(0, Math.min(cards.length - 1, helper.lastRoom >= 0 ? helper.lastRoom : cards.length - 1))];
+      var wb = last.querySelector('input[data-f="walls_included"]');
+      var hint = hintSentence(belowMinHints());
+      return { el: wb ? wb.closest(".rpg-inline") : last, text: "Add more here." + (hint ? " " + hint : "") };
+    }
+    /* v3.21 (Ryan 2026-11-29): explain the optional notes once, on the room they are working on */
+    var act = document.activeElement;
+    if (act && act.getAttribute && act.getAttribute("data-f") === "notes" && root.contains(act)) return { el: act, text: NOTES_TIP };
+    var ni = helper.lastRoom >= 0 && helper.lastRoom < state.rooms.length ? helper.lastRoom : state.rooms.length - 1;
+    var nr = state.rooms[ni], nc = cards[ni];
+    if (nr && nc && !String(nr.notes || "").trim() && !helperTouched(nr, "notes")) {
+      var nf = nc.querySelector('textarea[data-f="notes"]');
+      if (nf) return { el: nf, text: NOTES_TIP };
+    }
+    return { el: root.querySelector("#rpg-rooms-go"), text: "All done? Tap Continue.", below: true };
+  }
+  function helperContact() {
+    var v = function (id) { var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
+    if (!v("rpg-name")) return { el: document.getElementById("rpg-name"), text: "Type your name." };
+    if (!/.+@.+\..+/.test(v("rpg-email"))) return { el: document.getElementById("rpg-email"), text: "Type your email. We send your price there." };
+    if (v("rpg-phone").length < 7) return { el: document.getElementById("rpg-phone"), text: "Type your phone number." };
+    var addrOk = (state.address && state.address.street && state.address.zip) || parseTypedAddress(v("rpg-addr"));
+    if (!addrOk) return { el: document.getElementById("rpg-addr"), text: "Type the address of the house. Then pick it from the list." };
+    return { el: document.getElementById("rpg-c-go"), text: "All done? Tap See my quote.", below: true };
+  }
+  function helperPick() {
+    var q = function (sel) { return root.querySelector(sel); };
+    var meet = q("#rpg-meet");
+    if (meet && meet.childNodes.length) return null;            /* booking calendar on screen */
+    if (q("#rpg-terms-panel")) return null;                     /* terms box open: let them read */
+    if (q("#rpg-rooms-go")) return helperRooms();
+    if (q("#rpg-c-go")) return helperContact();
+    if (q("#rpg-zip1")) return null;                            /* no helper on the ZIP screen (Ryan 2026-11-29) */
+    if (q(".rpg-belowmin")) return { el: q(".rpg-min-choices"), text: "Pick one to keep going.", quietPhone: true };
+    if (q("#rpg-accept")) {
+      if (!(pdfUrl || pdfGaveUp)) return { el: q(".rpg-pdf-slot"), text: "Your written estimate is on its way. It takes about a minute.", quietPhone: true };
+      var doc = q(".rpg-pdf-slot a, .rpg-pdf-slot button");
+      if (pdfUrl && doc && !helper.pdfOpened) return { el: doc, text: "Tap here to read your estimate.", quietPhone: true };
+      return { el: q("#rpg-accept"), text: "Happy with it? Tap Approve My Estimate.", quietPhone: true };
+    }
+    if (q("#rpg-day-book")) return { el: q("#rpg-day-book"), text: "Tap here to pick your day.", quietPhone: true };
+    if (q("#rpg-draft-go")) return { el: q("#rpg-draft-go"), text: "Tap here to carry on where you left off.", quietPhone: true };
+    return null;   /* no helper on "What kind of project" / "How big" (Ryan 2026-11-29) */
+  }
+  function helperQueue() {
+    if (helper.queued || !helper.bubble) return;
+    helper.queued = true;
+    (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () { setTimeout(helperUpdate, 0); });
+  }
+  function helperHideBubble() { helper.bubble.style.display = "none"; }
+  function helperUpdate() {
+    helper.queued = false;
+    if (!helper.bubble) return;
+    helperRender();
+    var say = helper.bubble.style.display === "block" ? helper.text : "";
+    if (helper.live && say !== helper.said) { helper.live.textContent = say; helper.said = say; }
+  }
+  function helperRender() {
+    var allowed = helperAllowed();
+    var pick = null;
+    try { pick = allowed ? helperPick() : null; } catch (e) { pick = null; }
+    var meet = root.querySelector("#rpg-meet");
+    var calendar = !!(meet && meet.childNodes.length);
+    helper.bar.style.display = (!allowed || calendar || !root.firstChild) ? "none" : "";
+    var on = allowed && helperPref();
+    helper.btn.textContent = on ? "Hide helper" : "Show helper";
+    helper.btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var tgt = on && pick && helperShown(pick.el) ? pick.el : null;
+    if (helper.target && helper.target !== tgt) helper.target.classList.remove("rpg-help-glow");
+    helper.target = tgt;
+    if (!tgt) { helperHideBubble(); return; }
+    if (!tgt.classList.contains("rpg-help-glow")) tgt.classList.add("rpg-help-glow");
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var rr = root.getBoundingClientRect();
+    var roomL = rr.left, roomR = vw - rr.right;
+    var side = roomL >= 236 || roomR >= 236, onLeft = roomL >= 236;
+    if (!pick.text || (pick.quietPhone && !side)) { helperHideBubble(); return; }
+    if (helper.text !== pick.text) { helper.txt.textContent = pick.text; helper.text = pick.text; }
+    var b = helper.bubble;
+    b.style.visibility = "hidden"; b.style.display = "block";
+    var bw = side ? Math.min(260, (onLeft ? roomL : roomR) - 26) : Math.min(320, vw - 24);
+    b.style.width = bw + "px";
+    var bh = b.offsetHeight, sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
+    var tr = tgt.getBoundingClientRect();
+    var left, top, cls, ax = 24, ay = 20;
+    if (side) {
+      left = onLeft ? rr.left - 14 - bw : rr.right + 14;
+      top = tr.top + Math.min(tr.height, 60) / 2 - bh / 2;
+      ay = Math.max(14, Math.min(bh - 14, tr.top + Math.min(tr.height, 60) / 2 - top));
+      cls = onLeft ? "rpg-help-side rpg-help-right" : "rpg-help-side rpg-help-left";
+    } else {
+      var point = tr.left + Math.min(tr.width / 2, 40);
+      left = Math.max(12, Math.min(vw - 12 - bw, point - 26));
+      ax = Math.max(16, Math.min(bw - 16, point - left));
+      /* sits over the field's own label (it says the same thing), so nothing else is covered */
+      top = tr.top - bh - 10; cls = "rpg-help-up";
+      if (pick.below || top < rr.top - 2) { top = tr.bottom + 12; cls = "rpg-help-down"; }
+    }
+    b.className = "rpg-help-bubble " + cls;
+    b.style.setProperty("--rpg-ax", Math.round(ax) + "px");
+    b.style.setProperty("--rpg-ay", Math.round(ay) + "px");
+    b.style.left = Math.round(left + sx) + "px";
+    b.style.top = Math.round(top + sy) + "px";
+    b.style.visibility = "visible";
+    helper.placedAt = Math.round(tr.left + sx) + "," + Math.round(tr.top + sy) + "," + Math.round(tr.width);
+  }
+  function initHelper() {
+    if (!root || !root.parentNode || helper.bubble) return;
+    helper.bar = document.createElement("div");
+    helper.bar.className = "rpg-help-bar";
+    helper.bar.innerHTML = '<button type="button" class="rpg-help-toggle" aria-pressed="true">Hide helper</button>';
+    helper.btn = helper.bar.firstChild;
+    root.parentNode.insertBefore(helper.bar, root);
+    helper.bubble = document.createElement("div");
+    helper.bubble.className = "rpg-help-bubble";
+    helper.bubble.setAttribute("aria-hidden", "true");     /* the same words are announced by the live region below */
+    helper.txt = document.createElement("span");
+    helper.bubble.appendChild(helper.txt);
+    document.body.appendChild(helper.bubble);
+    var live = document.createElement("div");               /* polite, off-screen: screen readers hear each new hint once */
+    live.setAttribute("aria-live", "polite"); live.setAttribute("role", "status");
+    live.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+    helper.bar.appendChild(live);
+    helper.live = live;
+    helper.btn.onclick = function () {
+      var on = !helperPref();
+      helperSetPref(on);
+      track(on ? "helper_shown" : "helper_hidden", { project_id: state.projectId });
+      helperUpdate();
+    };
+    /* note which room and field the visitor works on (capture: runs before the form re-renders) */
+    var note = function (ev) {
+      var t = ev.target;
+      while (t && t !== root && !(t.getAttribute && t.getAttribute("data-i") !== null)) t = t.parentNode;
+      if (t && t !== root) {
+        var i = +t.getAttribute("data-i"), f = t.getAttribute("data-f");
+        if (state.rooms[i]) {
+          helper.lastRoom = i;
+          if (f) helperTouch(state.rooms[i], f);
+          /* condition, notes or the photo box: they have moved past "what to paint" */
+          if (f === "condition" || f === "notes" || (t.classList && t.classList.contains("rpg-room-photos"))) helperTouch(state.rooms[i], "scope");
+        }
+        if (f && HELPER_SCOPE_F[f]) helper.more = false;
+      }
+      var id = ev.target && ev.target.id;
+      if (id === "rpg-add" || id === "rpg-min-add") { helper.lastRoom = state.rooms.length; helper.more = false; }
+      if (ev.target && ev.target.closest && ev.target.closest(".rpg-pdf-slot a, .rpg-pdf-slot button")) helper.pdfOpened = true;
+      if (id === "rpg-rooms-go") helper.more = false;
+      helperQueue();
+    };
+    root.addEventListener("click", note, true);
+    root.addEventListener("change", note, true);
+    root.addEventListener("input", function () { helperQueue(); }, true);
+    window.addEventListener("resize", helperQueue);
+    if (window.MutationObserver) new MutationObserver(helperQueue).observe(root, { childList: true, subtree: true });
+    if (window.ResizeObserver) { new ResizeObserver(helperQueue).observe(root); new ResizeObserver(helperQueue).observe(document.body); }
+    window.addEventListener("load", helperQueue);
+    /* the page above the form can move it without resizing it (images, fonts loading): if the
+       glowing thing has moved since the bubble was placed, place it again */
+    setInterval(function () {
+      if (!helper.target || helper.bubble.style.display !== "block") return;
+      var r = helper.target.getBoundingClientRect(), k = Math.round(r.left + window.pageXOffset) + "," + Math.round(r.top + window.pageYOffset) + "," + Math.round(r.width);
+      if (k !== helper.placedAt) helperQueue();
+    }, 700);
+    helperQueue();
+  }
+  initHelper();
+
 
   /* ============ SAVED PROGRESS + BROWSER BACK (v3.12, Ryan 2026-11-23) ============
      The room builder is saved on this device as the visitor works: choices and contact
@@ -1698,7 +1941,7 @@
         { label: "Full exterior repaint", value: "full" }
       ];
     }
-    h('<div class="rpg-q">How big is the project?</div><div class="rpg-opts"></div><button type="button" class="rpg-back">&larr; back</button>');
+    h('<div class="rpg-q">How big is the project?</div><div class="rpg-opts"></div>' + '<button type="button" class="rpg-back">&larr; back</button>');
     backHandler = q1;
     opts(list, function (v) {
       state.size = v; track("triage_step", { step: "size", value: v });
@@ -1767,13 +2010,47 @@
     return { type_label: "Bedroom", room_size: "Medium", walls_included: true, ceiling_included: true, condition: "Standard",
       doors: 1, windows: 2, closet: "not_included", closet_shelves: false, notes: "", images: [],
       baseframes: true, crown: false, wainscot: false, chairrail: false,
+      radiators: 0, builtin: "none", bookcase: "none",
       steps: 0, stair_risers: false, stair_handrail: false, stair_spindles: false };
+  }
+
+  /* v3.20: built-ins come in the Catalog's three sizes; both are priced per piece */
+  var BUILTIN_OPTS = [["none", "None"], ["Small", "Small"], ["Medium", "Medium"], ["Large", "Large"]];
+  function hasBuiltin(v) { return v === "Small" || v === "Medium" || v === "Large"; }
+
+  /* v3.20: trim runs from the size picked. Perimeter = 2 x (w + l) of the size label (the
+     Catalog's wall areas have typos, so they are not used here). Baseboards lose 3 ft per
+     door; kitchen baseboards run at 0.6x (cabinets hide most of it). Crown, chair rail and
+     wainscot run the full perimeter. Rooms with no size label (stairs) keep 1 unit per box. */
+  var DOOR_GAP_FT = 3, KITCHEN_BASE_SHARE = 0.6;
+  function perimeterFt(r) {
+    var d = dimsFor(r.type_label, r.room_size);
+    var m = /^(\d+(?:\.\d+)?) x (\d+(?:\.\d+)?)$/.exec(d || "");
+    return m ? 2 * (Number(m[1]) + Number(m[2])) : 0;
+  }
+  function trimUnits(r) {
+    var p = perimeterFt(r), u = { base: 0, crown: 0, chair: 0, wainscot: 0 };
+    var r2 = function (x) { return Math.round(x * 100) / 100; };
+    if (!p) {   /* no size label: one 10 ft unit per ticked box, as before */
+      if (r.baseframes) u.base = 1;
+      if (r.crown) u.crown = 1;
+      if (r.chairrail) u.chair = 1;
+      if (r.wainscot) u.wainscot = 1;
+      return u;
+    }
+    var baseShare = engineRoomType(r.type_label) === "Kitchen" ? KITCHEN_BASE_SHARE : 1;
+    if (r.baseframes) u.base = r2(Math.max(0, p * baseShare - DOOR_GAP_FT * (Number(r.doors) || 0)) / 10);
+    if (r.crown) u.crown = r2(p / 10);
+    if (r.chairrail) u.chair = r2(p / 10);
+    if (r.wainscot) u.wainscot = r2(p / 10);
+    return u;
   }
 
   /* With walls optional, a room can be left with nothing ticked; that has nothing to price. */
   function roomHasScope(r) {
     if (r.walls_included !== false || r.ceiling_included) return true;
     if (r.closet !== "not_included" || r.doors > 0 || r.windows > 0) return true;
+    if ((Number(r.radiators) || 0) > 0 || hasBuiltin(r.builtin) || hasBuiltin(r.bookcase)) return true;
     if (TRIM_OPTS.some(function (t) { return r[t[0]]; })) return true;
     return r.type_label === STAIR_TYPE && r.steps > 0 && STAIR_TRIM.some(function (t) { return r[t[0]]; });
   }
@@ -1799,6 +2076,12 @@
     renderRooms();
   }
 
+  function builtinOpts(v) {
+    return BUILTIN_OPTS.map(function (o) {
+      return '<option value="' + o[0] + '"' + ((v || "none") === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+    }).join("");
+  }
+
   function renderRooms() {
     var cards = state.rooms.map(function (r, i) {
       var typeOpts = ROOM_TYPES.map(function (t) {
@@ -1817,15 +2100,21 @@
         return '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="' + t[0] + '"' + (r[t[0]] ? " checked" : "") + "> " + t[1] + "</label>";
       }).join("");
       return '<div class="rpg-room">' +
-        '<div class="rpg-room-head"><strong>Room ' + (i + 1) + "</strong>" +
+        '<div class="rpg-room-head"><strong class="rpg-room-title">Room ' + (i + 1) +
+        '<svg class="rpg-swoosh" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 7 C 25 2, 60 1, 98 5" stroke="#84d444" stroke-width="3.2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></strong>' +
         (state.rooms.length > 1 ? '<button type="button" class="rpg-x" data-del="' + i + '">remove</button>' : "") + "</div>" +
+        /* v3.21c (Ryan 2026-11-29): five numbered steps (room + size / what to paint / condition / photos / notes) */
+        stepOpen(1, "Which room?") +
         '<label class="rpg-lbl">Room type</label>' +
         '<select class="rpg-field rpg-sel" data-i="' + i + '" data-f="type_label">' + typeOpts + "</select>" +
         '<label class="rpg-lbl">' + (isStair ? "How many levels does the stairwell span?" : "Size") + "</label>" +
         '<div class="rpg-segrow">' + sizeSeg + "</div>" +
         (isStair
-          ? '<div class="rpg-note" style="margin-top:4px">Count every level the stairwell walls run through &mdash; a basement-to-second-floor stairwell spans 3 levels.</div>' + stairTrimHtml(r, i)
+          ? '<div class="rpg-note" style="margin-top:4px">Count every level the stairwell walls run through &mdash; a basement-to-second-floor stairwell spans 3 levels.</div>'
           : '<div class="rpg-note" style="margin-top:4px">Pick the closest &mdash; we confirm exact sizes on site and tell you before anything changes.</div>') +
+        "</div>" +
+        stepOpen(2, "What should we paint?") +
+        (isStair ? stairTrimHtml(r, i) : "") +
         '<div class="rpg-inline">' +
         '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="walls_included"' + (r.walls_included !== false ? " checked" : "") + "> Paint the walls</label>" +
         '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="ceiling_included"' + (r.ceiling_included ? " checked" : "") + "> Paint the ceiling</label>" +
@@ -1838,11 +2127,23 @@
         '<div class="rpg-inline">' +
         '<label class="rpg-lbl">Doors <input class="rpg-num" type="number" min="0" max="8" value="' + r.doors + '" data-i="' + i + '" data-f="doors"></label>' +
         '<label class="rpg-lbl">Windows <input class="rpg-num" type="number" min="0" max="12" value="' + r.windows + '" data-i="' + i + '" data-f="windows"></label>' +
+        '<label class="rpg-lbl">Radiators <input class="rpg-num" type="number" min="0" max="12" value="' + (Number(r.radiators) || 0) + '" data-i="' + i + '" data-f="radiators"></label>' +
         "</div>" +
+        '<div class="rpg-inline">' +
+        '<label class="rpg-lbl">Built-in cabinets <select class="rpg-field rpg-sel" style="width:auto" data-i="' + i + '" data-f="builtin">' + builtinOpts(r.builtin) + "</select></label>" +
+        '<label class="rpg-lbl">Built-in bookcases <select class="rpg-field rpg-sel" style="width:auto" data-i="' + i + '" data-f="bookcase">' + builtinOpts(r.bookcase) + "</select></label>" +
+        "</div>" +
+        "</div>" +
+        stepOpen(3, "How are the walls?") +
         '<label class="rpg-lbl">Condition of the walls in this room</label><div class="rpg-segrow">' +
         [["Standard", "Good shape &mdash; normal prep"], ["Superior", "Some cracks / repairs needed"]].map(function (c) {
           return '<button type="button" class="rpg-seg' + (roomCond(r) === c[0] ? " rpg-seg-on" : "") + '" data-i="' + i + '" data-f="condition" data-v="' + c[0] + '">' + c[1] + "</button>";
         }).join("") + "</div>" +
+        (operator.on ? "" :
+          '<div class="rpg-note rpg-repairs' + (roomCond(r) === "Superior" ? " rpg-repairs-on" : "") + '">Lots of repairs, like cracked plaster, holes or water damage? ' +
+          'An in-person walkthrough gets you a more accurate price. <a href="#" class="rpg-repairs-wt" data-room="' + i + '">Book a walkthrough</a></div>') +
+        "</div>" +
+        stepOpen(4, "Add photos") +
         '<label class="rpg-lbl">Photos of this room <span style="font-weight:400">' +
         (operator.on
           ? (r.photos_on_file ? "(already on file from the original submission)" : "(optional)")
@@ -1852,8 +2153,11 @@
           ? '<div class="rpg-photo-ok">&#10003; ' + r.images.length + ' photo' + (r.images.length > 1 ? 's' : '') + ' added to this room &middot; <a href="#" data-clearimg="' + i + '">clear</a></div>' +
             '<div class="rpg-thumbs">' + r.images.map(function (im) { return '<img src="' + im.data + '" alt="">'; }).join('') + "</div>"
           : "") +
+        "</div>" +
+        stepOpen(5, "Anything we should know?") +
         '<label class="rpg-lbl">Anything else about this room? <span style="font-weight:400">(wallpaper, repairs, special requests)</span></label>' +
-        '<textarea class="rpg-field" rows="2" data-i="' + i + '" data-f="notes" placeholder="Optional notes">' + esc(r.notes) + "</textarea>" +
+        '<textarea class="rpg-field" rows="2" data-i="' + i + '" data-f="notes" placeholder="Optional notes: cracks, stains, wallpaper, high ceilings, dark colors">' + esc(r.notes) + "</textarea>" +
+        "</div>" +
         "</div>";
     }).join("");
 
@@ -1861,7 +2165,8 @@
         ? '<div class="rpg-q">Editing ' + esc(state.projectId) + (state.contact.name ? " &mdash; " + esc(state.contact.name) : "") + "</div>" +
           '<div class="rpg-note">Add, remove or relabel rooms, then continue to review the new price. The client&rsquo;s original photos stay on file.</div>'
         : '<div class="rpg-q">Tell us about your rooms</div>' +
-          '<div class="rpg-note">Painting a stairwell? Add it as its own room and choose <strong>Staircase Hallway</strong>.</div>') +
+          '<div class="rpg-note rpg-min-start">Instant quotes start at ' + money(MIN_PROJECT) + ".</div>" +
+          preferWtHtml()) +   /* v3.21d (Ryan 2026-11-29): walkthrough link at the top of the room screen */
       cards +
       (state.rooms.length < maxRooms()
         ? '<button class="rpg-add" id="rpg-add">+ Add another room</button>'
@@ -1880,6 +2185,7 @@
       track("triage_completed", { route: "painter_day", type: state.type, size: "ceilings_only" });
       routeDay(false, renderRooms);
     };
+    wirePreferWt("rooms", renderRooms);
     var threePlus = document.getElementById("rpg-3plus");
     if (threePlus) threePlus.onclick = function (ev) {
       ev.preventDefault();
@@ -1926,7 +2232,31 @@
       el.onclick = function () { state.rooms[+el.getAttribute("data-i")][el.getAttribute("data-f")] = el.getAttribute("data-v"); renderRooms(); };
     });
     root.querySelectorAll('input[type="checkbox"][data-f]').forEach(function (el) {
-      el.onchange = function () { state.rooms[+el.getAttribute("data-i")][el.getAttribute("data-f")] = el.checked; };
+      el.onchange = function () {
+        var r = state.rooms[+el.getAttribute("data-i")], f = el.getAttribute("data-f");
+        r[f] = el.checked;
+        if (f !== "walls_included") return;
+        /* v3.20 (Ryan 2026-11-28): no walls means no wall trim. Unticking walls clears the room's doors,
+           windows and trim (a ceiling-only room was still pricing 1 door + 2 windows + baseboards);
+           ticking walls again puts them back if they were left alone. */
+        if (!el.checked) {
+          r.walls_prev = { doors: r.doors, windows: r.windows, baseframes: r.baseframes, crown: r.crown, chairrail: r.chairrail, wainscot: r.wainscot };
+          r.doors = 0; r.windows = 0; r.baseframes = false; r.crown = false; r.chairrail = false; r.wainscot = false;
+        } else if (r.walls_prev && !r.doors && !r.windows && !r.baseframes && !r.crown && !r.chairrail && !r.wainscot) {
+          var p = r.walls_prev;
+          r.doors = p.doors; r.windows = p.windows; r.baseframes = p.baseframes; r.crown = p.crown; r.chairrail = p.chairrail; r.wainscot = p.wainscot;
+          r.walls_prev = null;
+        }
+        renderRooms();
+      };
+    });
+    root.querySelectorAll(".rpg-repairs-wt").forEach(function (el) {
+      el.onclick = function (ev) {
+        ev.preventDefault();
+        track("triage_completed", { route: "walkthrough", type: state.type, size: "repairs_nudge" });
+        routeWalkthrough("Let&rsquo;s schedule your in-person walkthrough.",
+          "Repairs are easier to price in person &mdash; we&rsquo;ll walk the project with you so your quote is exact. Pick a time:", renderRooms);
+      };
     });
     root.querySelectorAll(".rpg-num").forEach(function (el) {
       el.onchange = function () {   /* 2026-11-23: keep within the box's own limits (50 doors or -3 used to be priced) */
@@ -2044,11 +2374,18 @@
     var scope = {
       rooms: state.rooms.map(function (r) {
         var items = {};
-        if (r.doors > 0) items["Door - Frame Standard"] = r.doors;
+        /* v3.20 (Ryan 2026-11-28): a door is always the whole door, frame + panel door */
+        if (r.doors > 0) { items["Door - Frame Standard"] = r.doors; items["Door - w/ Panels"] = r.doors; }
         if (r.windows > 0) items["Window - Standard Frame"] = r.windows;
-        var bc = (r.baseframes ? 1 : 0) + (r.crown ? 1 : 0) + (r.chairrail ? 1 : 0);
-        if (bc > 0) items["Trim - Baseboard/Crown"] = bc;
-        if (r.wainscot) items["Trim - Wainscotting"] = 1;
+        var tu = trimUnits(r);
+        r._trim = tu;   /* the estimate PDF splits its lines from these */
+        if (tu.base > 0) items["Trim - Baseboard/Crown"] = tu.base;
+        if (tu.crown > 0) items["Trim - Crown Molding"] = tu.crown;
+        if (tu.chair > 0) items["Trim - Chair Rail"] = tu.chair;
+        if (tu.wainscot > 0) items["Trim - Wainscotting"] = tu.wainscot;
+        if ((Number(r.radiators) || 0) > 0) items["Trim - Radiator"] = Number(r.radiators);
+        if (hasBuiltin(r.builtin)) items["Trim - Built-in Cabinet (" + r.builtin + ")"] = 1;
+        if (hasBuiltin(r.bookcase)) items["Trim - Bookcase (" + r.bookcase + ")"] = 1;
         /* stair trim: steps -> linear feet -> 10ft catalog units, added to whatever
            trim the room already carries so the lines stay consistent with every other room */
         if (r.type_label === STAIR_TYPE && r.steps > 0) {
@@ -2473,9 +2810,14 @@
         quote.rush_premium = Math.round(quote.grand_total * ((C.RUSH_MULTIPLIER || 1.3) - 1));
         quote.grand_total += quote.rush_premium;
       }
-      if (quote.grand_total < MIN_PROJECT) {
-        submitProject("PAINTER-DAY ROUTED (computed " + money(quote.grand_total) + " — below minimum)");
-        return routeDay(true, backFn);
+      /* v3.21 (Ryan 2026-11-29): below the minimum there is no quote to approve and nothing is
+         sent. The client sees their price (before any promo code, so the numbers add up), how
+         much more they need and three ways forward. Checked on the whole-dollar price shown.
+         Only a GA4 event is recorded here: any intake tag would log a Quotes Log row under this
+         project id, and the real quote that follows would then go out as "Rev 2". */
+      if (Math.round(quote.grand_total) < MIN_PROJECT) {
+        track("below_minimum", { computed: Math.round(quote.grand_total), minimum: MIN_PROJECT, promo: state.promo ? state.promo.code : "", project_id: state.projectId });
+        return showBelowMinimum(quote, backFn, function () { contactThenQuote(computeFn, backFn); });
       }
       /* the promo discount applies LAST: routing (walkthrough cap, project minimum)
          is decided on the undiscounted price, so a code can only lower the number
@@ -2487,6 +2829,11 @@
         quote.grand_total -= quote.promo_discount;
         track("promo_code_applied", { code: state.promo.code, project_id: state.projectId });
       }
+      /* a project id already logged as Painter for a Day gets a fresh id, so this quote is a
+         clean first estimate, not a revision of that row */
+      if (state.dayLogged) { state.projectId = newProjectId(); state.dayLogged = false; }
+      /* v3.21: a re-quote (edit, add a room) must not show the previous quote's PDF */
+      resetPdfState(Math.round(quote.grand_total));
       submitProject("INSTANT QUOTE " + money(quote.grand_total));
       showQuote(quote, backFn);
     };
@@ -2500,6 +2847,9 @@
     TRIM_OPTS.forEach(function (t) { if (r[t[0]]) parts.push(t[1].toLowerCase()); });
     if (r.doors > 0) parts.push(r.doors + " door" + (r.doors > 1 ? "s" : ""));
     if (r.windows > 0) parts.push(r.windows + " window" + (r.windows > 1 ? "s" : ""));
+    if (r.radiators > 0) parts.push(r.radiators + " radiator" + (r.radiators > 1 ? "s" : ""));
+    if (hasBuiltin(r.builtin)) parts.push(r.builtin.toLowerCase() + " built-in cabinet");
+    if (hasBuiltin(r.bookcase)) parts.push(r.bookcase.toLowerCase() + " built-in bookcase");
     if (r.closet !== "not_included") parts.push(r.closet + " closet" + (r.closet_shelves ? " with shelving" : ""));
     if (r.type_label === STAIR_TYPE && r.steps > 0) {
       var stairBits = STAIR_TRIM.filter(function (t) { return r[t[0]]; })
@@ -2532,26 +2882,35 @@
       var sec = q.sections[i] || { items: [], sales_price: 0 };
       var lines = [], bcUnits = [];
       var isStair = r.type_label === STAIR_TYPE;
-      if (r.baseframes) bcUnits.push(["base", 1]);
-      if (r.crown) bcUnits.push(["crown", 1]);
-      if (r.chairrail) bcUnits.push(["chair", 1]);
+      var tu = r._trim || trimUnits(r);
+      if (tu.base > 0) bcUnits.push(["base", tu.base]);
       if (isStair && r.stair_risers && r.steps > 0) bcUnits.push(["risers", Math.round(r.steps * STAIR_FT_PER_STEP.risers / 10 * 100) / 100]);
       var bcTot = bcUnits.reduce(function (a, u) { return a + u[1]; }, 0) || 1;
       (sec.items || []).forEach(function (it) {
         var price = it.sales_price * k, L = it.label, n = Number(it.quantity) || 1;
+        /* v3.21: recap labels say how many (2 doors) and how long (about 44 ft); the cat stays the
+           Generator Catalog key the PDF uses for its Work Description text */
+        var cnt = function (one, many) { return n === 1 ? one : Math.round(n) + " " + many; };
+        var ft = function (name) { return isStair ? name : name + ", about " + Math.round(n * 10) + " ft"; };
         if (/^Walls/.test(L)) lines.push({ cat: "Walls", label: "Walls: preparation and two finish coats", price: price });
         else if (/^Ceiling/.test(L)) lines.push({ cat: "Ceiling", label: "Ceiling: two finish coats", price: price });
         else if (/^Closet shelving/.test(L)) lines.push({ cat: "Closet Shelving", label: "Closet shelving", price: price });
         else if (/^Closet/.test(L)) lines.push({ cat: "Closets", label: "Closet interior", price: price });
         else if (/^Primer/.test(L)) lines.push({ cat: "Primer", label: "Full prime, all surfaces", price: price });
-        else if (L === "Door - Frame Standard") lines.push({ cat: "Door - Frame (Standard)", label: n === 1 ? "Door frame" : "Door frames", price: price });
-        else if (L === "Window - Standard Frame") lines.push({ cat: "Window - Standard Frame", label: n === 1 ? "Window frame, standard" : "Window frames, standard", price: price });
-        else if (L === "Trim - Wainscotting") lines.push({ cat: "Trim - Wainscotting (10ft)", label: "Wainscoting", price: price });
+        else if (L === "Door - Frame Standard") lines.push({ cat: "Door - Frame (Standard)", label: cnt("Door frame", "door frames"), price: price });
+        else if (L === "Door - w/ Panels") lines.push({ cat: "Door - w/ Panels", label: cnt("Door", "doors"), price: price });
+        else if (L === "Trim - Crown Molding") lines.push({ cat: "Crown Molding", label: ft("Crown molding"), price: price });
+        else if (L === "Trim - Chair Rail") lines.push({ cat: "Chair Rail", label: ft("Chair rail"), price: price });
+        else if (L === "Trim - Radiator") lines.push({ cat: "Trim - Radiator (x1)", label: cnt("Radiator", "radiators"), price: price });
+        else if (/^Trim - Built-in Cabinet/.test(L)) lines.push({ cat: "Built-in Cabinet", label: "Built-in cabinet (" + String(r.builtin).toLowerCase() + ")", price: price });
+        else if (/^Trim - Bookcase/.test(L)) lines.push({ cat: "Bookcase", label: "Built-in bookcase (" + String(r.bookcase).toLowerCase() + ")", price: price });
+        else if (L === "Window - Standard Frame") lines.push({ cat: "Window - Standard Frame", label: cnt("Window frame, standard", "window frames, standard"), price: price });
+        else if (L === "Trim - Wainscotting") lines.push({ cat: "Trim - Wainscotting (10ft)", label: ft("Wainscoting"), price: price });
         else if (L === "Trim - Handrail") lines.push({ cat: "Trim - Handrail (10ft)", label: "Handrail", price: price });
         else if (L === "Trim - Spindles/Balusters") lines.push({ cat: "Trim - Spindles / Balusters (10ft)", label: "Spindles and balusters", price: price });
         else if (L === "Trim - Baseboard/Crown") bcUnits.forEach(function (u) {
           var part = price * u[1] / bcTot;
-          if (u[0] === "base") lines.push({ cat: "Trim - Baseboards (10ft)", label: "Baseboards", price: part });
+          if (u[0] === "base") lines.push({ cat: "Trim - Baseboards (10ft)", label: isStair ? "Baseboards" : "Baseboards, about " + Math.round(u[1] * 10) + " ft", price: part });
           if (u[0] === "crown") lines.push({ cat: "Crown Molding", label: "Crown molding", price: part });
           if (u[0] === "chair") lines.push({ cat: "Chair Rail", label: "Chair rail", price: part });
           if (u[0] === "risers") lines.push({ cat: "Stair Risers", label: "Stair risers (" + r.steps + " stairs)", price: part });
@@ -2567,7 +2926,8 @@
         name: name, size: isStair ? sizeLabel(r) : r.room_size + (dim ? " (" + dim + " ft)" : ""),
         repairs: roomCond(r) === "Superior", walls: r.walls_included !== false, ceiling: !!r.ceiling_included,
         closet: r.closet !== "not_included", doors: Number(r.doors) || 0, windows: Number(r.windows) || 0,
-        trim: !!(r.baseframes || r.crown || r.chairrail || r.wainscot || (isStair && (r.stair_risers || r.stair_handrail || r.stair_spindles))),
+        radiators: Number(r.radiators) || 0, builtin: hasBuiltin(r.builtin) ? r.builtin : "", bookcase: hasBuiltin(r.bookcase) ? r.bookcase : "",
+        trim: !!(r.baseframes || r.crown || r.chairrail || r.wainscot || r.radiators > 0 || hasBuiltin(r.builtin) || hasBuiltin(r.bookcase) || (isStair && (r.stair_risers || r.stair_handrail || r.stair_spindles))),
         stairs: isStair ? (Number(r.steps) || 0) : 0, notes: r.notes || "",
         lines: lines, total: r2(lines.reduce(function (a, l) { return a + l.price; }, 0))
       };
@@ -2650,6 +3010,22 @@
       '<div class="rpg-bar" aria-hidden="true"><i id="rpg-prep-bar"></i></div></div>';
   }
   var pdfStartedAt = 0;
+  /* v3.21: a re-quote under the same project id starts a fresh poll. Until IQ1 has written the
+     new estimate, the status row still holds the old PDF, so the poll ignores the previous URL
+     and any row whose total isn't the price on screen. pdfGen stops an older poll in flight. */
+  var pdfGen = 0, pdfStale = "", pdfExpect = 0;
+  function resetPdfState(expectTotal) {
+    if (pdfTimer) { clearTimeout(pdfTimer); pdfTimer = null; }
+    pdfGen++;
+    if (pdfUrl && pdfUrl !== "MOCK") pdfStale = pdfUrl;
+    pdfUrl = null; portalUrl = null; pdfGaveUp = false; pdfStartedAt = 0;
+    pdfExpect = expectTotal || 0;
+  }
+  function pdfFresh(d) {
+    if (!d || !d.pdf_url || d.pdf_url === pdfStale) return false;
+    var t = Number(d.total);
+    return !(pdfExpect && t > 0 && Math.abs(t - pdfExpect) >= 1);
+  }
   function refreshPdfSlots() {
     var slots = root.querySelectorAll(".rpg-pdf-slot");
     Array.prototype.forEach.call(slots, function (s) { s.innerHTML = pdfButtonHtml(); });
@@ -2680,8 +3056,10 @@
     if (!pdfStartedAt) pdfStartedAt = Date.now();
     if (pdfUrl || pdfGaveUp) { refreshPdfSlots(); return; }
     if (pdfTimer) return;
+    var gen = pdfGen;
     if (C.TEST_MODE || !C.PDF_STATUS_WEBHOOK_URL || (C.PDF_STATUS_WEBHOOK_URL || "").indexOf("REPLACE") === 0) {
       pdfTimer = setTimeout(function () {
+        if (gen !== pdfGen) return;
         pdfTimer = null; pdfUrl = "MOCK"; portalUrl = "MOCK";
         if (window.rpConsole) window.rpConsole("MOCK", "Estimate PDF + client portal ready (simulated after 3s)");
         refreshPdfSlots();
@@ -2690,18 +3068,109 @@
     }
     var tries = 0;
     (function poll() {
+      if (gen !== pdfGen) return;
       if (tries++ >= 30) { pdfGaveUp = true; pdfTimer = null; refreshPdfSlots(); return; }
       fetch(C.PDF_STATUS_WEBHOOK_URL + "?project_id=" + encodeURIComponent(state.projectId))
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d && d.pdf_url) {
+          if (gen !== pdfGen) return;
+          if (pdfFresh(d)) {
             pdfUrl = d.pdf_url; portalUrl = d.portal_url || null; pdfTimer = null;
             track("estimate_pdf_ready", { project_id: state.projectId });
             refreshPdfSlots();
           } else { pdfTimer = setTimeout(poll, 5000); }
         })
-        .catch(function () { pdfTimer = setTimeout(poll, 5000); });
+        .catch(function () { if (gen === pdfGen) pdfTimer = setTimeout(poll, 5000); });
     })();
+  }
+
+  /* ============ UNDER THE MINIMUM (v3.21, Ryan 2026-11-29) ============ */
+  /* Up to three things the client could add, picked from what their rooms leave out
+     (never "the ceiling" when every ceiling is already ticked). */
+  function belowMinHints() {
+    if (state.size !== "rooms") return [];
+    var multi = state.rooms.length > 1, out = [];
+    var the = function (r, what) { return "the " + (multi ? roomTitle(r) + " " : "") + what; };
+    var a = function (r, what) { return "a " + what + (multi ? " in the " + roomTitle(r) : ""); };
+    var checks = [
+      function (r) { return r.walls_included === false ? the(r, "walls") : ""; },
+      function (r) { return !r.ceiling_included ? the(r, "ceiling") : ""; },
+      function (r) { return (!r.baseframes && r.type_label !== STAIR_TYPE) ? the(r, "baseboards") : ""; },
+      function (r) { return !(Number(r.doors) > 0) ? a(r, "door") : ""; },
+      function (r) { return (r.closet === "not_included" && r.type_label !== STAIR_TYPE) ? a(r, "closet") : ""; },
+      function (r) { return !(Number(r.windows) > 0) ? a(r, "window") : ""; }
+    ];
+    checks.forEach(function (fn) {
+      if (out.length >= 3) return;
+      for (var i = 0; i < state.rooms.length; i++) { var t = fn(state.rooms[i]); if (t) { out.push(t); return; } }
+    });
+    return out;
+  }
+  function hintSentence(list) {
+    if (!list.length) return "";
+    var s = list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " or " + list[list.length - 1];
+    return "Like " + s + ".";
+  }
+  /* v3.21 (Ryan 2026-11-29): a lead who would rather have someone come and look can switch to the
+     in-person walkthrough from the room screen, the under-minimum screen and the price screen. */
+  function stepOpen(n, title) {
+    return '<div class="rpg-rs rpg-rs-' + n + '"><span class="rpg-rs-n" aria-hidden="true">' + n + '</span><div class="rpg-rs-h">' + title + "</div>";
+  }
+  function preferWtHtml() {
+    return operator.on ? "" : '<p class="rpg-note rpg-prefer-wt" style="text-align:center">Rather have us come and look? <a href="#" class="rpg-prefer-wt-link">Book a free walkthrough</a>.</p>';
+  }
+  function wirePreferWt(where, backFn) {
+    document.querySelectorAll(".rpg-prefer-wt-link").forEach(function (el) {
+      el.onclick = function (ev) {
+        ev.preventDefault();
+        track("triage_completed", { route: "walkthrough", type: state.type, size: "prefers_walkthrough_" + where });
+        routeWalkthrough("Let&rsquo;s schedule your free walkthrough.",
+          "We&rsquo;ll come and look at your project with you, then send you an exact price. Pick a time:", backFn);
+      };
+    });
+  }
+
+  function showBelowMinimum(quote, backFn, contactBack) {
+    var price = Math.round(quote.grand_total), need = MIN_PROJECT - price;
+    var rooms = state.size === "rooms";
+    var canAdd = rooms && state.rooms.length < maxRooms();
+    var hint = hintSentence(belowMinHints());
+    state.belowMin = true;
+    h('<div class="rpg-panel rpg-belowmin">' +
+      '<div class="rpg-q" style="margin-top:0;text-align:center">Your price</div>' +
+      '<div class="rpg-price" style="text-align:center">' + money(price) + "</div>" +
+      '<p class="rpg-min-line">Our jobs start at <strong>' + money(MIN_PROJECT) + '</strong>. You need <strong>' + money(need) + " more</strong>.</p>" +
+      '<p class="rpg-min-to">To get there you can:</p>' +
+      '<div class="rpg-min-choices">' +
+      '<button type="button" class="rpg-cta" id="rpg-min-more">' + (rooms ? "Add more to a room" : "Add more to your project") + "</button>" +
+      (hint ? '<p class="rpg-min-hint">' + esc(hint) + "</p>" : "") +
+      (canAdd ? '<button type="button" class="rpg-add" id="rpg-min-add">+ Add another room</button>' : "") +
+      '<button type="button" class="rpg-add" id="rpg-min-day">Book a Painter for a Day (' + money(C.PAINTER_DAY_PRICE || 850) + ")</button>" +
+      "</div>" +
+      (state.promo ? '<p class="rpg-note" style="text-align:center">Your ' + esc(state.promo.code) + " code comes off once you reach " + money(MIN_PROJECT) + ".</p>" : "") +
+      preferWtHtml() +
+      '<div style="text-align:center"><button type="button" class="rpg-back">&larr; back</button></div>' +
+      "</div>");
+    backHandler = contactBack;
+    var again = function () { showBelowMinimum(quote, backFn, contactBack); };
+    wirePreferWt("below_minimum", again);
+    document.getElementById("rpg-min-more").onclick = function () {
+      track("minimum_add_more", { project_id: state.projectId });
+      helperMore();
+      backFn();   /* back to the room builder with every room, photo and answer kept */
+    };
+    var add = document.getElementById("rpg-min-add");
+    if (add) add.onclick = function () {
+      track("minimum_add_room", { project_id: state.projectId });
+      if (state.rooms.length < maxRooms()) state.rooms.push(newRoom());
+      backFn();
+    };
+    document.getElementById("rpg-min-day").onclick = function () {
+      track("minimum_painter_day", { project_id: state.projectId, computed: price });
+      /* the v3.19 tag (IQ1 logs it, no deal, no estimate): the lead and photos are kept */
+      if (!state.dayLogged) { submitProject("PAINTER-DAY ROUTED (computed " + money(price) + " — below minimum)"); state.dayLogged = true; }
+      routeDay(true, again);
+    };
   }
 
   function showQuote(quote, backFn) {
@@ -2731,9 +3200,11 @@
       '<div style="text-align:center"><button class="rpg-cta" id="rpg-accept" disabled>Approve My Estimate</button></div>' +
       '</div>' +
       '<div class="rpg-note" style="text-align:center">Approving doesn&rsquo;t charge you anything. Our team gives your scope a quick review (typically within a few business hours), then your contract and ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email through our secure client portal &mdash; sign and pay there to lock your price and reserve your dates. Full terms: <a href="' + (C.TERMS_URL || "/terms") + '" target="_blank" rel="noopener">ryanpaintingco.com' + (C.TERMS_URL || "/terms") + '</a>. Questions? Call ' + C.PHONE_DISPLAY + ".</div>" +
+      preferWtHtml() +
       '<div style="text-align:center"><button type="button" class="rpg-back">&larr; edit my project</button></div>' +
       "</div><div id='rpg-terms'></div>");
     backHandler = backFn;
+    wirePreferWt("quote", function () { showQuote(quote, backFn); });
     startPdfPoll();
     approveState();
     document.getElementById("rpg-accept").onclick = function () {
@@ -2845,7 +3316,7 @@
   function routeDay(fromQuote, backFn) {
     track("painter_day_viewed", { from_quote: !!fromQuote });
     var intro = fromQuote
-      ? '<p>Good news &mdash; a project your size fits our <strong>Painter for a Day</strong> service perfectly: a professional Ryan Painting painter, for a full day, at your place. No estimate needed.</p>'
+      ? '<p>A small job like yours is a good fit for our <strong>Painter for a Day</strong>. One of our painters comes to your home for a full day. No estimate needed.</p>'
       : '<p>For touch-ups, small repairs, ceilings-only refreshes, and short lists of items (a door, some shutters, a stretch of trim), skip the estimate entirely: a professional Ryan Painting painter, for a full day, at your place.</p>';
     h('<div class="rpg-panel">' +
       '<div class="rpg-q" style="margin-top:0">Hire a Painter for a Day</div>' +
@@ -2878,11 +3349,28 @@
       cEl.innerHTML = '<div class="mock-embed">&#128197; ' + esc(label || "Scheduler") + " loads here on the live page<br><small>(embeds are simulated in this preview)</small></div>";
       return;
     }
-    cEl.innerHTML = '<div class="meetings-iframe-container" data-src="' + url + (url.indexOf("?") > -1 ? "&" : "?") + 'embed=true"></div>';
+    var ls = leadSrc();
+    var tag = /^(deed|nbr)-/.test(ls) ? "&utm_source=postcard&utm_medium=direct-mail&utm_campaign=" + encodeURIComponent(ls) : "";
+    cEl.innerHTML = '<div class="meetings-iframe-container" data-src="' + url + (url.indexOf("?") > -1 ? "&" : "?") + 'embed=true' + tag + '"></div>';
     var s = document.createElement("script");
     s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
     cEl.appendChild(s);
   }
+
+  /* lead_src (2026-11-28, Ryan): postcard / campaign attribution. ?src= wins, utm_campaign is the
+     fallback; kept for the browser session so it survives moving between pages before quoting. */
+  function leadSrc() {
+    var clean = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 60); };
+    var v = "";
+    try {
+      var q = new URLSearchParams(location.search);
+      v = clean(q.get("src") || q.get("utm_campaign"));
+      if (v) sessionStorage.setItem("rp_lead_src", v);
+      else v = clean(sessionStorage.getItem("rp_lead_src"));
+    } catch (e) {}
+    return v;
+  }
+  leadSrc();   // read once on load so the value is stored even if the URL changes later
 
   function scopeSummary() {
     var s;
@@ -2893,7 +3381,9 @@
           ? " [" + r.steps + " steps: " + (STAIR_TRIM.filter(function (t) { return r[t[0]]; })
               .map(function (t) { return t[2]; }).join("+") || "walls only") + "]" : "";
         return roomTitle(r) + st + (r.walls_included === false ? " NO WALLS" : "") + (r.ceiling_included ? "+ceiling" : "") + " (" + r.doors + "d/" + r.windows + "w" +
-          (t ? "/" + t : "") + (r.closet !== "not_included" ? "/" + r.closet + " closet" + (r.closet_shelves ? "+shelves" : "") : "") + ")" +
+          (t ? "/" + t : "") + (r.closet !== "not_included" ? "/" + r.closet + " closet" + (r.closet_shelves ? "+shelves" : "") : "") +
+          (Number(r.radiators) > 0 ? "/" + r.radiators + " radiator" + (r.radiators > 1 ? "s" : "") : "") +
+          (hasBuiltin(r.builtin) ? "/" + r.builtin + " built-in cabinet" : "") + (hasBuiltin(r.bookcase) ? "/" + r.bookcase + " built-in bookcase" : "") + ")" +
           (roomCond(r) === "Superior" ? " REPAIRS" : "") + (r.notes ? " NOTES: " + r.notes : "");
       }).join("; ") + "; condition: " + projectCondition();
     } else {
@@ -2946,6 +3436,7 @@
       promo_code: state.promo ? state.promo.code : "",
       promo_pct: state.promo ? state.promo.pct : 0,
       promo_discount: (state.quote && state.quote.promo_discount) || 0,
+      lead_src: leadSrc(),
       materials_total: state.quote ? Math.round(state.quote.materials_total || 0) : 0,
       duration_days: state.quote && state.quote.production ? state.quote.production.duration_days || 0 : 0,
       recap_html: state.quote ? scopeRecapHtml() : "",
@@ -2955,6 +3446,7 @@
           walls: r.walls_included !== false, ceiling: !!r.ceiling_included, closet: r.closet, closet_shelves: !!r.closet_shelves, condition: roomCond(r),
           doors: r.doors, windows: r.windows, baseframes: !!r.baseframes, crown: !!r.crown,
           wainscot: !!r.wainscot, chairrail: !!r.chairrail, notes: r.notes || "",
+          radiators: Number(r.radiators) || 0, builtin: hasBuiltin(r.builtin) ? r.builtin : "", bookcase: hasBuiltin(r.bookcase) ? r.bookcase : "",
           steps: r.steps || 0, stair_risers: !!r.stair_risers,
           stair_handrail: !!r.stair_handrail, stair_spindles: !!r.stair_spindles };
       }) : [],
@@ -3076,6 +3568,7 @@
         closet_shelves: !!r.closet_shelves, condition: r.condition || parsed.condition || "Standard",
         notes: r.notes || "", images: [], photos_on_file: true,
         baseframes: !!r.baseframes, crown: !!r.crown, wainscot: !!r.wainscot, chairrail: !!r.chairrail,
+        radiators: Number(r.radiators) || 0, builtin: hasBuiltin(r.builtin) ? r.builtin : "none", bookcase: hasBuiltin(r.bookcase) ? r.bookcase : "none",
         steps: Number(r.steps) || 0, stair_risers: !!r.stair_risers,
         stair_handrail: !!r.stair_handrail, stair_spindles: !!r.stair_spindles };
     });
@@ -3337,6 +3830,11 @@
             if (+g.DEPOSIT_PERCENT > 0 && +g.DEPOSIT_PERCENT < 1) { C.DEPOSIT_PERCENT = +g.DEPOSIT_PERCENT; DEPOSIT_PCT = +g.DEPOSIT_PERCENT; }
             if (+g.RUSH_MULTIPLIER >= 1 && +g.RUSH_MULTIPLIER <= 3) C.RUSH_MULTIPLIER = +g.RUSH_MULTIPLIER;
             if (+g.PAINTER_DAY_PRICE > 0) C.PAINTER_DAY_PRICE = +g.PAINTER_DAY_PRICE;
+            /* v3.21 helper switch: 0 turns it off, 1 on, blank keeps the built-in value */
+            if (g.HELPER_ON !== undefined && g.HELPER_ON !== null && String(g.HELPER_ON).trim() !== "") {
+              if (Number(g.HELPER_ON) === 0) C.HELPER_ON = false; else if (Number(g.HELPER_ON) === 1) C.HELPER_ON = true;
+              helperQueue();
+            }
             if (+g.TRANSPARENT_DECK_MULTIPLIER > 0) C.TRANSPARENT_DECK_MULTIPLIER = +g.TRANSPARENT_DECK_MULTIPLIER;
             if (+g.DECK_SOLID_MULTIPLIER > 0) C.DECK_SOLID_MULTIPLIER = +g.DECK_SOLID_MULTIPLIER;
             if (+g.requires_walkthrough_min > 0) WALKTHROUGH_CAP = +g.requires_walkthrough_min;
