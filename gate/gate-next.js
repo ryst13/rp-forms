@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.20 + 3% premium fallback | source sha 75a88aff9dc4 | 2026-11-29 */
+   Build: v3.21 helper, under-minimum screen, re-quote PDF fix, counts on PDF lines | source sha 72dc072db1d2 | 2026-11-29 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.20 + 3% premium fallback 75a88aff9dc4";
+  window.__rpGateBuild = "v3.21 helper, under-minimum screen, re-quote PDF fix, counts on PDF lines 72dc072db1d2";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -12,7 +12,7 @@
   });
   var st = d.createElement("style");
   st.setAttribute("data-rp-gate", "1");
-  st.textContent = "\n  /* Designed for a DARK page section: base text is white; white cards re-assert dark text. */\n  #rp-gate { max-width: 640px; margin: 0 auto; font-family: 'Open Sans', -apple-system, sans-serif;\n    color: #fff; border: 2px solid #000; border-radius: 14px; padding: 24px; }\n  @media (max-width: 560px) { #rp-gate { padding: 16px; } }\n  #rp-gate p, #rp-gate label, #rp-gate summary, #rp-gate h1, #rp-gate h2, #rp-gate h3 { color: inherit; }\n  /* a11y: on a light page section (set by script, e.g. /proposal) the text outside the white cards turns dark */\n  #rp-gate.rpg-light { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-q, #rp-gate.rpg-light > .rpg-lbl, #rp-gate.rpg-light > .rpg-note,\n  #rp-gate.rpg-light > .rpg-inline, #rp-gate.rpg-light > .rpg-chk { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-back { color: #1d5f2f; }\n  .rpg-q { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 0.8em; color: #fff;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-room .rpg-q, .rpg-panel .rpg-q { color: #1c1e1c; }\n  .rpg-room, .rpg-panel { color: #1c1e1c; }\n  .rpg-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }\n  @media (max-width: 560px) { .rpg-opts { grid-template-columns: 1fr; } }\n  .rpg-opt { padding: 16px 14px; border: 2px solid #d8d8d8; border-radius: 10px;\n    background: #fff; color: #1c1e1c; cursor: pointer; font-size: 1rem; text-align: center;\n    transition: border-color .15s, background .15s; font-family: inherit; }\n  .rpg-opt:hover { border-color: #70d44b; background: #70d44b; color: #000; }\n  .rpg-sel2 { border-color: #24a149; background: #f2faf4; }\n  /* a11y: one focus ring for every control; dark ring with a thin white gap shows on the green section and on white cards */\n  #rp-gate :focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }\n  #rp-gate .rpg-q:focus { outline: none; box-shadow: none; }\n  .rpg-back { background: none; border: none; color: #fff; cursor: pointer;\n    font-size: .9rem; margin-top: 14px; text-decoration: underline; padding: 0; font-family: inherit; }\n  .rpg-room .rpg-back, .rpg-panel .rpg-back { color: #1d5f2f; }\n  .rpg-cta { display: inline-block; margin-top: 16px; padding: 14px 26px; border: none;\n    border-radius: 8px; background: #000; color: #fff; font-size: 1.05rem;\n    font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-cta:hover { background: #70d44b; color: #000; }\n  .rpg-panel { border: 1px solid #e2e2e2; border-radius: 12px; padding: 22px; margin-top: 18px; background: #fff; }\n  .rpg-panel ul { padding-left: 20px; }\n  .rpg-price { font-size: 2rem; font-weight: 700; color: #1d5f2f; margin: .3em 0;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-note { font-size: .85rem; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-note, .rpg-panel .rpg-note { color: #666; }\n  .rpg-room .rpg-repairs { margin-top: 8px; }\n  .rpg-room .rpg-repairs-on { background: #fff6dd; border-left: 4px solid #d99a00; padding: 8px 10px; color: #3b2f00; font-weight: 600; }\n  .rpg-repairs a { color: #1d5f2f; font-weight: 700; text-decoration: underline; }\n  .rpg-field { width: 100%; padding: 12px; margin: 6px 0; border: 1.5px solid #ccc;\n    border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-err { color: #b3261e; font-size: .9rem; font-weight: 600; display: none; background: #fff; border: 1.5px solid #b3261e; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }\n  #rpg-accept, #rpg-accept-final { background: #fff; color: #1d5f2f; border: 2px solid #24a149; }\n  #rpg-accept:hover, #rpg-accept-final:hover { background: #70d44b; border-color: #70d44b; color: #000; }\n  .rpg-check { width: 44px; height: 44px; border-radius: 50%; background: #e7f6ec; color: #1d5f2f;\n    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }\n  .rpg-room { border: 1px solid #e2e2e2; border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }\n  .rpg-room.rpg-timing { background: #eaf6e4; border: 2px solid #70d44b; }\n  .rpg-room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n  .rpg-x { background: none; border: none; color: #b3261e; font-size: .8rem; cursor: pointer; text-decoration: underline; font-family: inherit; }\n  .rpg-lbl { display: block; font-size: .82rem; font-weight: 600; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-lbl, .rpg-panel .rpg-lbl { color: #4a4f4a; }\n  .rpg-sel { margin-top: 4px; }\n  .rpg-segrow { display: flex; gap: 8px; margin-top: 6px; }\n  .rpg-seg { flex: 1; padding: 10px 6px; border: 2px solid #d8d8d8; border-radius: 8px; background: #fff;\n    color: #1c1e1c; cursor: pointer; font-size: .9rem; font-family: inherit; }\n  .rpg-seg-on { border-color: #24a149; background: #f2faf4; font-weight: 600; }\n  .rpg-inline { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; align-items: center; }\n  .rpg-chk { font-size: .92rem; display: flex; align-items: center; gap: 6px; color: inherit; }\n  .rpg-num { width: 64px; padding: 8px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;\n    margin-left: 6px; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-add { display: block; width: 100%; padding: 12px; margin-top: 4px; border: 2px dashed #b9ddb9;\n    border-radius: 10px; background: #fbfefb; color: #1d5f2f; font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-add:hover { border-color: #24a149; }\n  .rpg-bd { margin: 16px 0 4px; border-top: 1px solid #eee; padding-top: 10px; }\n  .rpg-bd summary { cursor: pointer; font-weight: 600; color: #1d5f2f; }\n  .rpg-bd-sec { margin-top: 10px; }\n  .rpg-bd-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; }\n  .rpg-bd-item { display: flex; justify-content: space-between; font-size: .85rem; color: #666; padding-left: 14px; margin-top: 2px; }\n  .rpg-bd-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e2e2e2;\n    margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }\n  .rpg-photo-ok { display: inline-block; background: #e7f6ec; color: #1d5f2f; font-weight: 600;\n    border: 1.5px solid #24a149; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: .88rem; }\n  .rpg-photo-ok a { color: #b3261e; }\n  .rpg-thumbs { margin-top: 6px; }\n  .rpg-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; border: 2px solid #24a149; }\n  .rpg-ceil-note { background: #70d44b; color: #1c1e1c; font-size: .9rem; font-weight: 600; text-align: center;\n    padding: 10px 14px; border-radius: 8px; margin-top: 12px; }\n  .rpg-ceil-note a { color: #0a2ea8; }\n  #rp-bird { display: none; pointer-events: none; transition: transform 1.6s cubic-bezier(.33,.72,.28,.99); will-change: transform; animation: rpBirdSway 5s ease-in-out infinite; }\n  .rpg-prep { background: #fff; border: 2px solid #70d44b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; text-align: left; color: #1c1e1c; }\n  .rpg-prep b { display: block; font-size: 1rem; margin-bottom: 4px; }\n  .rpg-prep .rpg-bar { height: 8px; background: #e6efe2; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }\n  .rpg-prep .rpg-bar i { display: block; height: 100%; width: 5%; background: #24a149; transition: width 1s linear; }\n  .rpg-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b9dcae; border-top-color: #24a149; border-radius: 50%; animation: rpSpin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }\n  @keyframes rpSpin { to { transform: rotate(360deg); } }\n  .rpg-approve-wait { opacity: .55; }\n  .rpg-approve-wait .rpg-cta { background: #9aa39a; cursor: not-allowed; }\n  @keyframes rpBirdSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }\n  @media (prefers-reduced-motion: reduce) { #rp-bird { transition: none; animation: none; } }\n  @media (max-width: 767px) { #rp-bird { display: none !important; } }\n";
+  st.textContent = "\n  /* Designed for a DARK page section: base text is white; white cards re-assert dark text. */\n  #rp-gate { max-width: 640px; margin: 0 auto; font-family: 'Open Sans', -apple-system, sans-serif;\n    color: #fff; border: 2px solid #000; border-radius: 14px; padding: 24px; }\n  @media (max-width: 560px) { #rp-gate { padding: 16px; } }\n  #rp-gate p, #rp-gate label, #rp-gate summary, #rp-gate h1, #rp-gate h2, #rp-gate h3 { color: inherit; }\n  /* a11y: on a light page section (set by script, e.g. /proposal) the text outside the white cards turns dark */\n  #rp-gate.rpg-light { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-q, #rp-gate.rpg-light > .rpg-lbl, #rp-gate.rpg-light > .rpg-note,\n  #rp-gate.rpg-light > .rpg-inline, #rp-gate.rpg-light > .rpg-chk { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-back { color: #1d5f2f; }\n  .rpg-q { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 0.8em; color: #fff;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-room .rpg-q, .rpg-panel .rpg-q { color: #1c1e1c; }\n  .rpg-room, .rpg-panel { color: #1c1e1c; }\n  .rpg-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }\n  @media (max-width: 560px) { .rpg-opts { grid-template-columns: 1fr; } }\n  .rpg-opt { padding: 16px 14px; border: 2px solid #d8d8d8; border-radius: 10px;\n    background: #fff; color: #1c1e1c; cursor: pointer; font-size: 1rem; text-align: center;\n    transition: border-color .15s, background .15s; font-family: inherit; }\n  .rpg-opt:hover { border-color: #70d44b; background: #70d44b; color: #000; }\n  .rpg-sel2 { border-color: #24a149; background: #f2faf4; }\n  /* a11y: one focus ring for every control; dark ring with a thin white gap shows on the green section and on white cards */\n  #rp-gate :focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }\n  #rp-gate .rpg-q:focus { outline: none; box-shadow: none; }\n  .rpg-back { background: none; border: none; color: #fff; cursor: pointer;\n    font-size: .9rem; margin-top: 14px; text-decoration: underline; padding: 0; font-family: inherit; }\n  .rpg-room .rpg-back, .rpg-panel .rpg-back { color: #1d5f2f; }\n  .rpg-cta { display: inline-block; margin-top: 16px; padding: 14px 26px; border: none;\n    border-radius: 8px; background: #000; color: #fff; font-size: 1.05rem;\n    font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-cta:hover { background: #70d44b; color: #000; }\n  .rpg-panel { border: 1px solid #e2e2e2; border-radius: 12px; padding: 22px; margin-top: 18px; background: #fff; }\n  .rpg-panel ul { padding-left: 20px; }\n  .rpg-price { font-size: 2rem; font-weight: 700; color: #1d5f2f; margin: .3em 0;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-note { font-size: .85rem; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-note, .rpg-panel .rpg-note { color: #666; }\n  .rpg-room .rpg-repairs { margin-top: 8px; }\n  .rpg-room .rpg-repairs-on { background: #fff6dd; border-left: 4px solid #d99a00; padding: 8px 10px; color: #3b2f00; font-weight: 600; }\n  .rpg-repairs a { color: #1d5f2f; font-weight: 700; text-decoration: underline; }\n  .rpg-field { width: 100%; padding: 12px; margin: 6px 0; border: 1.5px solid #ccc;\n    border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-err { color: #b3261e; font-size: .9rem; font-weight: 600; display: none; background: #fff; border: 1.5px solid #b3261e; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }\n  #rpg-accept, #rpg-accept-final { background: #fff; color: #1d5f2f; border: 2px solid #24a149; }\n  #rpg-accept:hover, #rpg-accept-final:hover { background: #70d44b; border-color: #70d44b; color: #000; }\n  .rpg-check { width: 44px; height: 44px; border-radius: 50%; background: #e7f6ec; color: #1d5f2f;\n    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }\n  .rpg-room { border: 1px solid #e2e2e2; border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }\n  .rpg-room.rpg-timing { background: #eaf6e4; border: 2px solid #70d44b; }\n  .rpg-room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n  .rpg-x { background: none; border: none; color: #b3261e; font-size: .8rem; cursor: pointer; text-decoration: underline; font-family: inherit; }\n  .rpg-lbl { display: block; font-size: .82rem; font-weight: 600; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-lbl, .rpg-panel .rpg-lbl { color: #4a4f4a; }\n  .rpg-sel { margin-top: 4px; }\n  .rpg-segrow { display: flex; gap: 8px; margin-top: 6px; }\n  .rpg-seg { flex: 1; padding: 10px 6px; border: 2px solid #d8d8d8; border-radius: 8px; background: #fff;\n    color: #1c1e1c; cursor: pointer; font-size: .9rem; font-family: inherit; }\n  .rpg-seg-on { border-color: #24a149; background: #f2faf4; font-weight: 600; }\n  .rpg-inline { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; align-items: center; }\n  .rpg-chk { font-size: .92rem; display: flex; align-items: center; gap: 6px; color: inherit; }\n  .rpg-num { width: 64px; padding: 8px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;\n    margin-left: 6px; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-add { display: block; width: 100%; padding: 12px; margin-top: 4px; border: 2px dashed #b9ddb9;\n    border-radius: 10px; background: #fbfefb; color: #1d5f2f; font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-add:hover { border-color: #24a149; }\n  .rpg-bd { margin: 16px 0 4px; border-top: 1px solid #eee; padding-top: 10px; }\n  .rpg-bd summary { cursor: pointer; font-weight: 600; color: #1d5f2f; }\n  .rpg-bd-sec { margin-top: 10px; }\n  .rpg-bd-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; }\n  .rpg-bd-item { display: flex; justify-content: space-between; font-size: .85rem; color: #666; padding-left: 14px; margin-top: 2px; }\n  .rpg-bd-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e2e2e2;\n    margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }\n  .rpg-photo-ok { display: inline-block; background: #e7f6ec; color: #1d5f2f; font-weight: 600;\n    border: 1.5px solid #24a149; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: .88rem; }\n  .rpg-photo-ok a { color: #b3261e; }\n  .rpg-thumbs { margin-top: 6px; }\n  .rpg-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; border: 2px solid #24a149; }\n  .rpg-ceil-note { background: #70d44b; color: #1c1e1c; font-size: .9rem; font-weight: 600; text-align: center;\n    padding: 10px 14px; border-radius: 8px; margin-top: 12px; }\n  .rpg-ceil-note a { color: #0a2ea8; }\n  #rp-bird { display: none; pointer-events: none; transition: transform 1.6s cubic-bezier(.33,.72,.28,.99); will-change: transform; animation: rpBirdSway 5s ease-in-out infinite; }\n  .rpg-prep { background: #fff; border: 2px solid #70d44b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; text-align: left; color: #1c1e1c; }\n  .rpg-prep b { display: block; font-size: 1rem; margin-bottom: 4px; }\n  .rpg-prep .rpg-bar { height: 8px; background: #e6efe2; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }\n  .rpg-prep .rpg-bar i { display: block; height: 100%; width: 5%; background: #24a149; transition: width 1s linear; }\n  .rpg-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b9dcae; border-top-color: #24a149; border-radius: 50%; animation: rpSpin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }\n  @keyframes rpSpin { to { transform: rotate(360deg); } }\n  .rpg-approve-wait { opacity: .55; }\n  .rpg-approve-wait .rpg-cta { background: #9aa39a; cursor: not-allowed; }\n  @keyframes rpBirdSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }\n  @media (prefers-reduced-motion: reduce) { #rp-bird { transition: none; animation: none; } }\n  @media (max-width: 767px) { #rp-bird { display: none !important; } }\n  /* v3.21 under-minimum screen */\n  .rpg-belowmin .rpg-min-line { text-align: center; font-size: 1.05rem; margin: 6px 0 2px; }\n  .rpg-belowmin .rpg-min-to { font-weight: 600; margin: 16px 0 4px; text-align: center; }\n  .rpg-min-choices { max-width: 420px; margin: 0 auto; text-align: center; }\n  .rpg-min-choices .rpg-cta { display: block; width: 100%; margin-top: 8px; }\n  .rpg-min-choices .rpg-add { margin-top: 10px; }\n  .rpg-min-hint { font-size: .9rem; color: #4a4f4a; margin: 6px 0 4px; }\n  /* v3.21 helper: glow + one-line bubble; never takes clicks */\n  #rp-gate .rpg-help-glow:not(:focus-visible) { box-shadow: 0 0 0 3px #84d444, 0 0 0 8px rgba(132,212,68,.28); border-radius: 10px; }\n  @media (prefers-reduced-motion: no-preference) { #rp-gate .rpg-help-glow:not(:focus-visible) { animation: rpgHelpPulse 2.4s ease-in-out infinite; } }\n  @keyframes rpgHelpPulse { 0%,100% { box-shadow: 0 0 0 3px #84d444, 0 0 0 6px rgba(132,212,68,.30); } 50% { box-shadow: 0 0 0 3px #84d444, 0 0 0 11px rgba(132,212,68,.10); } }\n  .rpg-help-bubble { position: absolute; z-index: 999; display: none; box-sizing: border-box; pointer-events: none;\n    background: #1d5f2f; color: #fff; border: 2px solid #84d444; border-radius: 12px; padding: 9px 13px; text-align: left;\n    font: 600 .95rem/1.35 'Open Sans', -apple-system, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.25); }\n  .rpg-help-bubble::after { content: \"\"; position: absolute; width: 12px; height: 12px; background: #1d5f2f; border: 2px solid #84d444; transform: rotate(45deg); }\n  .rpg-help-up::after { bottom: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-top: none; border-left: none; }\n  .rpg-help-down::after { top: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-bottom: none; border-right: none; }\n  .rpg-help-left::after { left: -8px; top: calc(var(--rpg-ay, 20px) - 8px); border-top: none; border-right: none; }\n  .rpg-help-bar { max-width: 640px; margin: 0 auto 8px; text-align: right; }\n  .rpg-help-toggle { background: #fff; color: #1d5f2f; border: 2px solid #84d444; border-radius: 999px; padding: 6px 14px; min-height: 32px;\n    font: 600 .85rem 'Open Sans', -apple-system, sans-serif; cursor: pointer; }\n  .rpg-help-toggle:focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; }\n";
   d.head.appendChild(st);
 })();
 
@@ -35,6 +35,7 @@
     GOOGLE_MAPS_API_KEY: "AIzaSyBAMUj3eiWOzUw-7sw9YNMX7cmiRndK01g", // enable Places API on the key; used for address autocomplete
     TERMS_URL: "/terms",
     MIN_PROJECT: 1250,   /* v3.20: Ryan 2026-11-28 (PRICING gate|MIN_PROJECT overrides) */
+    HELPER_ON: true,     /* v3.21: the 'what to do next' helper (PRICING gate|HELPER_ON = 0 turns it off) */
     RUSH_MULTIPLIER: 1.3, // rush = complete within the coming week
     MAX_SQ_ROOMS: 6, // interior self-quote room cap (baked fallback, keep equal to the sheet); live value = PRICING sheet gate/MAX_SQ_ROOMS, so a change (6 from 2026-11-21; maybe lower in March, tbc) is a sheet edit, no publish
     DEPOSIT_PERCENT: 0.30,
@@ -1505,6 +1506,224 @@
     }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   }
 
+  /* ============ HELPER (v3.21, Ryan 2026-11-29) ============
+     A soft "what to do next" guide for anyone who wants a hand. It reads what is on screen and
+     what has been filled in, glows the next unfinished thing and shows one short sentence by it.
+     It never blocks a click (pointer-events: none), never moves focus and never scrolls. The
+     order is not forced: it looks at the room the visitor last touched first. On by default;
+     "Hide helper" is remembered on this device. Off everywhere with C.HELPER_ON = false or
+     PRICING gate|HELPER_ON = 0. Not shown in operator mode or on the booking calendar screens.
+     Wide screens: the sentence sits beside the form, covering nothing. Narrow screens: just above
+     the thing it points at, over that thing's own label (some screens glow only). */
+  var HELPER_KEY = "rp_gate_helper";
+  var helper = { bubble: null, txt: null, bar: null, btn: null, target: null, text: "", lastRoom: -1, queued: false, more: false, pdfOpened: false,
+    touched: window.WeakMap ? new WeakMap() : null };
+  var HELPER_SCOPE_F = { walls_included: 1, ceiling_included: 1, closet: 1, closet_shelves: 1, baseframes: 1, crown: 1, chairrail: 1, wainscot: 1,
+    doors: 1, windows: 1, radiators: 1, builtin: 1, bookcase: 1, steps: 1, stair_risers: 1, stair_handrail: 1, stair_spindles: 1 };
+  function helperPref() { try { return localStorage.getItem(HELPER_KEY) !== "off"; } catch (e) { return true; } }
+  function helperSetPref(on) { try { localStorage.setItem(HELPER_KEY, on ? "on" : "off"); } catch (e) {} }
+  function helperAllowed() { return !!root && C.HELPER_ON !== false && !operator.on; }
+  function helperTouched(r, f) { var m = helper.touched && r ? helper.touched.get(r) : null; return !!(m && m[f]); }
+  function helperTouch(r, f) {
+    if (!helper.touched || !r) return;
+    var m = helper.touched.get(r) || {};
+    m[f] = 1; if (HELPER_SCOPE_F[f]) m.scope = 1;
+    helper.touched.set(r, m);
+  }
+  function helperShown(el) { return !!(el && el.offsetParent !== null && el.getClientRects().length); }
+  function helperMore() { helper.more = true; }
+  /* what to point at: { el, text, quietPhone } or null */
+  function helperRooms() {
+    var cards = Array.prototype.filter.call(root.querySelectorAll(".rpg-room"), function (c) { return c.querySelector(".rpg-room-photos"); });
+    var order = [];
+    if (helper.lastRoom >= 0 && helper.lastRoom < state.rooms.length) order.push(helper.lastRoom);
+    for (var i = 0; i < state.rooms.length; i++) if (order.indexOf(i) < 0) order.push(i);
+    for (var k = 0; k < order.length; k++) {
+      var j = order[k], r = state.rooms[j], card = cards[j];
+      if (!r || !card) continue;
+      var started = (r.images || []).length > 0;
+      /* a later step counts for the earlier ones: keeping the default type and picking a size is fine */
+      var tScope = started || helperTouched(r, "scope"), tSize = tScope || helperTouched(r, "room_size"), tType = tSize || helperTouched(r, "type_label");
+      var typeSel = card.querySelector('select[data-f="type_label"]');
+      if (!tType) return { el: typeSel, text: "Pick which room this is." };
+      var sizeRow = card.querySelector('button[data-f="room_size"]');
+      sizeRow = sizeRow ? sizeRow.parentNode : null;
+      if (!tSize) return { el: sizeRow,
+        text: r.type_label === STAIR_TYPE ? "How many floors does the stairwell go through?" : "Is it small, medium or big? Medium is about a normal bedroom." };
+      var wallsBox = card.querySelector('input[data-f="walls_included"]');
+      var scopeRow = wallsBox ? wallsBox.closest(".rpg-inline") : null;
+      if (!roomHasScope(r)) return { el: scopeRow, text: "Tick at least one thing to paint here." };
+      if (!tScope) return { el: scopeRow, text: "Check what we paint. Untick anything you don’t want." };
+      if (!started) {
+        var ph = card.querySelector(".rpg-room-photos");
+        return { el: ph, text: "Add 1 to 3 photos of this room." };
+      }
+    }
+    if (helper.more && cards.length) {
+      var last = cards[Math.max(0, Math.min(cards.length - 1, helper.lastRoom >= 0 ? helper.lastRoom : cards.length - 1))];
+      var wb = last.querySelector('input[data-f="walls_included"]');
+      var hint = hintSentence(belowMinHints());
+      return { el: wb ? wb.closest(".rpg-inline") : last, text: "Add more here." + (hint ? " " + hint : "") };
+    }
+    return { el: root.querySelector("#rpg-rooms-go"), text: "All done? Tap Continue." };
+  }
+  function helperContact() {
+    var v = function (id) { var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
+    if (!v("rpg-name")) return { el: document.getElementById("rpg-name"), text: "Type your name." };
+    if (!/.+@.+\..+/.test(v("rpg-email"))) return { el: document.getElementById("rpg-email"), text: "Type your email. We send your price there." };
+    if (v("rpg-phone").length < 7) return { el: document.getElementById("rpg-phone"), text: "Type your phone number." };
+    var addrOk = (state.address && state.address.street && state.address.zip) || parseTypedAddress(v("rpg-addr"));
+    if (!addrOk) return { el: document.getElementById("rpg-addr"), text: "Type the address of the house. Then pick it from the list." };
+    return { el: document.getElementById("rpg-c-go"), text: "All done? Tap See my quote." };
+  }
+  function helperPick() {
+    var q = function (sel) { return root.querySelector(sel); };
+    var meet = q("#rpg-meet");
+    if (meet && meet.childNodes.length) return null;            /* booking calendar on screen */
+    if (q("#rpg-terms-panel")) return null;                     /* terms box open: let them read */
+    if (q("#rpg-rooms-go")) return helperRooms();
+    if (q("#rpg-c-go")) return helperContact();
+    if (q("#rpg-zip1")) {
+      var z = q("#rpg-zip1");
+      return String(z.value).replace(/\D/g, "").length === 5 ? { el: q("#rpg-zip1-go"), text: "Now tap Continue." } : { el: z, text: "Type the ZIP code of the house." };
+    }
+    if (q(".rpg-belowmin")) return { el: q(".rpg-min-choices"), text: "Pick one to keep going.", quietPhone: true };
+    if (q("#rpg-accept")) {
+      if (!(pdfUrl || pdfGaveUp)) return { el: q(".rpg-pdf-slot"), text: "Your written estimate is on its way. It takes about a minute.", quietPhone: true };
+      var doc = q(".rpg-pdf-slot a, .rpg-pdf-slot button");
+      if (pdfUrl && doc && !helper.pdfOpened) return { el: doc, text: "Tap here to read your estimate.", quietPhone: true };
+      return { el: q("#rpg-accept"), text: "Happy with it? Tap Approve My Estimate.", quietPhone: true };
+    }
+    if (q("#rpg-day-book")) return { el: q("#rpg-day-book"), text: "Tap here to pick your day.", quietPhone: true };
+    if (q("#rpg-draft-go")) return { el: q("#rpg-draft-go"), text: "Tap here to carry on where you left off.", quietPhone: true };
+    var hd = q(".rpg-q"), head = hd ? hd.textContent : "";
+    if (/What kind of project/.test(head)) return { el: q(".rpg-opts"), text: "Tap the kind of job you have." };
+    if (/How big is the project/.test(head)) return { el: q(".rpg-opts"), text: "How many rooms? Tap one." };
+    return null;
+  }
+  function helperQueue() {
+    if (helper.queued || !helper.bubble) return;
+    helper.queued = true;
+    (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () { setTimeout(helperUpdate, 0); });
+  }
+  function helperHideBubble() { helper.bubble.style.display = "none"; }
+  function helperUpdate() {
+    helper.queued = false;
+    if (!helper.bubble) return;
+    helperRender();
+    var say = helper.bubble.style.display === "block" ? helper.text : "";
+    if (helper.live && say !== helper.said) { helper.live.textContent = say; helper.said = say; }
+  }
+  function helperRender() {
+    var allowed = helperAllowed();
+    var pick = null;
+    try { pick = allowed ? helperPick() : null; } catch (e) { pick = null; }
+    var meet = root.querySelector("#rpg-meet");
+    var calendar = !!(meet && meet.childNodes.length);
+    helper.bar.style.display = (!allowed || calendar || !root.firstChild) ? "none" : "";
+    var on = allowed && helperPref();
+    helper.btn.textContent = on ? "Hide helper" : "Show helper";
+    helper.btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var tgt = on && pick && helperShown(pick.el) ? pick.el : null;
+    if (helper.target && helper.target !== tgt) helper.target.classList.remove("rpg-help-glow");
+    helper.target = tgt;
+    if (!tgt) { helperHideBubble(); return; }
+    if (!tgt.classList.contains("rpg-help-glow")) tgt.classList.add("rpg-help-glow");
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var rr = root.getBoundingClientRect();
+    var side = vw - rr.right >= 236;
+    if (!pick.text || (pick.quietPhone && !side)) { helperHideBubble(); return; }
+    if (helper.text !== pick.text) { helper.txt.textContent = pick.text; helper.text = pick.text; }
+    var b = helper.bubble;
+    b.style.visibility = "hidden"; b.style.display = "block";
+    var bw = side ? Math.min(260, vw - rr.right - 26) : Math.min(320, vw - 24);
+    b.style.width = bw + "px";
+    var bh = b.offsetHeight, sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
+    var tr = tgt.getBoundingClientRect();
+    var left, top, cls, ax = 24, ay = 20;
+    if (side) {
+      left = rr.right + 14;
+      top = tr.top + Math.min(tr.height, 60) / 2 - bh / 2;
+      ay = Math.max(14, Math.min(bh - 14, tr.top + Math.min(tr.height, 60) / 2 - top));
+      cls = "rpg-help-left";
+    } else {
+      var point = tr.left + Math.min(tr.width / 2, 40);
+      left = Math.max(12, Math.min(vw - 12 - bw, point - 26));
+      ax = Math.max(16, Math.min(bw - 16, point - left));
+      /* sits over the field's own label (it says the same thing), so nothing else is covered */
+      top = tr.top - bh - 10; cls = "rpg-help-up";
+      if (top < rr.top - 2) { top = tr.bottom + 12; cls = "rpg-help-down"; }
+    }
+    b.className = "rpg-help-bubble " + cls;
+    b.style.setProperty("--rpg-ax", Math.round(ax) + "px");
+    b.style.setProperty("--rpg-ay", Math.round(ay) + "px");
+    b.style.left = Math.round(left + sx) + "px";
+    b.style.top = Math.round(top + sy) + "px";
+    b.style.visibility = "visible";
+    helper.placedAt = Math.round(tr.left + sx) + "," + Math.round(tr.top + sy) + "," + Math.round(tr.width);
+  }
+  function initHelper() {
+    if (!root || !root.parentNode || helper.bubble) return;
+    helper.bar = document.createElement("div");
+    helper.bar.className = "rpg-help-bar";
+    helper.bar.innerHTML = '<button type="button" class="rpg-help-toggle" aria-pressed="true">Hide helper</button>';
+    helper.btn = helper.bar.firstChild;
+    root.parentNode.insertBefore(helper.bar, root);
+    helper.bubble = document.createElement("div");
+    helper.bubble.className = "rpg-help-bubble";
+    helper.bubble.setAttribute("aria-hidden", "true");     /* the same words are announced by the live region below */
+    helper.txt = document.createElement("span");
+    helper.bubble.appendChild(helper.txt);
+    document.body.appendChild(helper.bubble);
+    var live = document.createElement("div");               /* polite, off-screen: screen readers hear each new hint once */
+    live.setAttribute("aria-live", "polite"); live.setAttribute("role", "status");
+    live.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+    helper.bar.appendChild(live);
+    helper.live = live;
+    helper.btn.onclick = function () {
+      var on = !helperPref();
+      helperSetPref(on);
+      track(on ? "helper_shown" : "helper_hidden", { project_id: state.projectId });
+      helperUpdate();
+    };
+    /* note which room and field the visitor works on (capture: runs before the form re-renders) */
+    var note = function (ev) {
+      var t = ev.target;
+      while (t && t !== root && !(t.getAttribute && t.getAttribute("data-i") !== null)) t = t.parentNode;
+      if (t && t !== root) {
+        var i = +t.getAttribute("data-i"), f = t.getAttribute("data-f");
+        if (state.rooms[i]) {
+          helper.lastRoom = i;
+          if (f) helperTouch(state.rooms[i], f);
+          /* condition, notes or the photo box: they have moved past "what to paint" */
+          if (f === "condition" || f === "notes" || (t.classList && t.classList.contains("rpg-room-photos"))) helperTouch(state.rooms[i], "scope");
+        }
+        if (f && HELPER_SCOPE_F[f]) helper.more = false;
+      }
+      var id = ev.target && ev.target.id;
+      if (id === "rpg-add" || id === "rpg-min-add") { helper.lastRoom = state.rooms.length; helper.more = false; }
+      if (ev.target && ev.target.closest && ev.target.closest(".rpg-pdf-slot a, .rpg-pdf-slot button")) helper.pdfOpened = true;
+      if (id === "rpg-rooms-go") helper.more = false;
+      helperQueue();
+    };
+    root.addEventListener("click", note, true);
+    root.addEventListener("change", note, true);
+    root.addEventListener("input", function () { helperQueue(); }, true);
+    window.addEventListener("resize", helperQueue);
+    if (window.MutationObserver) new MutationObserver(helperQueue).observe(root, { childList: true, subtree: true });
+    if (window.ResizeObserver) { new ResizeObserver(helperQueue).observe(root); new ResizeObserver(helperQueue).observe(document.body); }
+    window.addEventListener("load", helperQueue);
+    /* the page above the form can move it without resizing it (images, fonts loading): if the
+       glowing thing has moved since the bubble was placed, place it again */
+    setInterval(function () {
+      if (!helper.target || helper.bubble.style.display !== "block") return;
+      var r = helper.target.getBoundingClientRect(), k = Math.round(r.left + window.pageXOffset) + "," + Math.round(r.top + window.pageYOffset) + "," + Math.round(r.width);
+      if (k !== helper.placedAt) helperQueue();
+    }, 700);
+    helperQueue();
+  }
+  initHelper();
+
 
   /* ============ SAVED PROGRESS + BROWSER BACK (v3.12, Ryan 2026-11-23) ============
      The room builder is saved on this device as the visitor works: choices and contact
@@ -1928,7 +2147,8 @@
         ? '<div class="rpg-q">Editing ' + esc(state.projectId) + (state.contact.name ? " &mdash; " + esc(state.contact.name) : "") + "</div>" +
           '<div class="rpg-note">Add, remove or relabel rooms, then continue to review the new price. The client&rsquo;s original photos stay on file.</div>'
         : '<div class="rpg-q">Tell us about your rooms</div>' +
-          '<div class="rpg-note">Painting a stairwell? Add it as its own room and choose <strong>Staircase Hallway</strong>.</div>') +
+          '<div class="rpg-note">Painting a stairwell? Add it as its own room and choose <strong>Staircase Hallway</strong>.</div>' +
+          '<div class="rpg-note rpg-min-start">Instant quotes start at ' + money(MIN_PROJECT) + ".</div>") +
       cards +
       (state.rooms.length < maxRooms()
         ? '<button class="rpg-add" id="rpg-add">+ Add another room</button>'
@@ -2571,14 +2791,14 @@
         quote.rush_premium = Math.round(quote.grand_total * ((C.RUSH_MULTIPLIER || 1.3) - 1));
         quote.grand_total += quote.rush_premium;
       }
-      /* v3.20 (Ryan 2026-11-28): below the minimum the client still gets a quote, priced at the
-         minimum, with a nudge to add more scope. Painter for a Day is no longer offered here. */
-      if (quote.grand_total < MIN_PROJECT) {
-        quote.minimum_computed = Math.round(quote.grand_total * 100) / 100;
-        quote.minimum_uplift = Math.round((MIN_PROJECT - quote.grand_total) * 100) / 100;
-        quote.minimum_project = MIN_PROJECT;
-        quote.grand_total = MIN_PROJECT;
-        track("minimum_applied", { computed: quote.minimum_computed, minimum: MIN_PROJECT, project_id: state.projectId });
+      /* v3.21 (Ryan 2026-11-29): below the minimum there is no quote to approve and nothing is
+         sent. The client sees their price (before any promo code, so the numbers add up), how
+         much more they need and three ways forward. Checked on the whole-dollar price shown.
+         Only a GA4 event is recorded here: any intake tag would log a Quotes Log row under this
+         project id, and the real quote that follows would then go out as "Rev 2". */
+      if (Math.round(quote.grand_total) < MIN_PROJECT) {
+        track("below_minimum", { computed: Math.round(quote.grand_total), minimum: MIN_PROJECT, promo: state.promo ? state.promo.code : "", project_id: state.projectId });
+        return showBelowMinimum(quote, backFn, function () { contactThenQuote(computeFn, backFn); });
       }
       /* the promo discount applies LAST: routing (walkthrough cap, project minimum)
          is decided on the undiscounted price, so a code can only lower the number
@@ -2590,8 +2810,12 @@
         quote.grand_total -= quote.promo_discount;
         track("promo_code_applied", { code: state.promo.code, project_id: state.projectId });
       }
-      submitProject("INSTANT QUOTE " + money(quote.grand_total) +
-        (quote.minimum_uplift ? " (minimum applied, computed " + money(quote.minimum_computed) + ")" : ""));
+      /* a project id already logged as Painter for a Day gets a fresh id, so this quote is a
+         clean first estimate, not a revision of that row */
+      if (state.dayLogged) { state.projectId = newProjectId(); state.dayLogged = false; }
+      /* v3.21: a re-quote (edit, add a room) must not show the previous quote's PDF */
+      resetPdfState(Math.round(quote.grand_total));
+      submitProject("INSTANT QUOTE " + money(quote.grand_total));
       showQuote(quote, backFn);
     };
   }
@@ -2645,25 +2869,29 @@
       var bcTot = bcUnits.reduce(function (a, u) { return a + u[1]; }, 0) || 1;
       (sec.items || []).forEach(function (it) {
         var price = it.sales_price * k, L = it.label, n = Number(it.quantity) || 1;
+        /* v3.21: recap labels say how many (2 doors) and how long (about 44 ft); the cat stays the
+           Generator Catalog key the PDF uses for its Work Description text */
+        var cnt = function (one, many) { return n === 1 ? one : Math.round(n) + " " + many; };
+        var ft = function (name) { return isStair ? name : name + ", about " + Math.round(n * 10) + " ft"; };
         if (/^Walls/.test(L)) lines.push({ cat: "Walls", label: "Walls: preparation and two finish coats", price: price });
         else if (/^Ceiling/.test(L)) lines.push({ cat: "Ceiling", label: "Ceiling: two finish coats", price: price });
         else if (/^Closet shelving/.test(L)) lines.push({ cat: "Closet Shelving", label: "Closet shelving", price: price });
         else if (/^Closet/.test(L)) lines.push({ cat: "Closets", label: "Closet interior", price: price });
         else if (/^Primer/.test(L)) lines.push({ cat: "Primer", label: "Full prime, all surfaces", price: price });
-        else if (L === "Door - Frame Standard") lines.push({ cat: "Door - Frame (Standard)", label: n === 1 ? "Door frame" : "Door frames", price: price });
-        else if (L === "Door - w/ Panels") lines.push({ cat: "Door - w/ Panels", label: n === 1 ? "Door" : "Doors", price: price });
-        else if (L === "Trim - Crown Molding") lines.push({ cat: "Crown Molding", label: "Crown molding", price: price });
-        else if (L === "Trim - Chair Rail") lines.push({ cat: "Chair Rail", label: "Chair rail", price: price });
-        else if (L === "Trim - Radiator") lines.push({ cat: "Trim - Radiator (x1)", label: n === 1 ? "Radiator" : "Radiators", price: price });
+        else if (L === "Door - Frame Standard") lines.push({ cat: "Door - Frame (Standard)", label: cnt("Door frame", "door frames"), price: price });
+        else if (L === "Door - w/ Panels") lines.push({ cat: "Door - w/ Panels", label: cnt("Door", "doors"), price: price });
+        else if (L === "Trim - Crown Molding") lines.push({ cat: "Crown Molding", label: ft("Crown molding"), price: price });
+        else if (L === "Trim - Chair Rail") lines.push({ cat: "Chair Rail", label: ft("Chair rail"), price: price });
+        else if (L === "Trim - Radiator") lines.push({ cat: "Trim - Radiator (x1)", label: cnt("Radiator", "radiators"), price: price });
         else if (/^Trim - Built-in Cabinet/.test(L)) lines.push({ cat: "Built-in Cabinet", label: "Built-in cabinet (" + String(r.builtin).toLowerCase() + ")", price: price });
         else if (/^Trim - Bookcase/.test(L)) lines.push({ cat: "Bookcase", label: "Built-in bookcase (" + String(r.bookcase).toLowerCase() + ")", price: price });
-        else if (L === "Window - Standard Frame") lines.push({ cat: "Window - Standard Frame", label: n === 1 ? "Window frame, standard" : "Window frames, standard", price: price });
-        else if (L === "Trim - Wainscotting") lines.push({ cat: "Trim - Wainscotting (10ft)", label: "Wainscoting", price: price });
+        else if (L === "Window - Standard Frame") lines.push({ cat: "Window - Standard Frame", label: cnt("Window frame, standard", "window frames, standard"), price: price });
+        else if (L === "Trim - Wainscotting") lines.push({ cat: "Trim - Wainscotting (10ft)", label: ft("Wainscoting"), price: price });
         else if (L === "Trim - Handrail") lines.push({ cat: "Trim - Handrail (10ft)", label: "Handrail", price: price });
         else if (L === "Trim - Spindles/Balusters") lines.push({ cat: "Trim - Spindles / Balusters (10ft)", label: "Spindles and balusters", price: price });
         else if (L === "Trim - Baseboard/Crown") bcUnits.forEach(function (u) {
           var part = price * u[1] / bcTot;
-          if (u[0] === "base") lines.push({ cat: "Trim - Baseboards (10ft)", label: "Baseboards", price: part });
+          if (u[0] === "base") lines.push({ cat: "Trim - Baseboards (10ft)", label: isStair ? "Baseboards" : "Baseboards, about " + Math.round(u[1] * 10) + " ft", price: part });
           if (u[0] === "crown") lines.push({ cat: "Crown Molding", label: "Crown molding", price: part });
           if (u[0] === "chair") lines.push({ cat: "Chair Rail", label: "Chair rail", price: part });
           if (u[0] === "risers") lines.push({ cat: "Stair Risers", label: "Stair risers (" + r.steps + " stairs)", price: part });
@@ -2697,7 +2925,6 @@
       v: 1, grade: repairsRooms > 2 ? "C" : "B", prep: "Standard",
       rooms: rooms, rooms_total: r2(rooms.reduce(function (a, r) { return a + r.total; }, 0)),
       materials: materials, rush: rush, promo: promo, promo_code: q.promo_code || "", promo_pct: q.promo_pct || 0,
-      minimum_uplift: r2(q.minimum_uplift || 0), minimum_computed: r2(q.minimum_computed || 0), minimum_project: q.minimum_uplift ? (q.minimum_project || MIN_PROJECT) : 0,
       total: total,
       /* Generator: Rental Ready = 7.5% less labor, Restoration Grade = 55% more labor (Catalog AK16 / AK18) */
       rental_ready: r2(S * 0.075), restoration: r2(S * 0.55)
@@ -2764,6 +2991,22 @@
       '<div class="rpg-bar" aria-hidden="true"><i id="rpg-prep-bar"></i></div></div>';
   }
   var pdfStartedAt = 0;
+  /* v3.21: a re-quote under the same project id starts a fresh poll. Until IQ1 has written the
+     new estimate, the status row still holds the old PDF, so the poll ignores the previous URL
+     and any row whose total isn't the price on screen. pdfGen stops an older poll in flight. */
+  var pdfGen = 0, pdfStale = "", pdfExpect = 0;
+  function resetPdfState(expectTotal) {
+    if (pdfTimer) { clearTimeout(pdfTimer); pdfTimer = null; }
+    pdfGen++;
+    if (pdfUrl && pdfUrl !== "MOCK") pdfStale = pdfUrl;
+    pdfUrl = null; portalUrl = null; pdfGaveUp = false; pdfStartedAt = 0;
+    pdfExpect = expectTotal || 0;
+  }
+  function pdfFresh(d) {
+    if (!d || !d.pdf_url || d.pdf_url === pdfStale) return false;
+    var t = Number(d.total);
+    return !(pdfExpect && t > 0 && Math.abs(t - pdfExpect) >= 1);
+  }
   function refreshPdfSlots() {
     var slots = root.querySelectorAll(".rpg-pdf-slot");
     Array.prototype.forEach.call(slots, function (s) { s.innerHTML = pdfButtonHtml(); });
@@ -2794,8 +3037,10 @@
     if (!pdfStartedAt) pdfStartedAt = Date.now();
     if (pdfUrl || pdfGaveUp) { refreshPdfSlots(); return; }
     if (pdfTimer) return;
+    var gen = pdfGen;
     if (C.TEST_MODE || !C.PDF_STATUS_WEBHOOK_URL || (C.PDF_STATUS_WEBHOOK_URL || "").indexOf("REPLACE") === 0) {
       pdfTimer = setTimeout(function () {
+        if (gen !== pdfGen) return;
         pdfTimer = null; pdfUrl = "MOCK"; portalUrl = "MOCK";
         if (window.rpConsole) window.rpConsole("MOCK", "Estimate PDF + client portal ready (simulated after 3s)");
         refreshPdfSlots();
@@ -2804,18 +3049,88 @@
     }
     var tries = 0;
     (function poll() {
+      if (gen !== pdfGen) return;
       if (tries++ >= 30) { pdfGaveUp = true; pdfTimer = null; refreshPdfSlots(); return; }
       fetch(C.PDF_STATUS_WEBHOOK_URL + "?project_id=" + encodeURIComponent(state.projectId))
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d && d.pdf_url) {
+          if (gen !== pdfGen) return;
+          if (pdfFresh(d)) {
             pdfUrl = d.pdf_url; portalUrl = d.portal_url || null; pdfTimer = null;
             track("estimate_pdf_ready", { project_id: state.projectId });
             refreshPdfSlots();
           } else { pdfTimer = setTimeout(poll, 5000); }
         })
-        .catch(function () { pdfTimer = setTimeout(poll, 5000); });
+        .catch(function () { if (gen === pdfGen) pdfTimer = setTimeout(poll, 5000); });
     })();
+  }
+
+  /* ============ UNDER THE MINIMUM (v3.21, Ryan 2026-11-29) ============ */
+  /* Up to three things the client could add, picked from what their rooms leave out
+     (never "the ceiling" when every ceiling is already ticked). */
+  function belowMinHints() {
+    if (state.size !== "rooms") return [];
+    var multi = state.rooms.length > 1, out = [];
+    var the = function (r, what) { return "the " + (multi ? roomTitle(r) + " " : "") + what; };
+    var a = function (r, what) { return "a " + what + (multi ? " in the " + roomTitle(r) : ""); };
+    var checks = [
+      function (r) { return r.walls_included === false ? the(r, "walls") : ""; },
+      function (r) { return !r.ceiling_included ? the(r, "ceiling") : ""; },
+      function (r) { return (!r.baseframes && r.type_label !== STAIR_TYPE) ? the(r, "baseboards") : ""; },
+      function (r) { return !(Number(r.doors) > 0) ? a(r, "door") : ""; },
+      function (r) { return (r.closet === "not_included" && r.type_label !== STAIR_TYPE) ? a(r, "closet") : ""; },
+      function (r) { return !(Number(r.windows) > 0) ? a(r, "window") : ""; }
+    ];
+    checks.forEach(function (fn) {
+      if (out.length >= 3) return;
+      for (var i = 0; i < state.rooms.length; i++) { var t = fn(state.rooms[i]); if (t) { out.push(t); return; } }
+    });
+    return out;
+  }
+  function hintSentence(list) {
+    if (!list.length) return "";
+    var s = list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " or " + list[list.length - 1];
+    return "Like " + s + ".";
+  }
+  function showBelowMinimum(quote, backFn, contactBack) {
+    var price = Math.round(quote.grand_total), need = MIN_PROJECT - price;
+    var rooms = state.size === "rooms";
+    var canAdd = rooms && state.rooms.length < maxRooms();
+    var hint = hintSentence(belowMinHints());
+    state.belowMin = true;
+    h('<div class="rpg-panel rpg-belowmin">' +
+      '<div class="rpg-q" style="margin-top:0;text-align:center">Your price</div>' +
+      '<div class="rpg-price" style="text-align:center">' + money(price) + "</div>" +
+      '<p class="rpg-min-line">Our jobs start at <strong>' + money(MIN_PROJECT) + '</strong>. You need <strong>' + money(need) + " more</strong>.</p>" +
+      '<p class="rpg-min-to">To get there you can:</p>' +
+      '<div class="rpg-min-choices">' +
+      '<button type="button" class="rpg-cta" id="rpg-min-more">' + (rooms ? "Add more to a room" : "Add more to your project") + "</button>" +
+      (hint ? '<p class="rpg-min-hint">' + esc(hint) + "</p>" : "") +
+      (canAdd ? '<button type="button" class="rpg-add" id="rpg-min-add">+ Add another room</button>' : "") +
+      '<button type="button" class="rpg-add" id="rpg-min-day">Book a Painter for a Day (' + money(C.PAINTER_DAY_PRICE || 850) + ")</button>" +
+      "</div>" +
+      (state.promo ? '<p class="rpg-note" style="text-align:center">Your ' + esc(state.promo.code) + " code comes off once you reach " + money(MIN_PROJECT) + ".</p>" : "") +
+      '<div style="text-align:center"><button type="button" class="rpg-back">&larr; back</button></div>' +
+      "</div>");
+    backHandler = contactBack;
+    var again = function () { showBelowMinimum(quote, backFn, contactBack); };
+    document.getElementById("rpg-min-more").onclick = function () {
+      track("minimum_add_more", { project_id: state.projectId });
+      helperMore();
+      backFn();   /* back to the room builder with every room, photo and answer kept */
+    };
+    var add = document.getElementById("rpg-min-add");
+    if (add) add.onclick = function () {
+      track("minimum_add_room", { project_id: state.projectId });
+      if (state.rooms.length < maxRooms()) state.rooms.push(newRoom());
+      backFn();
+    };
+    document.getElementById("rpg-min-day").onclick = function () {
+      track("minimum_painter_day", { project_id: state.projectId, computed: price });
+      /* the v3.19 tag (IQ1 logs it, no deal, no estimate): the lead and photos are kept */
+      if (!state.dayLogged) { submitProject("PAINTER-DAY ROUTED (computed " + money(price) + " — below minimum)"); state.dayLogged = true; }
+      routeDay(true, again);
+    };
   }
 
   function showQuote(quote, backFn) {
@@ -2833,15 +3148,6 @@
       '<div class="rpg-q" style="margin-top:0;text-align:center">Your price</div>' +
       '<div class="rpg-price" style="text-align:center">' + money(total) + "</div>" +
       (quote.promo_discount ? '<p style="text-align:center;color:#1d5f2f;font-size:.92rem;font-weight:600">Promo code ' + esc(quote.promo_code) + ' applied &mdash; ' + quote.promo_pct + '% off (&minus;' + money(quote.promo_discount) + ')</p>' : "") +
-      (quote.minimum_uplift
-        ? '<p class="rpg-min-line" style="text-align:center;color:#3b2f00;background:#fff6dd;border-radius:8px;padding:10px 12px;font-size:.92rem">' +
-          'Our minimum project is ' + money(quote.minimum_project || MIN_PROJECT) + '. ' +
-          (state.size === "rooms"
-            ? 'Your rooms come to ' + money(quote.minimum_computed) + ', so you have room to add more: another room, the ceilings, or the doors.'
-            : 'Your project comes to ' + money(quote.minimum_computed) + ', so you have room to add more to it.') + '</p>' +
-          (state.size === "rooms" && !operator.on && state.rooms.length < maxRooms()
-            ? '<div style="text-align:center;margin:4px 0 10px"><button type="button" class="rpg-add" id="rpg-min-add">+ Add another room</button></div>' : "")
-        : "") +
       (prodLine ? '<p style="text-align:center;color:#555;font-size:.92rem">' + prodLine + "</p>" : "") +
       (state.rush ? '<p style="text-align:center;color:#b3261e;font-size:.9rem;font-weight:600">Rush project &mdash; priority scheduling included; we aim to complete within the week (subject to confirmation).</p>' : "") +
       '<p style="text-align:center;color:#666;font-size:.8rem">Quote ' + state.projectId + " &middot; " + esc(state.address.street + ", " + state.address.city) + "</p>" +
@@ -2857,12 +3163,6 @@
       '<div style="text-align:center"><button type="button" class="rpg-back">&larr; edit my project</button></div>' +
       "</div><div id='rpg-terms'></div>");
     backHandler = backFn;
-    var minAdd = document.getElementById("rpg-min-add");
-    if (minAdd) minAdd.onclick = function () {
-      track("minimum_add_room", { project_id: state.projectId });
-      if (state.rooms.length < maxRooms()) state.rooms.push(newRoom());
-      backFn();   /* back to the room builder with every room, photo and answer kept */
-    };
     startPdfPoll();
     approveState();
     document.getElementById("rpg-accept").onclick = function () {
@@ -2974,7 +3274,7 @@
   function routeDay(fromQuote, backFn) {
     track("painter_day_viewed", { from_quote: !!fromQuote });
     var intro = fromQuote
-      ? '<p>Good news &mdash; a project your size fits our <strong>Painter for a Day</strong> service perfectly: a professional Ryan Painting painter, for a full day, at your place. No estimate needed.</p>'
+      ? '<p>A small job like yours is a good fit for our <strong>Painter for a Day</strong>. One of our painters comes to your home for a full day. No estimate needed.</p>'
       : '<p>For touch-ups, small repairs, ceilings-only refreshes, and short lists of items (a door, some shutters, a stretch of trim), skip the estimate entirely: a professional Ryan Painting painter, for a full day, at your place.</p>';
     h('<div class="rpg-panel">' +
       '<div class="rpg-q" style="margin-top:0">Hire a Painter for a Day</div>' +
@@ -3039,7 +3339,9 @@
           ? " [" + r.steps + " steps: " + (STAIR_TRIM.filter(function (t) { return r[t[0]]; })
               .map(function (t) { return t[2]; }).join("+") || "walls only") + "]" : "";
         return roomTitle(r) + st + (r.walls_included === false ? " NO WALLS" : "") + (r.ceiling_included ? "+ceiling" : "") + " (" + r.doors + "d/" + r.windows + "w" +
-          (t ? "/" + t : "") + (r.closet !== "not_included" ? "/" + r.closet + " closet" + (r.closet_shelves ? "+shelves" : "") : "") + ")" +
+          (t ? "/" + t : "") + (r.closet !== "not_included" ? "/" + r.closet + " closet" + (r.closet_shelves ? "+shelves" : "") : "") +
+          (Number(r.radiators) > 0 ? "/" + r.radiators + " radiator" + (r.radiators > 1 ? "s" : "") : "") +
+          (hasBuiltin(r.builtin) ? "/" + r.builtin + " built-in cabinet" : "") + (hasBuiltin(r.bookcase) ? "/" + r.bookcase + " built-in bookcase" : "") + ")" +
           (roomCond(r) === "Superior" ? " REPAIRS" : "") + (r.notes ? " NOTES: " + r.notes : "");
       }).join("; ") + "; condition: " + projectCondition();
     } else {
@@ -3486,6 +3788,11 @@
             if (+g.DEPOSIT_PERCENT > 0 && +g.DEPOSIT_PERCENT < 1) { C.DEPOSIT_PERCENT = +g.DEPOSIT_PERCENT; DEPOSIT_PCT = +g.DEPOSIT_PERCENT; }
             if (+g.RUSH_MULTIPLIER >= 1 && +g.RUSH_MULTIPLIER <= 3) C.RUSH_MULTIPLIER = +g.RUSH_MULTIPLIER;
             if (+g.PAINTER_DAY_PRICE > 0) C.PAINTER_DAY_PRICE = +g.PAINTER_DAY_PRICE;
+            /* v3.21 helper switch: 0 turns it off, 1 on, blank keeps the built-in value */
+            if (g.HELPER_ON !== undefined && g.HELPER_ON !== null && String(g.HELPER_ON).trim() !== "") {
+              if (Number(g.HELPER_ON) === 0) C.HELPER_ON = false; else if (Number(g.HELPER_ON) === 1) C.HELPER_ON = true;
+              helperQueue();
+            }
             if (+g.TRANSPARENT_DECK_MULTIPLIER > 0) C.TRANSPARENT_DECK_MULTIPLIER = +g.TRANSPARENT_DECK_MULTIPLIER;
             if (+g.DECK_SOLID_MULTIPLIER > 0) C.DECK_SOLID_MULTIPLIER = +g.DECK_SOLID_MULTIPLIER;
             if (+g.requires_walkthrough_min > 0) WALKTHROUGH_CAP = +g.requires_walkthrough_min;
