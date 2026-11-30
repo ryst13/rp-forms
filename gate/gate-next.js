@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.22b staging | source sha 1023fb0aaed2 | 2026-11-30 */
+   Build: v3.23 staging: optional room video upload | source sha b25af2a65291 | 2026-11-30 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.22b staging 1023fb0aaed2";
+  window.__rpGateBuild = "v3.23 staging: optional room video upload b25af2a65291";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -25,7 +25,10 @@
     ACCEPT_WEBHOOK_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/instant-quote-accept",   // IQ2: records acceptance, flags deal for review — NO payment
     PDF_STATUS_WEBHOOK_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/instant-quote-pdf",  // returns { pdf_url } once the estimate PDF exists in Drive
     SUBMISSION_WEBHOOK_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/instant-quote-intake",
-    INTAKE_ALERT_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/rp-gate-intake-alert",  // emails both owners if photos were dropped or the quote did not save
+    INTAKE_ALERT_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/rp-gate-intake-alert",
+    VIDEO_SESSION_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/rp-video-session",  // v3.23: one-time Drive upload link for a room video (RP IQ-video)
+    VIDEO_DONE_URL: "https://ryanpaintingco.app.n8n.cloud/webhook/rp-video-done",        // v3.23: page reports a finished video (Quotes Log + owner email)
+    VIDEO_MAX_MB: 500, VIDEO_MAX_SECONDS: 180,   // v3.23: per-room video caps  // emails both owners if photos were dropped or the quote did not save
     PRICING_CONFIG_URL: "https://script.google.com/macros/s/AKfycbwK5dphCEzP9wKH32sJsyr0LTsXZUxnCMtMPg-tWhHJf0Q0hNDnFlEyHwCWySlSBIP0Hg/exec", // optional: RP Pricing sheet Apps Script endpoint (see build/pricing-hub-setup.md); blank = baked-in pricing
     TRANSPARENT_DECK_MULTIPLIER: 2,
     DECK_SOLID_MULTIPLIER: 1.3,
@@ -2166,6 +2169,7 @@
           ? '<div class="rpg-photo-ok">&#10003; ' + r.images.length + ' photo' + (r.images.length > 1 ? 's' : '') + ' added to this room &middot; <a href="#" data-clearimg="' + i + '">clear</a></div>' +
             '<div class="rpg-thumbs">' + r.images.map(function (im) { return '<img src="' + im.data + '" alt="">'; }).join('') + "</div>"
           : "") +
+        roomVideoHtml(r, i) +   /* v3.23: optional room video */
         "</div>" +
         stepOpen(5, "Anything we should know?") +
         '<label class="rpg-lbl">Anything else about this room? <span style="font-weight:400">(wallpaper, repairs, special requests)</span></label>' +
@@ -2191,6 +2195,7 @@
       '<div class="rpg-err" id="rpg-rooms-err"></div>' +
       '<button class="rpg-cta" id="rpg-rooms-go">Continue</button><br><button type="button" class="rpg-back">&larr; back</button>');
     wireRoomPhotos();
+    wireRoomVideos();
     wireRush(renderRooms);
     var ceilOnly = document.getElementById("rpg-ceilings-pfad");
     if (ceilOnly) ceilOnly.onclick = function (ev) {
@@ -3206,6 +3211,7 @@
       '<p style="text-align:center;color:#666;font-size:.8rem">Quote ' + state.projectId + " &middot; " + esc(state.address.street + ", " + state.address.city) + "</p>" +
       '<p style="text-align:center;color:#666;font-size:.78rem">Fully insured &middot; MA HIC Reg. #211554 &middot; 4.8&#9733; on Google (50+ reviews)</p>' +
       
+      '<div id="rpg-video-status" aria-live="polite"></div>' +   /* v3.23: room video upload progress */
       '<div class="rpg-pdf-slot" style="text-align:center;margin:12px 0">' + pdfButtonHtml() + "</div>" +
       '<details class="rpg-bd"><summary>What&rsquo;s included</summary>' + scopeRecapHtml() + "</details>" +
       '<div id="rpg-approve-wrap" class="rpg-approve-wait">' +
@@ -3216,6 +3222,7 @@
       preferWtHtml() +
       '<div style="text-align:center"><button type="button" class="rpg-back">&larr; edit my project</button></div>' +
       "</div><div id='rpg-terms'></div>");
+    videoStatus();   /* v3.23 */
     backHandler = backFn;
     wirePreferWt("quote", function () { showQuote(quote, backFn); });
     startPdfPoll();
@@ -3474,7 +3481,187 @@
       if (window.rpConsole) window.rpConsole("MOCK", "Drive webhook: folder '" + state.address.street + " — " + state.projectId + "', " + state.images.length + " image(s)");
       return;
     }
-    sendIntake(proj);
+    sendIntake(proj, queueVideos());
+  }
+
+  /* ============ ROOM VIDEOS (v3.23, Ryan 2026-11-30) ============
+     One optional video per room. A phone video (50-500MB) can't ride in the quote upload
+     (n8n refuses bodies over ~16MB), so it never does: once the quote is saved, n8n
+     (RP IQ-video) hands the page a one-time Google Drive upload link for the job's Client
+     Photos folder, the phone sends the video straight to Drive in 8MB pieces, then tells
+     n8n it finished (link in the Quotes Log 'videos' column + email to the owners).
+     The quote never waits on a video; a video that fails emails the owners. The video is
+     kept on the room object as a hidden property, so the saved-progress copy skips it. */
+  var VIDEO_MAX_MB = C.VIDEO_MAX_MB || 500, VIDEO_MAX_SECONDS = C.VIDEO_MAX_SECONDS || 180;
+  var VIDEO_CHUNK = 8 * 1024 * 1024;   // a multiple of 256KB, as Google requires
+  var videoJob = null;
+  function roomVideo(r) { return r && r.__video ? r.__video : null; }
+  function setRoomVideo(r, v) { Object.defineProperty(r, "__video", { value: v, writable: true, configurable: true, enumerable: false }); }
+  function fmtDur(sec) { sec = Math.round(sec || 0); return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); }
+  function videoDesc(v) { return (v.seconds ? fmtDur(v.seconds) + ", " : "") + Math.max(1, Math.round(v.file.size / 1048576)) + " MB"; }
+  function videoMins() { return Math.round(VIDEO_MAX_SECONDS / 60); }
+  function roomVideoHtml(r, i) {
+    if (operator.on || !C.VIDEO_SESSION_URL) return "";
+    var v = roomVideo(r);
+    return '<label class="rpg-lbl" style="margin-top:12px">Video of this room <span style="font-weight:400">(optional, up to ' + videoMins() +
+        ' minutes &mdash; a slow walk around the room helps us see repairs)</span></label>' +
+      (v ? '<div class="rpg-photo-ok">&#10003; Video added (' + videoDesc(v) + ') &middot; <a href="#" data-clearvid="' + i + '">remove</a></div>'
+         : '<input class="rpg-field rpg-room-video" type="file" accept="video/*" data-i="' + i + '">') +
+      '<div class="rpg-err" data-vid-err="' + i + '" role="alert"></div>';
+  }
+  function wireRoomVideos() {
+    root.querySelectorAll(".rpg-room-video").forEach(function (el) {
+      el.onchange = function () {
+        var i = +el.getAttribute("data-i"), f = (el.files || [])[0];
+        var err = root.querySelector('[data-vid-err="' + i + '"]');
+        function bad(m) { if (err) { err.textContent = m; err.style.display = "block"; } el.value = ""; }
+        if (err) { err.textContent = ""; err.style.display = "none"; }
+        if (!f) return;
+        if (!/^video\//i.test(f.type || "") && !/\.(mp4|mov|m4v|webm|3gp|avi|mkv)$/i.test(f.name || ""))
+          return bad("That file isn't a video. Pick a video of the room, or skip this.");
+        if (f.size > VIDEO_MAX_MB * 1048576)
+          return bad("That video is " + Math.round(f.size / 1048576) + " MB. Please pick one under " + VIDEO_MAX_MB + " MB (about " + videoMins() + " minutes), or trim it on your phone first.");
+        var probe = document.createElement("video"), url = "", settled = false;
+        function accept(sec) {
+          if (settled) return; settled = true;
+          try { if (url) URL.revokeObjectURL(url); } catch (e) {}
+          if (sec && sec > VIDEO_MAX_SECONDS + 5)
+            return bad("That video is " + fmtDur(sec) + " long. Please keep it under " + videoMins() + " minutes, or trim it on your phone first.");
+          setRoomVideo(state.rooms[i], { file: f, seconds: sec || 0, uploaded: false });
+          track("video_added", { project_id: state.projectId, mb: Math.round(f.size / 1048576), seconds: Math.round(sec || 0) });
+          renderRooms();
+        }
+        probe.preload = "metadata"; probe.muted = true;
+        probe.onloadedmetadata = function () { accept(isFinite(probe.duration) ? probe.duration : 0); };
+        probe.onerror = function () { accept(0); };   // a format this browser can't preview: judge by size alone
+        setTimeout(function () { accept(0); }, 4000);
+        try { url = URL.createObjectURL(f); probe.src = url; } catch (e) { accept(0); }
+      };
+    });
+    root.querySelectorAll("[data-clearvid]").forEach(function (el) {
+      el.onclick = function (ev) { ev.preventDefault(); setRoomVideo(state.rooms[+el.getAttribute("data-clearvid")], null); renderRooms(); };
+    });
+  }
+  /* called from submitProject: the room videos not yet uploaded for this quote */
+  function queueVideos() {
+    if (operator.on || !C.VIDEO_SESSION_URL || C.TEST_MODE || state.size !== "rooms") return null;
+    var items = [];
+    state.rooms.forEach(function (r, i) {
+      var v = roomVideo(r);
+      if (v && !v.uploaded && !v.queued) { v.queued = true; items.push({ room: i + 1, label: roomTitle(r), v: v }); }
+    });
+    return items.length ? { pid: state.projectId, email: state.contact.email, items: items } : null;
+  }
+  function videoLeaveGuard(e) { e.preventDefault(); e.returnValue = ""; return ""; }
+  function videoSleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function videoStatus() {
+    var el = document.getElementById("rpg-video-status");
+    if (!el) return;
+    var j = videoJob;
+    if (!j) { el.innerHTML = ""; return; }
+    var n = j.items.length, box = "margin:12px auto;max-width:460px;padding:12px 14px;border-radius:10px;font-size:.92rem;line-height:1.5;text-align:left;";
+    if (j.state === "waiting" || j.state === "uploading") {
+      var of = n > 1 ? " (" + Math.min(j.i + 1, n) + " of " + n + ")" : "";
+      el.innerHTML = '<div style="' + box + 'background:#f1f8f3;border:1px solid #cfe5d6">' +
+        "<strong>" + (j.state === "waiting" ? "Getting ready to upload your room video" + of + "&hellip;" : "Uploading your room video" + of + "&hellip; " + j.pct + "%") + "</strong>" +
+        '<div style="height:8px;background:#dfe9e2;border-radius:4px;margin:8px 0;overflow:hidden"><div style="height:100%;width:' + j.pct + '%;background:#1A7C39;transition:width .4s"></div></div>' +
+        "Please keep this page open until it finishes. Your price is already saved.</div>";
+    } else if (j.state === "done") {
+      el.innerHTML = '<div style="' + box + 'background:#f1f8f3;border:1px solid #cfe5d6">&#10003; ' +
+        (n > 1 ? "Your " + n + " room videos are uploaded." : "Your room video is uploaded.") + " Thank you!</div>";
+    } else {
+      el.innerHTML = '<div style="' + box + 'background:#fdf3f2;border:1px solid #f0c9c5" role="alert">We couldn&rsquo;t upload your video' +
+        (n > 1 ? "s" + (j.doneCount ? " (" + j.doneCount + " of " + n + " made it)" : "") : "") +
+        ". Your price is saved. You can reply to your estimate email with the video instead, or call " + C.PHONE_DISPLAY + ".</div>";
+    }
+  }
+  function startVideoUploads(job) {
+    if (!job) return;
+    if (videoJob && (videoJob.state === "waiting" || videoJob.state === "uploading")) {
+      job.items.forEach(function (it) { videoJob.items.push(it); });   // a re-quote while uploading: add to the queue
+      videoStatus(); return;
+    }
+    videoJob = { pid: job.pid, email: job.email, items: job.items, i: 0, pct: 0, state: "waiting", doneCount: 0, failed: [] };
+    var j = videoJob;
+    window.addEventListener("beforeunload", videoLeaveGuard);
+    track("video_upload_started", { project_id: j.pid, count: j.items.length });
+    videoStatus();
+    (async function () {
+      for (; j.i < j.items.length; j.i++) {
+        var it = j.items[j.i];
+        j.pct = 0; j.state = "waiting"; videoStatus();
+        try { await uploadOneVideo(j, it); it.v.uploaded = true; j.doneCount++; }
+        catch (e) { it.err = String((e && e.message) || e); it.v.queued = false; j.failed.push(it); }
+      }
+      window.removeEventListener("beforeunload", videoLeaveGuard);
+      j.state = j.failed.length ? "failed" : "done";
+      videoStatus();
+      track(j.failed.length ? "video_upload_failed" : "video_upload_done", { project_id: j.pid, count: j.items.length, failed: j.failed.length });
+      if (j.failed.length) videoAlert(j);
+    })();
+  }
+  async function videoPost(url, body) {
+    var r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    var d = {};
+    try { d = await r.json(); } catch (e) {}
+    d._status = r.status;
+    return d;
+  }
+  /* where Google has got to: 308 + "Range: bytes=0-N" means N+1 bytes are safely stored */
+  function videoStored(r) {
+    var m = /bytes=0-(\d+)/.exec(r.headers.get("Range") || "");
+    return m ? Number(m[1]) + 1 : 0;
+  }
+  async function videoResume(link, size) {
+    var r = await fetch(link, { method: "PUT", headers: { "Content-Range": "bytes */" + size } });
+    if (r.status === 200 || r.status === 201) { var d = {}; try { d = await r.json(); } catch (e) {} return { pos: size, id: d.id || "" }; }
+    if (r.status === 308) return { pos: videoStored(r), id: "" };
+    throw new Error("upload link lost (HTTP " + r.status + ")");
+  }
+  async function uploadOneVideo(j, it) {
+    var f = it.v.file, size = f.size, mime = /^video\//i.test(f.type || "") ? f.type : "video/mp4";
+    /* the quote's folder exists about a minute after the quote is sent: ask again until it does */
+    var link = "", t0 = Date.now();
+    while (!link) {
+      var d = {};
+      try { d = await videoPost(C.VIDEO_SESSION_URL, { project_id: j.pid, email: j.email, room: it.room, room_label: it.label, name: f.name || "video.mp4", size: size, mime: mime }); }
+      catch (e) { d = { pending: true, error: "network" }; }
+      if (d.upload_url) { link = d.upload_url; break; }
+      if (!d.pending || Date.now() - t0 > 300000) throw new Error("no upload link (" + (d.error || "HTTP " + d._status) + ")");
+      await videoSleep(8000);
+    }
+    j.state = "uploading"; videoStatus();
+    var pos = 0, fileId = "", fails = 0;
+    while (pos < size) {
+      var end = Math.min(pos + VIDEO_CHUNK, size), r = null;
+      try { r = await fetch(link, { method: "PUT", headers: { "Content-Range": "bytes " + pos + "-" + (end - 1) + "/" + size }, body: f.slice(pos, end) }); }
+      catch (e) { r = null; }
+      if (r && (r.status === 200 || r.status === 201)) {
+        var meta = {}; try { meta = await r.json(); } catch (e) {}
+        fileId = meta.id || ""; pos = size; break;
+      }
+      if (r && r.status === 308) { pos = videoStored(r) || end; fails = 0; }
+      else {
+        if (r && r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) throw new Error("upload refused (HTTP " + r.status + ")");
+        if (++fails > 6) throw new Error("upload kept failing" + (r ? " (HTTP " + r.status + ")" : " (no connection)"));
+        await videoSleep(Math.min(30000, 1500 * Math.pow(2, fails)));
+        try { var rs = await videoResume(link, size); pos = rs.pos; if (rs.id) fileId = rs.id; } catch (e) { if (/link lost/.test(e.message)) throw e; }
+      }
+      j.pct = Math.min(99, Math.floor(pos * 100 / size)); videoStatus();
+    }
+    j.pct = 100; videoStatus();
+    if (C.VIDEO_DONE_URL && fileId) {
+      try { await videoPost(C.VIDEO_DONE_URL, { project_id: j.pid, email: j.email, file_id: fileId, room: it.room, room_label: it.label, seconds: Math.round(it.v.seconds || 0) }); } catch (e) {}
+    }
+  }
+  function videoAlert(j) {
+    if (!C.INTAKE_ALERT_URL) return;
+    try {
+      fetch(C.INTAKE_ALERT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+        body: JSON.stringify({ stage: "video_failed", project_id: j.pid, contact: state.contact, address: state.address,
+          quote_total: state.quote ? Math.round(state.quote.grand_total) : null, scope: scopeSummary(), video_count: j.items.length,
+          error: j.failed.map(function (it) { return "room " + it.room + ": " + it.err + " (" + Math.round(it.v.file.size / 1048576) + " MB)"; }).join("; ") }) });
+    } catch (e) {}
   }
 
   /* Checked intake upload. n8n answers 200 the moment it receives the quote; anything
@@ -3507,15 +3694,15 @@
       img.src = it.data;
     })();
   }
-  function sendIntake(proj) {
+  function sendIntake(proj, vjob) {
     var steps = [[1280, 0.7], [1024, 0.62]];
     (function fit() {
-      if (JSON.stringify(proj).length <= INTAKE_SAFE_CHARS || !(proj.images || []).length || !steps.length) return sendIntakeNow(proj);
+      if (JSON.stringify(proj).length <= INTAKE_SAFE_CHARS || !(proj.images || []).length || !steps.length) return sendIntakeNow(proj, vjob);
       var st = steps.shift();
       recompressPhotos(proj.images, st[0], st[1], function (imgs) { proj.images = imgs; fit(); });
     })();
   }
-  function sendIntakeNow(proj) {
+  function sendIntakeNow(proj, vjob) {
     var photoCount = (proj.images || []).length;
     var body = JSON.stringify(proj);
     while (body.length > INTAKE_SAFE_CHARS && proj.images.length) {   // last resort: drop photos from the end until it fits
@@ -3535,16 +3722,21 @@
             quote_total: proj.quote_total, scope: proj.scope, photo_count: photoCount, error: String(err || "") }) });
       } catch (e) {}
     }
+    /* v3.23: room videos start only once the quote itself is safely received */
+    function saved() { startVideoUploads(vjob); }
+    function lost() { if (vjob) vjob.items.forEach(function (it) { it.v.queued = false; }); }
     post(body).then(function () {
       if (trimmed) alertOwners("photos_dropped", "photos too large; " + proj.images.length + " of " + photoCount + " sent");
+      saved();
     }).catch(function (err1) {
       if (!photoCount) {   // nothing to drop: one plain retry
-        return post(body).catch(function (err2) { alertOwners("intake_failed", err2 && err2.message); });
+        return post(body).then(saved).catch(function (err2) { lost(); alertOwners("intake_failed", err2 && err2.message); });
       }
       proj.images = [];
       return post(JSON.stringify(proj)).then(function () {
         alertOwners("photos_dropped", "upload with photos failed (" + (err1 && err1.message) + ")");
-      }).catch(function (err2) { alertOwners("intake_failed", err2 && err2.message); });
+        saved();
+      }).catch(function (err2) { lost(); alertOwners("intake_failed", err2 && err2.message); });
     });
   }
 
