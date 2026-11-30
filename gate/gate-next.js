@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.21d walkthrough link at top of room screen, brand font headings + room titles, ceiling sqft fix | source sha 1161263b068f | 2026-11-29 */
+   Build: v3.22 staging | source sha 35112b574358 | 2026-11-30 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.21d walkthrough link at top of room screen, brand font headings + room titles, ceiling sqft fix 1161263b068f";
+  window.__rpGateBuild = "v3.22 staging 35112b574358";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -664,30 +664,32 @@
 
       // Closet
       var closet = nn(room.closet, 'not_included');
+      var closetN = closet !== 'not_included' ? Math.min(6, Math.max(1, Math.round(Number(room.closet_count) || 1))) : 0;
       if (closet !== 'not_included') {
         var closetSqft = CLOSET_SQFT[closet] || 0;
         var closetHours = (closetSqft / PRODUCTION.interior_walls) / conditionMod;
         var closetSizeKey = closet === 'small' ? 'Small' : closet === 'medium' ? 'Medium' : 'Large';
         var closetSales = (((WALL_SQFT['Closet'] && WALL_SQFT['Closet'][closetSizeKey]) || 80) *
                            ((CATALOG_WALL_RATE['Closet'] && CATALOG_WALL_RATE['Closet'][closetSizeKey]) || 1.32) *
-                           premium) / conditionMod;
+                           premium) / conditionMod * closetN;
+        closetHours *= closetN;
         var closetPrice = { sub_cost: closetSales * WALLS_SUB_RATIO, sales_price: closetSales };
         items.push({
           label: 'Closet (' + closet + ')',
-          quantity: 1,
+          quantity: closetN,
           sub_cost: closetPrice.sub_cost,
           sales_price: closetPrice.sales_price,
           allocated_time: closetHours
         });
-        totalWallSqft += ((WALL_SQFT['Closet'] && WALL_SQFT['Closet'][closetSizeKey]) || closetSqft);   /* paint: Generator closet wall area (80/96/128) */
+        totalWallSqft += ((WALL_SQFT['Closet'] && WALL_SQFT['Closet'][closetSizeKey]) || closetSqft) * closetN;   /* paint: Generator closet wall area (80/96/128) */
         var gCloset = wallSub('Closet', closetSizeKey);
-        if (gCloset === null) gOk = false; else gSub += gCloset * (1 + (room.closet_shelves ? Math.max(0, Number(settings.shelves_uplift) || 0) : 0));
+        if (gCloset === null) gOk = false; else gSub += gCloset * closetN * (1 + (room.closet_shelves ? Math.max(0, Number(settings.shelves_uplift) || 0) : 0));
         // Shelving rides the closet price so it inherits size/condition/premium
         if (room.closet_shelves) {
           var shelvesUplift = Math.max(0, Number(settings.shelves_uplift) || 0);
           items.push({
             label: 'Closet shelving',
-            quantity: 1,
+            quantity: closetN,
             sub_cost: closetPrice.sub_cost * shelvesUplift,
             sales_price: closetPrice.sales_price * shelvesUplift,
             allocated_time: closetHours * shelvesUplift
@@ -1519,7 +1521,7 @@
   var NOTES_TIP = "Anything we should know about this room? Like cracks, stains, wallpaper, high ceilings or a dark color. Write it here, or skip it.";
   var helper = { bubble: null, txt: null, bar: null, btn: null, target: null, text: "", lastRoom: -1, queued: false, more: false, pdfOpened: false,
     touched: window.WeakMap ? new WeakMap() : null };
-  var HELPER_SCOPE_F = { walls_included: 1, ceiling_included: 1, closet: 1, closet_shelves: 1, baseframes: 1, crown: 1, chairrail: 1, wainscot: 1,
+  var HELPER_SCOPE_F = { walls_included: 1, ceiling_included: 1, closet: 1, closet_count: 1, closet_shelves: 1, baseframes: 1, crown: 1, chairrail: 1, wainscot: 1,
     doors: 1, windows: 1, radiators: 1, builtin: 1, bookcase: 1, steps: 1, stair_risers: 1, stair_handrail: 1, stair_spindles: 1 };
   function helperPref() { try { return localStorage.getItem(HELPER_KEY) !== "off"; } catch (e) { return true; } }
   function helperSetPref(on) { try { localStorage.setItem(HELPER_KEY, on ? "on" : "off"); } catch (e) {} }
@@ -1546,18 +1548,18 @@
       /* a later step counts for the earlier ones: keeping the default type and picking a size is fine */
       var tScope = started || helperTouched(r, "scope"), tSize = tScope || helperTouched(r, "room_size"), tType = tSize || helperTouched(r, "type_label");
       var typeSel = card.querySelector('select[data-f="type_label"]');
-      if (!tType) return { el: typeSel, text: "Pick which room this is." };
+      if (!tType) return { el: typeSel, text: "Pick the room that fits best. Can’t find yours on the list? Pick “Room”." };
       var sizeRow = card.querySelector('button[data-f="room_size"]');
       sizeRow = sizeRow ? sizeRow.parentNode : null;
       if (!tSize) return { el: sizeRow,
-        text: r.type_label === STAIR_TYPE ? "How many floors does the stairwell go through?" : "Is it small, medium or big? Medium is about a normal bedroom." };
+        text: r.type_label === STAIR_TYPE ? "How many floors does the stairwell go through?" : "Pick the size that’s closest. A good guess is fine, it just needs to be close. The numbers show about how big each one is, in feet." };
       var wallsBox = card.querySelector('input[data-f="walls_included"]');
       var scopeRow = wallsBox ? wallsBox.closest(".rpg-inline") : null;
       if (!roomHasScope(r)) return { el: scopeRow, text: "Tick at least one thing to paint here." };
       if (!tScope) return { el: scopeRow, text: "Check what we paint. Untick anything you don’t want." };
       if (!started) {
         var ph = card.querySelector(".rpg-room-photos");
-        return { el: ph, text: "Add 1 to 3 photos of this room." };
+        return { el: ph, text: "Add photos of this room. Turn the lights on. Stand in one corner and take one wide photo, then go to the opposite corner and take another." };
       }
     }
     if (helper.more && cards.length) {
@@ -2003,12 +2005,16 @@
   /* ============ INTERIOR ROOM BUILDER ============ */
   /* v3.14: the project counts as 'repairs needed' if any room is */
   function roomCond(r) { return r.condition || state.condition || "Standard"; }
+  /* v3.22 (Ryan 2026-11-30): a room can have more than one closet of the chosen size */
+  function closetCount(r) { return (r && r.closet && r.closet !== "not_included") ? Math.min(6, Math.max(1, Math.round(Number(r.closet_count) || 1))) : 0; }
+  /* v3.22 (Ryan 2026-11-30): the "lots of repairs?" walkthrough note only shows once 3+ rooms need repairs */
+  function repairRooms() { return state.rooms.filter(function (r) { return roomCond(r) === "Superior"; }).length; }
   function projectCondition() {
     return state.rooms.some(function (r) { return roomCond(r) === "Superior"; }) ? "Superior" : "Standard";
   }
   function newRoom() {
     return { type_label: "Bedroom", room_size: "Medium", walls_included: true, ceiling_included: true, condition: "Standard",
-      doors: 1, windows: 2, closet: "not_included", closet_shelves: false, notes: "", images: [],
+      doors: 1, windows: 2, closet: "not_included", closet_count: 1, closet_shelves: false, notes: "", images: [],
       baseframes: true, crown: false, wainscot: false, chairrail: false,
       radiators: 0, builtin: "none", bookcase: "none",
       steps: 0, stair_risers: false, stair_handrail: false, stair_spindles: false };
@@ -2120,7 +2126,8 @@
         '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="ceiling_included"' + (r.ceiling_included ? " checked" : "") + "> Paint the ceiling</label>" +
         '<select class="rpg-field rpg-sel" style="width:auto" aria-label="Closet" data-i="' + i + '" data-f="closet">' + closetOpts + "</select>" +
         (r.closet !== "not_included"
-          ? '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="closet_shelves"' + (r.closet_shelves ? " checked" : "") + "> Paint the shelving</label>"
+          ? '<label class="rpg-lbl">How many <input class="rpg-num" type="number" min="1" max="6" value="' + closetCount(r) + '" data-i="' + i + '" data-f="closet_count" aria-label="How many closets"></label>' +
+            '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="closet_shelves"' + (r.closet_shelves ? " checked" : "") + "> Paint the shelving</label>"
           : "") +
         "</div>" +
         '<label class="rpg-lbl">Trim</label><div class="rpg-inline">' + trims + "</div>" +
@@ -2139,8 +2146,8 @@
         [["Standard", "Good shape &mdash; normal prep"], ["Superior", "Some cracks / repairs needed"]].map(function (c) {
           return '<button type="button" class="rpg-seg' + (roomCond(r) === c[0] ? " rpg-seg-on" : "") + '" data-i="' + i + '" data-f="condition" data-v="' + c[0] + '">' + c[1] + "</button>";
         }).join("") + "</div>" +
-        (operator.on ? "" :
-          '<div class="rpg-note rpg-repairs' + (roomCond(r) === "Superior" ? " rpg-repairs-on" : "") + '">Lots of repairs, like cracked plaster, holes or water damage? ' +
+        ((operator.on || roomCond(r) !== "Superior" || repairRooms() < 3) ? "" :
+          '<div class="rpg-note rpg-repairs rpg-repairs-on">Lots of repairs, like cracked plaster, holes or water damage? ' +
           'An in-person walkthrough gets you a more accurate price. <a href="#" class="rpg-repairs-wt" data-room="' + i + '">Book a walkthrough</a></div>') +
         "</div>" +
         stepOpen(4, "Add photos") +
@@ -2261,7 +2268,7 @@
     root.querySelectorAll(".rpg-num").forEach(function (el) {
       el.onchange = function () {   /* 2026-11-23: keep within the box's own limits (50 doors or -3 used to be priced) */
         var mx = Number(el.getAttribute("max")) || 99;
-        var v = Math.min(mx, Math.max(0, Math.round(+el.value || 0)));
+        var v = Math.min(mx, Math.max(Number(el.getAttribute("min")) || 0, Math.round(+el.value || 0)));
         el.value = v;
         state.rooms[+el.getAttribute("data-i")][el.getAttribute("data-f")] = v;
       };
@@ -2397,7 +2404,7 @@
         }
         return { room_type: engineRoomType(r.type_label), room_size: r.room_size,
           walls_included: r.walls_included !== false,
-          ceiling_included: !!r.ceiling_included, closet: r.closet, prep_level: roomCond(r),
+          ceiling_included: !!r.ceiling_included, closet: r.closet, closet_count: closetCount(r), prep_level: roomCond(r),
           closet_shelves: !!r.closet_shelves, items: items };
       }),
       project: { surface_grade: "B", prep_level: projectCondition(), color_samples: true, transportation: true }
@@ -2850,7 +2857,7 @@
     if (r.radiators > 0) parts.push(r.radiators + " radiator" + (r.radiators > 1 ? "s" : ""));
     if (hasBuiltin(r.builtin)) parts.push(r.builtin.toLowerCase() + " built-in cabinet");
     if (hasBuiltin(r.bookcase)) parts.push(r.bookcase.toLowerCase() + " built-in bookcase");
-    if (r.closet !== "not_included") parts.push(r.closet + " closet" + (r.closet_shelves ? " with shelving" : ""));
+    if (r.closet !== "not_included") parts.push((closetCount(r) > 1 ? closetCount(r) + " " + r.closet + " closets" : r.closet + " closet") + (r.closet_shelves ? " with shelving" : ""));
     if (r.type_label === STAIR_TYPE && r.steps > 0) {
       var stairBits = STAIR_TRIM.filter(function (t) { return r[t[0]]; })
         .map(function (t) { return t[1].toLowerCase(); });
@@ -2894,8 +2901,8 @@
         var ft = function (name) { return isStair ? name : name + ", about " + Math.round(n * 10) + " ft"; };
         if (/^Walls/.test(L)) lines.push({ cat: "Walls", label: "Walls: preparation and two finish coats", price: price });
         else if (/^Ceiling/.test(L)) lines.push({ cat: "Ceiling", label: "Ceiling: two finish coats", price: price });
-        else if (/^Closet shelving/.test(L)) lines.push({ cat: "Closet Shelving", label: "Closet shelving", price: price });
-        else if (/^Closet/.test(L)) lines.push({ cat: "Closets", label: "Closet interior", price: price });
+        else if (/^Closet shelving/.test(L)) lines.push({ cat: "Closet Shelving", label: n > 1 ? "Closet shelving, " + Math.round(n) + " closets" : "Closet shelving", price: price });
+        else if (/^Closet/.test(L)) lines.push({ cat: "Closets", label: cnt("Closet interior", "closet interiors"), price: price });
         else if (/^Primer/.test(L)) lines.push({ cat: "Primer", label: "Full prime, all surfaces", price: price });
         else if (L === "Door - Frame Standard") lines.push({ cat: "Door - Frame (Standard)", label: cnt("Door frame", "door frames"), price: price });
         else if (L === "Door - w/ Panels") lines.push({ cat: "Door - w/ Panels", label: cnt("Door", "doors"), price: price });
@@ -3381,7 +3388,7 @@
           ? " [" + r.steps + " steps: " + (STAIR_TRIM.filter(function (t) { return r[t[0]]; })
               .map(function (t) { return t[2]; }).join("+") || "walls only") + "]" : "";
         return roomTitle(r) + st + (r.walls_included === false ? " NO WALLS" : "") + (r.ceiling_included ? "+ceiling" : "") + " (" + r.doors + "d/" + r.windows + "w" +
-          (t ? "/" + t : "") + (r.closet !== "not_included" ? "/" + r.closet + " closet" + (r.closet_shelves ? "+shelves" : "") : "") +
+          (t ? "/" + t : "") + (r.closet !== "not_included" ? "/" + (closetCount(r) > 1 ? closetCount(r) + "x " : "") + r.closet + " closet" + (r.closet_shelves ? "+shelves" : "") : "") +
           (Number(r.radiators) > 0 ? "/" + r.radiators + " radiator" + (r.radiators > 1 ? "s" : "") : "") +
           (hasBuiltin(r.builtin) ? "/" + r.builtin + " built-in cabinet" : "") + (hasBuiltin(r.bookcase) ? "/" + r.bookcase + " built-in bookcase" : "") + ")" +
           (roomCond(r) === "Superior" ? " REPAIRS" : "") + (r.notes ? " NOTES: " + r.notes : "");
@@ -3443,7 +3450,7 @@
       condition: state.size === "rooms" ? projectCondition() : state.condition,
       rooms_detail: state.size === "rooms" ? state.rooms.map(function (r) {
         return { type: r.type_label, size: r.room_size, dims: dimsFor(r.type_label, r.room_size),
-          walls: r.walls_included !== false, ceiling: !!r.ceiling_included, closet: r.closet, closet_shelves: !!r.closet_shelves, condition: roomCond(r),
+          walls: r.walls_included !== false, ceiling: !!r.ceiling_included, closet: r.closet, closet_count: closetCount(r), closet_shelves: !!r.closet_shelves, condition: roomCond(r),
           doors: r.doors, windows: r.windows, baseframes: !!r.baseframes, crown: !!r.crown,
           wainscot: !!r.wainscot, chairrail: !!r.chairrail, notes: r.notes || "",
           radiators: Number(r.radiators) || 0, builtin: hasBuiltin(r.builtin) ? r.builtin : "", bookcase: hasBuiltin(r.bookcase) ? r.bookcase : "",
@@ -3564,7 +3571,7 @@
     state.rush = !!parsed.rush;
     state.rooms = (parsed.rooms || []).map(function (r) {
       return { type_label: r.type || "Room", room_size: r.size || "Medium", walls_included: r.walls !== false, ceiling_included: !!r.ceiling,
-        doors: Number(r.doors) || 0, windows: Number(r.windows) || 0, closet: r.closet || "not_included",
+        doors: Number(r.doors) || 0, windows: Number(r.windows) || 0, closet: r.closet || "not_included", closet_count: Number(r.closet_count) || 1,
         closet_shelves: !!r.closet_shelves, condition: r.condition || parsed.condition || "Standard",
         notes: r.notes || "", images: [], photos_on_file: true,
         baseframes: !!r.baseframes, crown: !!r.crown, wainscot: !!r.wainscot, chairrail: !!r.chairrail,
