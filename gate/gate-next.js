@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.21 helper, under-minimum screen, re-quote PDF fix, counts on PDF lines | source sha 72dc072db1d2 | 2026-11-29 */
+   Build: v3.21b room bands, walkthrough before quote, helper tweaks, Wainscoting | source sha 6f9fbefee2e8 | 2026-11-29 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.21 helper, under-minimum screen, re-quote PDF fix, counts on PDF lines 72dc072db1d2";
+  window.__rpGateBuild = "v3.21b room bands, walkthrough before quote, helper tweaks, Wainscoting 6f9fbefee2e8";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -12,7 +12,7 @@
   });
   var st = d.createElement("style");
   st.setAttribute("data-rp-gate", "1");
-  st.textContent = "\n  /* Designed for a DARK page section: base text is white; white cards re-assert dark text. */\n  #rp-gate { max-width: 640px; margin: 0 auto; font-family: 'Open Sans', -apple-system, sans-serif;\n    color: #fff; border: 2px solid #000; border-radius: 14px; padding: 24px; }\n  @media (max-width: 560px) { #rp-gate { padding: 16px; } }\n  #rp-gate p, #rp-gate label, #rp-gate summary, #rp-gate h1, #rp-gate h2, #rp-gate h3 { color: inherit; }\n  /* a11y: on a light page section (set by script, e.g. /proposal) the text outside the white cards turns dark */\n  #rp-gate.rpg-light { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-q, #rp-gate.rpg-light > .rpg-lbl, #rp-gate.rpg-light > .rpg-note,\n  #rp-gate.rpg-light > .rpg-inline, #rp-gate.rpg-light > .rpg-chk { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-back { color: #1d5f2f; }\n  .rpg-q { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 0.8em; color: #fff;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-room .rpg-q, .rpg-panel .rpg-q { color: #1c1e1c; }\n  .rpg-room, .rpg-panel { color: #1c1e1c; }\n  .rpg-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }\n  @media (max-width: 560px) { .rpg-opts { grid-template-columns: 1fr; } }\n  .rpg-opt { padding: 16px 14px; border: 2px solid #d8d8d8; border-radius: 10px;\n    background: #fff; color: #1c1e1c; cursor: pointer; font-size: 1rem; text-align: center;\n    transition: border-color .15s, background .15s; font-family: inherit; }\n  .rpg-opt:hover { border-color: #70d44b; background: #70d44b; color: #000; }\n  .rpg-sel2 { border-color: #24a149; background: #f2faf4; }\n  /* a11y: one focus ring for every control; dark ring with a thin white gap shows on the green section and on white cards */\n  #rp-gate :focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }\n  #rp-gate .rpg-q:focus { outline: none; box-shadow: none; }\n  .rpg-back { background: none; border: none; color: #fff; cursor: pointer;\n    font-size: .9rem; margin-top: 14px; text-decoration: underline; padding: 0; font-family: inherit; }\n  .rpg-room .rpg-back, .rpg-panel .rpg-back { color: #1d5f2f; }\n  .rpg-cta { display: inline-block; margin-top: 16px; padding: 14px 26px; border: none;\n    border-radius: 8px; background: #000; color: #fff; font-size: 1.05rem;\n    font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-cta:hover { background: #70d44b; color: #000; }\n  .rpg-panel { border: 1px solid #e2e2e2; border-radius: 12px; padding: 22px; margin-top: 18px; background: #fff; }\n  .rpg-panel ul { padding-left: 20px; }\n  .rpg-price { font-size: 2rem; font-weight: 700; color: #1d5f2f; margin: .3em 0;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-note { font-size: .85rem; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-note, .rpg-panel .rpg-note { color: #666; }\n  .rpg-room .rpg-repairs { margin-top: 8px; }\n  .rpg-room .rpg-repairs-on { background: #fff6dd; border-left: 4px solid #d99a00; padding: 8px 10px; color: #3b2f00; font-weight: 600; }\n  .rpg-repairs a { color: #1d5f2f; font-weight: 700; text-decoration: underline; }\n  .rpg-field { width: 100%; padding: 12px; margin: 6px 0; border: 1.5px solid #ccc;\n    border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-err { color: #b3261e; font-size: .9rem; font-weight: 600; display: none; background: #fff; border: 1.5px solid #b3261e; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }\n  #rpg-accept, #rpg-accept-final { background: #fff; color: #1d5f2f; border: 2px solid #24a149; }\n  #rpg-accept:hover, #rpg-accept-final:hover { background: #70d44b; border-color: #70d44b; color: #000; }\n  .rpg-check { width: 44px; height: 44px; border-radius: 50%; background: #e7f6ec; color: #1d5f2f;\n    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }\n  .rpg-room { border: 1px solid #e2e2e2; border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }\n  .rpg-room.rpg-timing { background: #eaf6e4; border: 2px solid #70d44b; }\n  .rpg-room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n  .rpg-x { background: none; border: none; color: #b3261e; font-size: .8rem; cursor: pointer; text-decoration: underline; font-family: inherit; }\n  .rpg-lbl { display: block; font-size: .82rem; font-weight: 600; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-lbl, .rpg-panel .rpg-lbl { color: #4a4f4a; }\n  .rpg-sel { margin-top: 4px; }\n  .rpg-segrow { display: flex; gap: 8px; margin-top: 6px; }\n  .rpg-seg { flex: 1; padding: 10px 6px; border: 2px solid #d8d8d8; border-radius: 8px; background: #fff;\n    color: #1c1e1c; cursor: pointer; font-size: .9rem; font-family: inherit; }\n  .rpg-seg-on { border-color: #24a149; background: #f2faf4; font-weight: 600; }\n  .rpg-inline { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; align-items: center; }\n  .rpg-chk { font-size: .92rem; display: flex; align-items: center; gap: 6px; color: inherit; }\n  .rpg-num { width: 64px; padding: 8px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;\n    margin-left: 6px; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-add { display: block; width: 100%; padding: 12px; margin-top: 4px; border: 2px dashed #b9ddb9;\n    border-radius: 10px; background: #fbfefb; color: #1d5f2f; font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-add:hover { border-color: #24a149; }\n  .rpg-bd { margin: 16px 0 4px; border-top: 1px solid #eee; padding-top: 10px; }\n  .rpg-bd summary { cursor: pointer; font-weight: 600; color: #1d5f2f; }\n  .rpg-bd-sec { margin-top: 10px; }\n  .rpg-bd-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; }\n  .rpg-bd-item { display: flex; justify-content: space-between; font-size: .85rem; color: #666; padding-left: 14px; margin-top: 2px; }\n  .rpg-bd-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e2e2e2;\n    margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }\n  .rpg-photo-ok { display: inline-block; background: #e7f6ec; color: #1d5f2f; font-weight: 600;\n    border: 1.5px solid #24a149; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: .88rem; }\n  .rpg-photo-ok a { color: #b3261e; }\n  .rpg-thumbs { margin-top: 6px; }\n  .rpg-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; border: 2px solid #24a149; }\n  .rpg-ceil-note { background: #70d44b; color: #1c1e1c; font-size: .9rem; font-weight: 600; text-align: center;\n    padding: 10px 14px; border-radius: 8px; margin-top: 12px; }\n  .rpg-ceil-note a { color: #0a2ea8; }\n  #rp-bird { display: none; pointer-events: none; transition: transform 1.6s cubic-bezier(.33,.72,.28,.99); will-change: transform; animation: rpBirdSway 5s ease-in-out infinite; }\n  .rpg-prep { background: #fff; border: 2px solid #70d44b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; text-align: left; color: #1c1e1c; }\n  .rpg-prep b { display: block; font-size: 1rem; margin-bottom: 4px; }\n  .rpg-prep .rpg-bar { height: 8px; background: #e6efe2; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }\n  .rpg-prep .rpg-bar i { display: block; height: 100%; width: 5%; background: #24a149; transition: width 1s linear; }\n  .rpg-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b9dcae; border-top-color: #24a149; border-radius: 50%; animation: rpSpin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }\n  @keyframes rpSpin { to { transform: rotate(360deg); } }\n  .rpg-approve-wait { opacity: .55; }\n  .rpg-approve-wait .rpg-cta { background: #9aa39a; cursor: not-allowed; }\n  @keyframes rpBirdSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }\n  @media (prefers-reduced-motion: reduce) { #rp-bird { transition: none; animation: none; } }\n  @media (max-width: 767px) { #rp-bird { display: none !important; } }\n  /* v3.21 under-minimum screen */\n  .rpg-belowmin .rpg-min-line { text-align: center; font-size: 1.05rem; margin: 6px 0 2px; }\n  .rpg-belowmin .rpg-min-to { font-weight: 600; margin: 16px 0 4px; text-align: center; }\n  .rpg-min-choices { max-width: 420px; margin: 0 auto; text-align: center; }\n  .rpg-min-choices .rpg-cta { display: block; width: 100%; margin-top: 8px; }\n  .rpg-min-choices .rpg-add { margin-top: 10px; }\n  .rpg-min-hint { font-size: .9rem; color: #4a4f4a; margin: 6px 0 4px; }\n  /* v3.21 helper: glow + one-line bubble; never takes clicks */\n  #rp-gate .rpg-help-glow:not(:focus-visible) { box-shadow: 0 0 0 3px #84d444, 0 0 0 8px rgba(132,212,68,.28); border-radius: 10px; }\n  @media (prefers-reduced-motion: no-preference) { #rp-gate .rpg-help-glow:not(:focus-visible) { animation: rpgHelpPulse 2.4s ease-in-out infinite; } }\n  @keyframes rpgHelpPulse { 0%,100% { box-shadow: 0 0 0 3px #84d444, 0 0 0 6px rgba(132,212,68,.30); } 50% { box-shadow: 0 0 0 3px #84d444, 0 0 0 11px rgba(132,212,68,.10); } }\n  .rpg-help-bubble { position: absolute; z-index: 999; display: none; box-sizing: border-box; pointer-events: none;\n    background: #1d5f2f; color: #fff; border: 2px solid #84d444; border-radius: 12px; padding: 9px 13px; text-align: left;\n    font: 600 .95rem/1.35 'Open Sans', -apple-system, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.25); }\n  .rpg-help-bubble::after { content: \"\"; position: absolute; width: 12px; height: 12px; background: #1d5f2f; border: 2px solid #84d444; transform: rotate(45deg); }\n  .rpg-help-up::after { bottom: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-top: none; border-left: none; }\n  .rpg-help-down::after { top: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-bottom: none; border-right: none; }\n  .rpg-help-left::after { left: -8px; top: calc(var(--rpg-ay, 20px) - 8px); border-top: none; border-right: none; }\n  .rpg-help-bar { max-width: 640px; margin: 0 auto 8px; text-align: right; }\n  .rpg-help-toggle { background: #fff; color: #1d5f2f; border: 2px solid #84d444; border-radius: 999px; padding: 6px 14px; min-height: 32px;\n    font: 600 .85rem 'Open Sans', -apple-system, sans-serif; cursor: pointer; }\n  .rpg-help-toggle:focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; }\n";
+  st.textContent = "\n  /* Designed for a DARK page section: base text is white; white cards re-assert dark text. */\n  #rp-gate { max-width: 640px; margin: 0 auto; font-family: 'Open Sans', -apple-system, sans-serif;\n    color: #fff; border: 2px solid #000; border-radius: 14px; padding: 24px; }\n  @media (max-width: 560px) { #rp-gate { padding: 16px; } }\n  #rp-gate p, #rp-gate label, #rp-gate summary, #rp-gate h1, #rp-gate h2, #rp-gate h3 { color: inherit; }\n  /* a11y: on a light page section (set by script, e.g. /proposal) the text outside the white cards turns dark */\n  #rp-gate.rpg-light { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-q, #rp-gate.rpg-light > .rpg-lbl, #rp-gate.rpg-light > .rpg-note,\n  #rp-gate.rpg-light > .rpg-inline, #rp-gate.rpg-light > .rpg-chk { color: #1c1e1c; }\n  #rp-gate.rpg-light > .rpg-back { color: #1d5f2f; }\n  .rpg-q { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 0.8em; color: #fff;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-room .rpg-q, .rpg-panel .rpg-q { color: #1c1e1c; }\n  .rpg-room, .rpg-panel { color: #1c1e1c; }\n  .rpg-opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }\n  @media (max-width: 560px) { .rpg-opts { grid-template-columns: 1fr; } }\n  .rpg-opt { padding: 16px 14px; border: 2px solid #d8d8d8; border-radius: 10px;\n    background: #fff; color: #1c1e1c; cursor: pointer; font-size: 1rem; text-align: center;\n    transition: border-color .15s, background .15s; font-family: inherit; }\n  .rpg-opt:hover { border-color: #70d44b; background: #70d44b; color: #000; }\n  .rpg-sel2 { border-color: #24a149; background: #f2faf4; }\n  /* a11y: one focus ring for every control; dark ring with a thin white gap shows on the green section and on white cards */\n  #rp-gate :focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }\n  #rp-gate .rpg-q:focus { outline: none; box-shadow: none; }\n  .rpg-back { background: none; border: none; color: #fff; cursor: pointer;\n    font-size: .9rem; margin-top: 14px; text-decoration: underline; padding: 0; font-family: inherit; }\n  .rpg-room .rpg-back, .rpg-panel .rpg-back { color: #1d5f2f; }\n  .rpg-cta { display: inline-block; margin-top: 16px; padding: 14px 26px; border: none;\n    border-radius: 8px; background: #000; color: #fff; font-size: 1.05rem;\n    font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-cta:hover { background: #70d44b; color: #000; }\n  .rpg-panel { border: 1px solid #e2e2e2; border-radius: 12px; padding: 22px; margin-top: 18px; background: #fff; }\n  .rpg-panel ul { padding-left: 20px; }\n  .rpg-price { font-size: 2rem; font-weight: 700; color: #1d5f2f; margin: .3em 0;\n    font-family: 'Familjen Grotesk', 'Open Sans', -apple-system, sans-serif; }\n  .rpg-note { font-size: .85rem; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-note, .rpg-panel .rpg-note { color: #666; }\n  .rpg-room .rpg-repairs { margin-top: 8px; }\n  .rpg-room .rpg-repairs-on { background: #fff6dd; border-left: 4px solid #d99a00; padding: 8px 10px; color: #3b2f00; font-weight: 600; }\n  .rpg-repairs a { color: #1d5f2f; font-weight: 700; text-decoration: underline; }\n  .rpg-field { width: 100%; padding: 12px; margin: 6px 0; border: 1.5px solid #ccc;\n    border-radius: 8px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-err { color: #b3261e; font-size: .9rem; font-weight: 600; display: none; background: #fff; border: 1.5px solid #b3261e; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }\n  #rpg-accept, #rpg-accept-final { background: #fff; color: #1d5f2f; border: 2px solid #24a149; }\n  #rpg-accept:hover, #rpg-accept-final:hover { background: #70d44b; border-color: #70d44b; color: #000; }\n  .rpg-check { width: 44px; height: 44px; border-radius: 50%; background: #e7f6ec; color: #1d5f2f;\n    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }\n  .rpg-room { border: 1px solid #e2e2e2; border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }\n  .rpg-room.rpg-timing { background: #eaf6e4; border: 2px solid #70d44b; }\n  /* v3.21 room bands: five light brand tints (all keep #666 notes and #4a4f4a labels above 4.5:1),\n     each with a slanted top edge like the site's bottom band and Ruby's postcard panels; the slant\n     alternates direction and overlaps the band above, which keeps 18px of bottom padding clear */\n  .rpg-room:has(.rpg-band) { padding: 0; overflow: hidden; }\n  .rpg-room:has(.rpg-band) > .rpg-room-head { padding: 14px 16px 18px; margin: 0; }\n  .rpg-band { position: relative; padding: 28px 16px 20px; margin-top: -14px; }\n  .rpg-band:last-child { padding-bottom: 18px; }\n  .rpg-band-a, .rpg-band-c, .rpg-band-e { clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%); }\n  .rpg-band-b, .rpg-band-d { clip-path: polygon(0 0, 100% 14px, 100% 100%, 0 100%); }\n  .rpg-band-a { background: #eaf5dc; }\n  .rpg-band-b { background: #dcefe5; }\n  .rpg-band-c { background: #f5ecd9; }\n  .rpg-band-d { background: #d9eaee; }\n  .rpg-band-e { background: #e8ebe2; }\n  .rpg-prefer-wt a { color: inherit; font-weight: 700; text-decoration: underline; }\n  #rp-gate > .rpg-prefer-wt, #rp-gate.rpg-light > .rpg-prefer-wt { font-size: .95rem; }\n  .rpg-band > .rpg-lbl:first-child { margin-top: 0; }\n  .rpg-room .rpg-band-title { color: #1d5f2f; }\n  .rpg-band .rpg-inline:first-child, .rpg-band .rpg-band-title + .rpg-inline { margin-top: 6px; }\n  .rpg-room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }\n  .rpg-x { background: none; border: none; color: #b3261e; font-size: .8rem; cursor: pointer; text-decoration: underline; font-family: inherit; }\n  .rpg-lbl { display: block; font-size: .82rem; font-weight: 600; color: #fff; margin-top: 10px; }\n  .rpg-room .rpg-lbl, .rpg-panel .rpg-lbl { color: #4a4f4a; }\n  .rpg-sel { margin-top: 4px; }\n  .rpg-segrow { display: flex; gap: 8px; margin-top: 6px; }\n  .rpg-seg { flex: 1; padding: 10px 6px; border: 2px solid #d8d8d8; border-radius: 8px; background: #fff;\n    color: #1c1e1c; cursor: pointer; font-size: .9rem; font-family: inherit; }\n  .rpg-seg-on { border-color: #24a149; background: #f2faf4; font-weight: 600; }\n  .rpg-inline { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; align-items: center; }\n  .rpg-chk { font-size: .92rem; display: flex; align-items: center; gap: 6px; color: inherit; }\n  .rpg-num { width: 64px; padding: 8px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;\n    margin-left: 6px; background: #fff; color: #1c1e1c; font-family: inherit; }\n  .rpg-add { display: block; width: 100%; padding: 12px; margin-top: 4px; border: 2px dashed #b9ddb9;\n    border-radius: 10px; background: #fbfefb; color: #1d5f2f; font-weight: 600; cursor: pointer; font-family: inherit; }\n  .rpg-add:hover { border-color: #24a149; }\n  .rpg-bd { margin: 16px 0 4px; border-top: 1px solid #eee; padding-top: 10px; }\n  .rpg-bd summary { cursor: pointer; font-weight: 600; color: #1d5f2f; }\n  .rpg-bd-sec { margin-top: 10px; }\n  .rpg-bd-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; }\n  .rpg-bd-item { display: flex; justify-content: space-between; font-size: .85rem; color: #666; padding-left: 14px; margin-top: 2px; }\n  .rpg-bd-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e2e2e2;\n    margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }\n  .rpg-photo-ok { display: inline-block; background: #e7f6ec; color: #1d5f2f; font-weight: 600;\n    border: 1.5px solid #24a149; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: .88rem; }\n  .rpg-photo-ok a { color: #b3261e; }\n  .rpg-thumbs { margin-top: 6px; }\n  .rpg-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; border: 2px solid #24a149; }\n  .rpg-ceil-note { background: #70d44b; color: #1c1e1c; font-size: .9rem; font-weight: 600; text-align: center;\n    padding: 10px 14px; border-radius: 8px; margin-top: 12px; }\n  .rpg-ceil-note a { color: #0a2ea8; }\n  #rp-bird { display: none; pointer-events: none; transition: transform 1.6s cubic-bezier(.33,.72,.28,.99); will-change: transform; animation: rpBirdSway 5s ease-in-out infinite; }\n  .rpg-prep { background: #fff; border: 2px solid #70d44b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; text-align: left; color: #1c1e1c; }\n  .rpg-prep b { display: block; font-size: 1rem; margin-bottom: 4px; }\n  .rpg-prep .rpg-bar { height: 8px; background: #e6efe2; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }\n  .rpg-prep .rpg-bar i { display: block; height: 100%; width: 5%; background: #24a149; transition: width 1s linear; }\n  .rpg-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #b9dcae; border-top-color: #24a149; border-radius: 50%; animation: rpSpin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }\n  @keyframes rpSpin { to { transform: rotate(360deg); } }\n  .rpg-approve-wait { opacity: .55; }\n  .rpg-approve-wait .rpg-cta { background: #9aa39a; cursor: not-allowed; }\n  @keyframes rpBirdSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }\n  @media (prefers-reduced-motion: reduce) { #rp-bird { transition: none; animation: none; } }\n  @media (max-width: 767px) { #rp-bird { display: none !important; } }\n  /* v3.21 under-minimum screen */\n  .rpg-belowmin .rpg-min-line { text-align: center; font-size: 1.05rem; margin: 6px 0 2px; }\n  .rpg-belowmin .rpg-min-to { font-weight: 600; margin: 16px 0 4px; text-align: center; }\n  .rpg-min-choices { max-width: 420px; margin: 0 auto; text-align: center; }\n  .rpg-min-choices .rpg-cta { display: block; width: 100%; margin-top: 8px; }\n  .rpg-min-choices .rpg-add { margin-top: 10px; }\n  .rpg-min-hint { font-size: .9rem; color: #4a4f4a; margin: 6px 0 4px; }\n  /* v3.21 helper: glow + one-line bubble; never takes clicks */\n  #rp-gate .rpg-help-glow:not(:focus-visible) { box-shadow: 0 0 0 3px #84d444, 0 0 0 8px rgba(132,212,68,.28); border-radius: 10px; }\n  @media (prefers-reduced-motion: no-preference) { #rp-gate .rpg-help-glow:not(:focus-visible) { animation: rpgHelpPulse 2.4s ease-in-out infinite; } }\n  @keyframes rpgHelpPulse { 0%,100% { box-shadow: 0 0 0 3px #84d444, 0 0 0 6px rgba(132,212,68,.30); } 50% { box-shadow: 0 0 0 3px #84d444, 0 0 0 11px rgba(132,212,68,.10); } }\n  .rpg-help-bubble { position: absolute; z-index: 999; display: none; box-sizing: border-box; pointer-events: none;\n    background: #1d5f2f; color: #fff; border: 2px solid #84d444; border-radius: 12px; padding: 9px 13px; text-align: left;\n    font: 600 .95rem/1.35 'Open Sans', -apple-system, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.25); }\n  .rpg-help-bubble::after { content: \"\"; position: absolute; width: 12px; height: 12px; background: #1d5f2f; border: 2px solid #84d444; transform: rotate(45deg); }\n  .rpg-help-up::after { bottom: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-top: none; border-left: none; }\n  .rpg-help-down::after { top: -8px; left: calc(var(--rpg-ax, 24px) - 8px); border-bottom: none; border-right: none; }\n  .rpg-help-side { background: #fff; color: #000; border-color: #1d5f2f; }\n  .rpg-help-side::after { background: #fff; border-color: #1d5f2f; }\n  .rpg-help-right::after { right: -8px; top: calc(var(--rpg-ay, 20px) - 8px); border-bottom: none; border-left: none; }\n  .rpg-help-left::after { left: -8px; top: calc(var(--rpg-ay, 20px) - 8px); border-top: none; border-right: none; }\n  .rpg-help-bar { max-width: 640px; margin: 0 auto 8px; text-align: right; }\n  .rpg-help-toggle { background: #fff; color: #1d5f2f; border: 2px solid #84d444; border-radius: 999px; padding: 6px 14px; min-height: 32px;\n    font: 600 .85rem 'Open Sans', -apple-system, sans-serif; cursor: pointer; }\n  .rpg-help-toggle:focus-visible { outline: 3px solid #1c1e1c; outline-offset: 2px; }\n";
   d.head.appendChild(st);
 })();
 
@@ -1265,7 +1265,7 @@
   var TRIM_OPTS = [
     ["baseframes", "Baseboards"],
     ["crown", "Crown Molding"],
-    ["wainscot", "Wainscotting"],
+    ["wainscot", "Wainscoting"],
     ["chairrail", "Chair Rail"]
   ];
 
@@ -1516,6 +1516,7 @@
      Wide screens: the sentence sits beside the form, covering nothing. Narrow screens: just above
      the thing it points at, over that thing's own label (some screens glow only). */
   var HELPER_KEY = "rp_gate_helper";
+  var NOTES_TIP = "Anything we should know about this room? Like cracks, stains, wallpaper, high ceilings or a dark color. Write it here, or skip it.";
   var helper = { bubble: null, txt: null, bar: null, btn: null, target: null, text: "", lastRoom: -1, queued: false, more: false, pdfOpened: false,
     touched: window.WeakMap ? new WeakMap() : null };
   var HELPER_SCOPE_F = { walls_included: 1, ceiling_included: 1, closet: 1, closet_shelves: 1, baseframes: 1, crown: 1, chairrail: 1, wainscot: 1,
@@ -1565,7 +1566,16 @@
       var hint = hintSentence(belowMinHints());
       return { el: wb ? wb.closest(".rpg-inline") : last, text: "Add more here." + (hint ? " " + hint : "") };
     }
-    return { el: root.querySelector("#rpg-rooms-go"), text: "All done? Tap Continue." };
+    /* v3.21 (Ryan 2026-11-29): explain the optional notes once, on the room they are working on */
+    var act = document.activeElement;
+    if (act && act.getAttribute && act.getAttribute("data-f") === "notes" && root.contains(act)) return { el: act, text: NOTES_TIP };
+    var ni = helper.lastRoom >= 0 && helper.lastRoom < state.rooms.length ? helper.lastRoom : state.rooms.length - 1;
+    var nr = state.rooms[ni], nc = cards[ni];
+    if (nr && nc && !String(nr.notes || "").trim() && !helperTouched(nr, "notes")) {
+      var nf = nc.querySelector('textarea[data-f="notes"]');
+      if (nf) return { el: nf, text: NOTES_TIP };
+    }
+    return { el: root.querySelector("#rpg-rooms-go"), text: "All done? Tap Continue.", below: true };
   }
   function helperContact() {
     var v = function (id) { var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
@@ -1574,7 +1584,7 @@
     if (v("rpg-phone").length < 7) return { el: document.getElementById("rpg-phone"), text: "Type your phone number." };
     var addrOk = (state.address && state.address.street && state.address.zip) || parseTypedAddress(v("rpg-addr"));
     if (!addrOk) return { el: document.getElementById("rpg-addr"), text: "Type the address of the house. Then pick it from the list." };
-    return { el: document.getElementById("rpg-c-go"), text: "All done? Tap See my quote." };
+    return { el: document.getElementById("rpg-c-go"), text: "All done? Tap See my quote.", below: true };
   }
   function helperPick() {
     var q = function (sel) { return root.querySelector(sel); };
@@ -1583,10 +1593,7 @@
     if (q("#rpg-terms-panel")) return null;                     /* terms box open: let them read */
     if (q("#rpg-rooms-go")) return helperRooms();
     if (q("#rpg-c-go")) return helperContact();
-    if (q("#rpg-zip1")) {
-      var z = q("#rpg-zip1");
-      return String(z.value).replace(/\D/g, "").length === 5 ? { el: q("#rpg-zip1-go"), text: "Now tap Continue." } : { el: z, text: "Type the ZIP code of the house." };
-    }
+    if (q("#rpg-zip1")) return null;                            /* no helper on the ZIP screen (Ryan 2026-11-29) */
     if (q(".rpg-belowmin")) return { el: q(".rpg-min-choices"), text: "Pick one to keep going.", quietPhone: true };
     if (q("#rpg-accept")) {
       if (!(pdfUrl || pdfGaveUp)) return { el: q(".rpg-pdf-slot"), text: "Your written estimate is on its way. It takes about a minute.", quietPhone: true };
@@ -1596,10 +1603,7 @@
     }
     if (q("#rpg-day-book")) return { el: q("#rpg-day-book"), text: "Tap here to pick your day.", quietPhone: true };
     if (q("#rpg-draft-go")) return { el: q("#rpg-draft-go"), text: "Tap here to carry on where you left off.", quietPhone: true };
-    var hd = q(".rpg-q"), head = hd ? hd.textContent : "";
-    if (/What kind of project/.test(head)) return { el: q(".rpg-opts"), text: "Tap the kind of job you have." };
-    if (/How big is the project/.test(head)) return { el: q(".rpg-opts"), text: "How many rooms? Tap one." };
-    return null;
+    return null;   /* no helper on "What kind of project" / "How big" (Ryan 2026-11-29) */
   }
   function helperQueue() {
     if (helper.queued || !helper.bubble) return;
@@ -1631,28 +1635,29 @@
     if (!tgt.classList.contains("rpg-help-glow")) tgt.classList.add("rpg-help-glow");
     var vw = document.documentElement.clientWidth || window.innerWidth;
     var rr = root.getBoundingClientRect();
-    var side = vw - rr.right >= 236;
+    var roomL = rr.left, roomR = vw - rr.right;
+    var side = roomL >= 236 || roomR >= 236, onLeft = roomL >= 236;
     if (!pick.text || (pick.quietPhone && !side)) { helperHideBubble(); return; }
     if (helper.text !== pick.text) { helper.txt.textContent = pick.text; helper.text = pick.text; }
     var b = helper.bubble;
     b.style.visibility = "hidden"; b.style.display = "block";
-    var bw = side ? Math.min(260, vw - rr.right - 26) : Math.min(320, vw - 24);
+    var bw = side ? Math.min(260, (onLeft ? roomL : roomR) - 26) : Math.min(320, vw - 24);
     b.style.width = bw + "px";
     var bh = b.offsetHeight, sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
     var tr = tgt.getBoundingClientRect();
     var left, top, cls, ax = 24, ay = 20;
     if (side) {
-      left = rr.right + 14;
+      left = onLeft ? rr.left - 14 - bw : rr.right + 14;
       top = tr.top + Math.min(tr.height, 60) / 2 - bh / 2;
       ay = Math.max(14, Math.min(bh - 14, tr.top + Math.min(tr.height, 60) / 2 - top));
-      cls = "rpg-help-left";
+      cls = onLeft ? "rpg-help-side rpg-help-right" : "rpg-help-side rpg-help-left";
     } else {
       var point = tr.left + Math.min(tr.width / 2, 40);
       left = Math.max(12, Math.min(vw - 12 - bw, point - 26));
       ax = Math.max(16, Math.min(bw - 16, point - left));
       /* sits over the field's own label (it says the same thing), so nothing else is covered */
       top = tr.top - bh - 10; cls = "rpg-help-up";
-      if (top < rr.top - 2) { top = tr.bottom + 12; cls = "rpg-help-down"; }
+      if (pick.below || top < rr.top - 2) { top = tr.bottom + 12; cls = "rpg-help-down"; }
     }
     b.className = "rpg-help-bubble " + cls;
     b.style.setProperty("--rpg-ax", Math.round(ax) + "px");
@@ -1887,7 +1892,8 @@
   function q1() {
     state.size = null; state.entry = "";
     backHandler = null;
-    h('<div class="rpg-q">What kind of project do you have?</div><div class="rpg-opts"></div>');
+    h('<div class="rpg-q">What kind of project do you have?</div><div class="rpg-opts"></div>' + preferWtHtml());
+    wirePreferWt("type", q1);   /* v3.21 (Ryan 2026-11-29): the walkthrough is offered before they build a quote */
     opts([
       { label: "Interior Painting", value: "interior" },
       { label: "Exterior Painting", value: "exterior" },
@@ -1936,8 +1942,9 @@
         { label: "Full exterior repaint", value: "full" }
       ];
     }
-    h('<div class="rpg-q">How big is the project?</div><div class="rpg-opts"></div><button type="button" class="rpg-back">&larr; back</button>');
+    h('<div class="rpg-q">How big is the project?</div><div class="rpg-opts"></div>' + preferWtHtml() + '<button type="button" class="rpg-back">&larr; back</button>');
     backHandler = q1;
+    wirePreferWt("size", q2);
     opts(list, function (v) {
       state.size = v; track("triage_step", { step: "size", value: v });
       if (v === "whole" || v === "full") {
@@ -2097,13 +2104,19 @@
       return '<div class="rpg-room">' +
         '<div class="rpg-room-head"><strong>Room ' + (i + 1) + "</strong>" +
         (state.rooms.length > 1 ? '<button type="button" class="rpg-x" data-del="' + i + '">remove</button>' : "") + "</div>" +
+        /* v3.21 (Ryan 2026-11-29): the card is split into five tinted bands with slanted edges:
+           room + size / what to paint / condition / photos / notes */
+        '<div class="rpg-band rpg-band-a">' +
         '<label class="rpg-lbl">Room type</label>' +
         '<select class="rpg-field rpg-sel" data-i="' + i + '" data-f="type_label">' + typeOpts + "</select>" +
         '<label class="rpg-lbl">' + (isStair ? "How many levels does the stairwell span?" : "Size") + "</label>" +
         '<div class="rpg-segrow">' + sizeSeg + "</div>" +
         (isStair
-          ? '<div class="rpg-note" style="margin-top:4px">Count every level the stairwell walls run through &mdash; a basement-to-second-floor stairwell spans 3 levels.</div>' + stairTrimHtml(r, i)
+          ? '<div class="rpg-note" style="margin-top:4px">Count every level the stairwell walls run through &mdash; a basement-to-second-floor stairwell spans 3 levels.</div>'
           : '<div class="rpg-note" style="margin-top:4px">Pick the closest &mdash; we confirm exact sizes on site and tell you before anything changes.</div>') +
+        "</div>" +
+        '<div class="rpg-band rpg-band-b"><div class="rpg-lbl rpg-band-title">What to paint</div>' +
+        (isStair ? stairTrimHtml(r, i) : "") +
         '<div class="rpg-inline">' +
         '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="walls_included"' + (r.walls_included !== false ? " checked" : "") + "> Paint the walls</label>" +
         '<label class="rpg-chk"><input type="checkbox" data-i="' + i + '" data-f="ceiling_included"' + (r.ceiling_included ? " checked" : "") + "> Paint the ceiling</label>" +
@@ -2122,6 +2135,8 @@
         '<label class="rpg-lbl">Built-in cabinets <select class="rpg-field rpg-sel" style="width:auto" data-i="' + i + '" data-f="builtin">' + builtinOpts(r.builtin) + "</select></label>" +
         '<label class="rpg-lbl">Built-in bookcases <select class="rpg-field rpg-sel" style="width:auto" data-i="' + i + '" data-f="bookcase">' + builtinOpts(r.bookcase) + "</select></label>" +
         "</div>" +
+        "</div>" +
+        '<div class="rpg-band rpg-band-c">' +
         '<label class="rpg-lbl">Condition of the walls in this room</label><div class="rpg-segrow">' +
         [["Standard", "Good shape &mdash; normal prep"], ["Superior", "Some cracks / repairs needed"]].map(function (c) {
           return '<button type="button" class="rpg-seg' + (roomCond(r) === c[0] ? " rpg-seg-on" : "") + '" data-i="' + i + '" data-f="condition" data-v="' + c[0] + '">' + c[1] + "</button>";
@@ -2129,6 +2144,8 @@
         (operator.on ? "" :
           '<div class="rpg-note rpg-repairs' + (roomCond(r) === "Superior" ? " rpg-repairs-on" : "") + '">Lots of repairs, like cracked plaster, holes or water damage? ' +
           'An in-person walkthrough gets you a more accurate price. <a href="#" class="rpg-repairs-wt" data-room="' + i + '">Book a walkthrough</a></div>') +
+        "</div>" +
+        '<div class="rpg-band rpg-band-d">' +
         '<label class="rpg-lbl">Photos of this room <span style="font-weight:400">' +
         (operator.on
           ? (r.photos_on_file ? "(already on file from the original submission)" : "(optional)")
@@ -2138,8 +2155,11 @@
           ? '<div class="rpg-photo-ok">&#10003; ' + r.images.length + ' photo' + (r.images.length > 1 ? 's' : '') + ' added to this room &middot; <a href="#" data-clearimg="' + i + '">clear</a></div>' +
             '<div class="rpg-thumbs">' + r.images.map(function (im) { return '<img src="' + im.data + '" alt="">'; }).join('') + "</div>"
           : "") +
+        "</div>" +
+        '<div class="rpg-band rpg-band-e">' +
         '<label class="rpg-lbl">Anything else about this room? <span style="font-weight:400">(wallpaper, repairs, special requests)</span></label>' +
-        '<textarea class="rpg-field" rows="2" data-i="' + i + '" data-f="notes" placeholder="Optional notes">' + esc(r.notes) + "</textarea>" +
+        '<textarea class="rpg-field" rows="2" data-i="' + i + '" data-f="notes" placeholder="Optional notes: cracks, stains, wallpaper, high ceilings, dark colors">' + esc(r.notes) + "</textarea>" +
+        "</div>" +
         "</div>";
     }).join("");
 
@@ -2147,7 +2167,6 @@
         ? '<div class="rpg-q">Editing ' + esc(state.projectId) + (state.contact.name ? " &mdash; " + esc(state.contact.name) : "") + "</div>" +
           '<div class="rpg-note">Add, remove or relabel rooms, then continue to review the new price. The client&rsquo;s original photos stay on file.</div>'
         : '<div class="rpg-q">Tell us about your rooms</div>' +
-          '<div class="rpg-note">Painting a stairwell? Add it as its own room and choose <strong>Staircase Hallway</strong>.</div>' +
           '<div class="rpg-note rpg-min-start">Instant quotes start at ' + money(MIN_PROJECT) + ".</div>") +
       cards +
       (state.rooms.length < maxRooms()
@@ -2157,6 +2176,7 @@
       /* ceilings-only Painter for a Day banner removed 2026-11-23 (Ryan): ceiling-only rooms are self-quoted */
       '<div class="rpg-room rpg-timing">' + rushBlockHtml() + "</div>" +
       '<div class="rpg-note">Requests outside standard scope (wallpaper removal, heavy repairs) don&rsquo;t change your base price today &mdash; any additional cost is confirmed by Ryan Painting after review and added to the base total.</div>' +
+      preferWtHtml() +
       '<div class="rpg-err" id="rpg-rooms-err"></div>' +
       '<button class="rpg-cta" id="rpg-rooms-go">Continue</button><br><button type="button" class="rpg-back">&larr; back</button>');
     wireRoomPhotos();
@@ -2167,6 +2187,7 @@
       track("triage_completed", { route: "painter_day", type: state.type, size: "ceilings_only" });
       routeDay(false, renderRooms);
     };
+    wirePreferWt("rooms", renderRooms);
     var threePlus = document.getElementById("rpg-3plus");
     if (threePlus) threePlus.onclick = function (ev) {
       ev.preventDefault();
@@ -3092,6 +3113,22 @@
     var s = list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " or " + list[list.length - 1];
     return "Like " + s + ".";
   }
+  /* v3.21 (Ryan 2026-11-29): a lead who would rather have someone come and look can switch to the
+     in-person walkthrough from the room screen, the under-minimum screen and the price screen. */
+  function preferWtHtml() {
+    return operator.on ? "" : '<p class="rpg-note rpg-prefer-wt" style="text-align:center">Rather have us come and look? <a href="#" class="rpg-prefer-wt-link">Book a free walkthrough</a>.</p>';
+  }
+  function wirePreferWt(where, backFn) {
+    document.querySelectorAll(".rpg-prefer-wt-link").forEach(function (el) {
+      el.onclick = function (ev) {
+        ev.preventDefault();
+        track("triage_completed", { route: "walkthrough", type: state.type, size: "prefers_walkthrough_" + where });
+        routeWalkthrough("Let&rsquo;s schedule your free walkthrough.",
+          "We&rsquo;ll come and look at your project with you, then send you an exact price. Pick a time:", backFn);
+      };
+    });
+  }
+
   function showBelowMinimum(quote, backFn, contactBack) {
     var price = Math.round(quote.grand_total), need = MIN_PROJECT - price;
     var rooms = state.size === "rooms";
@@ -3110,10 +3147,12 @@
       '<button type="button" class="rpg-add" id="rpg-min-day">Book a Painter for a Day (' + money(C.PAINTER_DAY_PRICE || 850) + ")</button>" +
       "</div>" +
       (state.promo ? '<p class="rpg-note" style="text-align:center">Your ' + esc(state.promo.code) + " code comes off once you reach " + money(MIN_PROJECT) + ".</p>" : "") +
+      preferWtHtml() +
       '<div style="text-align:center"><button type="button" class="rpg-back">&larr; back</button></div>' +
       "</div>");
     backHandler = contactBack;
     var again = function () { showBelowMinimum(quote, backFn, contactBack); };
+    wirePreferWt("below_minimum", again);
     document.getElementById("rpg-min-more").onclick = function () {
       track("minimum_add_more", { project_id: state.projectId });
       helperMore();
@@ -3160,9 +3199,11 @@
       '<div style="text-align:center"><button class="rpg-cta" id="rpg-accept" disabled>Approve My Estimate</button></div>' +
       '</div>' +
       '<div class="rpg-note" style="text-align:center">Approving doesn&rsquo;t charge you anything. Our team gives your scope a quick review (typically within a few business hours), then your contract and ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email through our secure client portal &mdash; sign and pay there to lock your price and reserve your dates. Full terms: <a href="' + (C.TERMS_URL || "/terms") + '" target="_blank" rel="noopener">ryanpaintingco.com' + (C.TERMS_URL || "/terms") + '</a>. Questions? Call ' + C.PHONE_DISPLAY + ".</div>" +
+      preferWtHtml() +
       '<div style="text-align:center"><button type="button" class="rpg-back">&larr; edit my project</button></div>' +
       "</div><div id='rpg-terms'></div>");
     backHandler = backFn;
+    wirePreferWt("quote", function () { showQuote(quote, backFn); });
     startPdfPoll();
     approveState();
     document.getElementById("rpg-accept").onclick = function () {
