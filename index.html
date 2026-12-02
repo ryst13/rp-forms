@@ -213,6 +213,8 @@ function onForm(res) {
   }
   if (!res || !res.ok) return fatal();
   MODEL = res; SHEENS = res.sheens || [];
+  // 2026-12-01 (Ryan): carpentry-only job. No colors to choose: the page asks only access and timing.
+  if (res.colors_not_required) { ROOM_SHOW.__access = 1; var h1 = document.querySelector('#top h1'); if (h1) h1.textContent = 'Access & timing'; }
   document.getElementById('top').style.display = '';
   document.getElementById('foot').style.display = '';
   document.getElementById('addr').textContent = res.address || '';
@@ -287,6 +289,17 @@ function renderInner() {
   var body = document.getElementById('body');
   body.innerHTML = '';
   var SM = MODEL.samples = MODEL.samples || { mode: '', picks: [], all: [], status: '', sets: 0, free: 5, extra_price: 95 };
+  if (MODEL.colors_not_required) {   // 2026-12-01: access + timing only; no doorman, samples, colors, rooms or extras
+    document.getElementById('foot').style.display = '';
+    body.appendChild(el('div', 'banner ' + (MODEL.status === 'SUBMITTED' ? 'ok' : 'info'), MODEL.status === 'SUBMITTED'
+      ? 'Your access and timing details are submitted. Thank you! You can still change anything here; our team is notified of updates automatically.'
+      : 'Good news: your project does not need any color choices, because it is carpentry work only. We just need a few quick answers about access and timing so we can plan your start. Everything saves as you tap. Nothing reaches our team until you press Submit.'));
+    var ns0 = el('div', ''); ns0.id = 'nextStep'; body.appendChild(ns0);
+    body.appendChild(accessSection());
+    if (MODEL.status !== 'SUBMITTED') body.appendChild(endSubmit());
+    refreshProgress();
+    return;
+  }
   if (MODEL.status !== 'SUBMITTED' && !SM.mode) { body.appendChild(doormanSection()); document.getElementById('foot').style.display = 'none'; return; }
   if (MODEL.status !== 'SUBMITTED' && SM.mode === 'samples' && !SM.status) { body.appendChild(pickerSection(false)); document.getElementById('foot').style.display = 'none'; return; }
   document.getElementById('foot').style.display = '';
@@ -1259,8 +1272,9 @@ function accentLink(room) {
 function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
 
 function refreshProgress() {
-  var total = MODEL.rows.length;
-  var done = MODEL.rows.filter(function (r) { return r.complete; }).length;
+  var nr = !!MODEL.colors_not_required;   // 2026-12-01: no colors on this job, only the access questions count
+  var total = nr ? 0 : MODEL.rows.length;
+  var done = nr ? 0 : MODEL.rows.filter(function (r) { return r.complete; }).length;
   // per-room badges: "2/4" amber while outstanding, white-on-green "✓" when the room is done
   var byRoom = {};
   MODEL.rows.forEach(function (r) {
@@ -1289,7 +1303,7 @@ function refreshProgress() {
   document.getElementById('fill').style.width = (submitted ? 100 : (units ? Math.round(100 * (done + accDone) / units) : 0)) + '%';
   document.getElementById('count').textContent = submitted ? 'Submitted ✓'
     : (!colorsDone ? done + ' of ' + total + ' chosen'
-    : (q ? 'Colors done · ' + q + (q === 1 ? ' question' : ' questions') + ' left · then Submit' : 'All filled in · press Submit'));
+    : (q ? (nr ? '' : 'Colors done · ') + q + (q === 1 ? ' question' : ' questions') + ' left · then Submit' : 'All filled in · press Submit'));
   if (submitting) return;   // a submit is in flight; leave the buttons saying so
   var label = submitted ? 'Submitted ✓' : (!colorsDone ? (total - done) + ' left' : (q ? 'Answer access & timing' : 'Submit to Ryan Painting'));
   var btns = document.querySelectorAll('.submitbtn');
@@ -1303,7 +1317,7 @@ function refreshProgress() {
   if (ns) {
     ns.innerHTML = '';
     if (!submitted && colorsDone && q) {
-      var c1 = el('div', 'banner warn', 'Your colors are all in. ' + (q === 1 ? 'One short question' : q + ' short questions') + ' about access and timing, then press Submit.');
+      var c1 = el('div', 'banner warn', (nr ? '' : 'Your colors are all in. ') + (q === 1 ? 'One short question' : q + ' short questions') + ' about access and timing, then press Submit.');
       var go = el('button', 'btn', 'Go to the questions');
       go.onclick = openAccess;
       c1.appendChild(go); ns.appendChild(c1);
