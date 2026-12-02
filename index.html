@@ -1316,7 +1316,7 @@ function refreshProgress() {
   var ns = document.getElementById('nextStep');
   if (ns) {
     ns.innerHTML = '';
-    if (!submitted && colorsDone && q) {
+    if (!submitted && colorsDone && q && !nr) {   // 2026-12-01: an access-only page already opens on the questions
       var c1 = el('div', 'banner warn', (nr ? '' : 'Your colors are all in. ') + (q === 1 ? 'One short question' : q + ' short questions') + ' about access and timing, then press Submit.');
       var go = el('button', 'btn', 'Go to the questions');
       go.onclick = openAccess;
