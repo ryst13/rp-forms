@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: v3.23 LIVE: room video upload (photos OR video), 0.5x lens tips, stricter email check | source sha ec6b18cb921e | 2026-11-30 */
+   Build: v3.24 LIVE: 10/20 deals show the 10% booking deposit on Approve | source sha 4059931ae294 | 2026-12-03 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "v3.23 LIVE: room video upload (photos OR video), 0.5x lens tips, stricter email check ec6b18cb921e";
+  window.__rpGateBuild = "v3.24 LIVE: 10/20 deals show the 10% booking deposit on Approve 4059931ae294";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -1171,6 +1171,11 @@
   var WALKTHROUGH_CAP = (RPPricing.THRESHOLDS && RPPricing.THRESHOLDS.requires_walkthrough_min) || 15000;
   var MIN_PROJECT = C.MIN_PROJECT || 1250;
   var DEPOSIT_PCT = C.DEPOSIT_PERCENT || 0.30;
+  /* 2026-12-03 (Ryan): a deal on the 10/20 plan books on a 10% deposit. The info endpoint sends the deal's own share
+     (deposit_pct); everything else uses the standard DEPOSIT_PCT. */
+  var DEP_NOW = 0;
+  function depPct() { return DEP_NOW || DEPOSIT_PCT; }
+  function depWords() { var p = depPct(); return Math.round(p * 100) + '% ' + (p < DEPOSIT_PCT ? 'booking ' : '') + 'deposit'; }
   var PRICING_OPTS = C.PRICING_OPTIONS || {};
 
   /* ── Agent promo codes (agent-channel campaign, 2026-09) ──
@@ -3194,6 +3199,7 @@
 
   function showQuote(quote, backFn) {
     var total = Math.round(quote.grand_total);
+    DEP_NOW = 0;
     var deposit = Math.round(total * DEPOSIT_PCT);
     var prod = quote.production || {};
     var days = prod.duration_days || 0;
@@ -3219,7 +3225,7 @@
       '<p id="rpg-approve-lead" style="text-align:center;font-weight:600;margin:14px 0 4px">Step 2: once your written estimate is ready, read it through, then approve it here.</p>' +
       '<div style="text-align:center"><button class="rpg-cta" id="rpg-accept" disabled>Approve My Estimate</button></div>' +
       '</div>' +
-      '<div class="rpg-note" style="text-align:center">Approving doesn&rsquo;t charge you anything. Our team gives your scope a quick review (typically within a few business hours), then your contract and ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email through our secure client portal &mdash; sign and pay there to lock your price and reserve your dates. Full terms: <a href="' + (C.TERMS_URL || "/terms") + '" target="_blank" rel="noopener">ryanpaintingco.com' + (C.TERMS_URL || "/terms") + '</a>. Questions? Call ' + C.PHONE_DISPLAY + ".</div>" +
+      '<div class="rpg-note" style="text-align:center">Approving doesn&rsquo;t charge you anything. Our team gives your scope a quick review (typically within a few business hours), then your contract and ' + depWords() + ' invoice (' + money(deposit) + ') arrive by email through our secure client portal &mdash; sign and pay there to lock your price and reserve your dates. Full terms: <a href="' + (C.TERMS_URL || "/terms") + '" target="_blank" rel="noopener">ryanpaintingco.com' + (C.TERMS_URL || "/terms") + '</a>. Questions? Call ' + C.PHONE_DISPLAY + ".</div>" +
       preferWtHtml() +
       '<div style="text-align:center"><button type="button" class="rpg-back">&larr; edit my project</button></div>' +
       "</div><div id='rpg-terms'></div>");
@@ -3248,9 +3254,9 @@
       '<li>Your price is held for 30 days; it locks in fully when your deposit is paid.</li>' +
       (isWQ
         ? '<li>Your price is based on the scope we reviewed at your walkthrough. If the project changes (sizes, surfaces, repairs), we&rsquo;ll confirm any changes with you before extra work or charges.</li>' +
-          '<li>Your contract and a ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email shortly after you approve; paying the deposit reserves your project, and any remaining balance follows the payment schedule in your contract.</li>'
+          '<li>Your contract and a ' + depWords() + ' invoice (' + money(deposit) + ') arrive by email shortly after you approve; paying the deposit reserves your project, and any remaining balance follows the payment schedule in your contract.</li>'
         : '<li>Your price is based on the scope you entered. If conditions on-site are materially different (sizes, surfaces, repairs), we&rsquo;ll confirm any changes with you before extra work or charges.</li>' +
-          '<li>After our team reviews your scope, your contract and a ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email; paying the deposit reserves your project and the final payment is due when the work is complete. Once your deposit is paid and your Color &amp; Access Form is in, we email you a proposed start date to confirm.</li>') +
+          '<li>After our team reviews your scope, your contract and a ' + depWords() + ' invoice (' + money(deposit) + ') arrive by email; paying the deposit reserves your project and the final payment is due when the work is complete. Once your deposit is paid and your Color &amp; Access Form is in, we email you a proposed start date to confirm.</li>') +
       '<li>Standard prep is included. Not included unless listed: heavy wall repairs, wallpaper removal, extra coats or colors beyond ' + (isWQ ? 'the agreed scope' : 'your selections') + ', specialty priming over dark/oil-based surfaces.</li>' +
       '<li>Pre-1978 homes: we follow EPA lead-safe practices; this can require a scope confirmation before work begins.</li>' +
       '<li>Exterior work is weather-dependent; we reschedule weather delays at no cost.</li>' +
@@ -3943,7 +3949,8 @@
     function show(d) {
       var total = Math.round(Number(d.total) || 0);
       if (!total) return fail();
-      var deposit = Math.round(Number(d.deposit) || total * DEPOSIT_PCT);
+      DEP_NOW = (+d.deposit_pct > 0 && +d.deposit_pct < 1) ? +d.deposit_pct : 0;
+      var deposit = Math.round(Number(d.deposit) || total * depPct());
       pdfUrl = d.pdf_url || null; portalUrl = d.portal_url || null; pdfGaveUp = !pdfUrl;
       siblingPid = String(d.sibling_pid || ""); siblingLabel = String(d.sibling_label || "");
       if (d.status && /SUPERSEDED/i.test(String(d.status))) {
@@ -3974,8 +3981,8 @@
         '<div class="rpg-pdf-slot" style="text-align:center;margin:12px 0">' + pdfButtonHtml() + "</div>" +
         '<div style="text-align:center"><button class="rpg-cta" id="rpg-accept">Approve My Estimate</button></div>' +
         '<div class="rpg-note" style="text-align:center">Approving doesn&rsquo;t charge you anything. ' + (/^PRJ-/.test(pid)
-          ? 'Your contract and ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email through your client portal shortly after you approve &mdash; sign and pay there to lock your price and reserve your dates.'
-          : 'Our team reviews your scope (typically within a few business hours), then your contract and ' + Math.round(DEPOSIT_PCT * 100) + '% deposit invoice (' + money(deposit) + ') arrive by email through your client portal.') + ' Full terms: <a href="' + (C.TERMS_URL || "/terms") + '" target="_blank" rel="noopener">ryanpaintingco.com' + (C.TERMS_URL || "/terms") + '</a>. Questions? Call ' + C.PHONE_DISPLAY + ".</div>" +
+          ? 'Your contract and ' + depWords() + ' invoice (' + money(deposit) + ') arrive by email through your client portal shortly after you approve &mdash; sign and pay there to lock your price and reserve your dates.'
+          : 'Our team reviews your scope (typically within a few business hours), then your contract and ' + depWords() + ' invoice (' + money(deposit) + ') arrive by email through your client portal.') + ' Full terms: <a href="' + (C.TERMS_URL || "/terms") + '" target="_blank" rel="noopener">ryanpaintingco.com' + (C.TERMS_URL || "/terms") + '</a>. Questions? Call ' + C.PHONE_DISPLAY + ".</div>" +
         siblingOfferHtml("Also considering") +
         "</div><div id='rpg-terms'></div>");
       document.getElementById("rpg-accept").onclick = function () {
