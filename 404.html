@@ -194,12 +194,12 @@ if (!TOKEN) {
 
 function loadIndex() {
   try {
-    var cached = localStorage.getItem('cidx_v4');   // v4 (2026-11-14): rows carry LRV [5] and vinyl-safe [6]
+    var cached = localStorage.getItem('cidx_v5');   // v5 (2026-12-04): v4 copies carried 176 Benjamin Moore codes as dates (2066-10 read as October 2066)
     if (cached) { INDEX = JSON.parse(cached); return; }
   } catch (e) {}
   google.script.run.withSuccessHandler(function (arr) {
     INDEX = arr;
-    try { localStorage.removeItem('cidx_v3'); localStorage.setItem('cidx_v4', JSON.stringify(arr)); } catch (e) {}
+    try { localStorage.removeItem('cidx_v3'); localStorage.removeItem('cidx_v4'); localStorage.setItem('cidx_v5', JSON.stringify(arr)); } catch (e) {}
   }).getColourIndex();
 }
 
@@ -937,7 +937,24 @@ function pickedLine(r) {
   p.appendChild(chip);
   p.appendChild(el('span', 'nm', r.name));
   p.appendChild(el('span', 'cd', [r.brand, r.code].filter(Boolean).join(' · ')));
+  // 2026-12-04 (Ryan): one tap to take the color back off, instead of having to search over it
+  var clr = el('button', 'linkbtn', 'Clear'); clr.type = 'button';
+  clr.style.marginLeft = 'auto'; clr.style.whiteSpace = 'nowrap';
+  clr.setAttribute('aria-label', 'Clear ' + r.name + ' from ' + cardName(r));
+  clr.onclick = function () { clearColor(r); };
+  p.appendChild(clr);
   return p;
+}
+
+/** Empties the chosen color and leaves the card on the same choice with a blank search box.
+ *  Finish and notes stay. A "new color" surface goes back to unanswered until a color is picked. */
+function clearColor(r) {
+  var was = r.name;
+  r.brand = ''; r.name = ''; r.code = ''; r.hex = ''; r.flag = '';
+  FOCUS_HINT = function () { var c = document.getElementById('card_' + r.row_id); return c ? c.querySelector('.ta input') : null; };
+  save(r, { brand: '', name: '', code: '', hex: '' });
+  rerenderCard(r);
+  announce(was + ' cleared from ' + cardName(r) + '.');
 }
 
 /* ---------- save pipeline ----------
