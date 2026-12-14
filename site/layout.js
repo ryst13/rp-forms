@@ -61,6 +61,18 @@
       s.insertBefore(h, s.firstChild);
     }
   }
-  var run0 = run; run = function () { quotes(); titles(); run0(); };
+  /* TEMP (2026-12-14, Ryan away in Ireland): walkthrough bookings go to Thiago until 2027-02-02 00:00 Boston.
+     Only the main link meetings.hubspot.com/ryan-streete is switched, never its sub-pages. Stops by itself on the date;
+     delete this block after that. */
+  var COVER_UNTIL = Date.parse("2027-02-02T05:00:00Z");
+  var COVER_URL = "https://meetings.hubspot.com/thiago177/project-consultation";
+  function cover() {
+    if (Date.now() >= COVER_UNTIL) return;
+    var links = document.querySelectorAll('a[href*="meetings.hubspot.com/ryan-streete"]');
+    for (var i = 0; i < links.length; i++) {
+      if (/^https?:\/\/meetings\.hubspot\.com\/ryan-streete\/?(\?.*)?(#.*)?$/i.test(links[i].getAttribute("href"))) links[i].setAttribute("href", COVER_URL);
+    }
+  }
+  var run0 = run; run = function () { cover(); quotes(); titles(); run0(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
