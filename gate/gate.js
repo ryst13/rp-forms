@@ -1,9 +1,9 @@
 /* Ryan Painting quote form. BUILT FILE, do not edit here.
    Source: estimate-schedule-gate.html in the vault (60-technology/estimate-automation).
-   Build: walkthrough link to Thiago until 2027-02-02 | source sha 496b1a6c9c33 | 2026-12-14 */
+   Build: walkthrough link to Thiago until 2027-02-02 (self-reverting) | source sha de3547ee8d5d | 2026-12-14 */
 (function () {
   if (window.__rpGateBuild) { return; }
-  window.__rpGateBuild = "walkthrough link to Thiago until 2027-02-02 496b1a6c9c33";
+  window.__rpGateBuild = "walkthrough link to Thiago until 2027-02-02 (self-reverting) de3547ee8d5d";
   var d = document, links = [{"rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous"}, {"href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,700&family=Open+Sans:wght@400;600&display=swap", "rel": "stylesheet"}];
   links.forEach(function (a) {
     var l = d.createElement("link");
@@ -18,7 +18,7 @@
 
   window.RP_GATE_CONFIG = {
     TEST_MODE: false,
-    WALKTHROUGH_MEETING_URL: "https://meetings.hubspot.com/thiago177/project-consultation",   // TEMP to 2027-02-02 (Ryan away); revert to https://meetings.hubspot.com/ryan-streete
+    WALKTHROUGH_MEETING_URL: (Date.now() < Date.parse("2027-02-02T05:00:00Z") ? "https://meetings.hubspot.com/thiago177/project-consultation" : "https://meetings.hubspot.com/ryan-streete"),   // TEMP 2026-12-14: Thiago covers walkthroughs while Ryan is away; switches back by itself 2027-02-02, then restore the plain ryan-streete line
     PAINTER_DAY_MEETING_URL: "https://meetings.hubspot.com/boo-kings/hire-a-painter",
     HUBSPOT_PORTAL_ID: "20661878",
     HUBSPOT_QUOTE_FORM_GUID: "e51bff37-4c5d-4b6b-8161-a0bcfd1f7833",
